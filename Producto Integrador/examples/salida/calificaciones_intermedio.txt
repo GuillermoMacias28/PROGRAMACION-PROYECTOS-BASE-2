@@ -1,0 +1,304 @@
+Archivo fuente: calificaciones.sql
+
+Código intermedio (cuartetos): 193 instrucciones
+
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| No. | OPERADOR              | ARG1                                 | ARG2                                           | RESULTADO       |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| 1   | SENTENCIA 1           | CREATE TABLE calificaciones (alum... |                                                |                 |
+| 2   |   CREAR_TABLA         | calificaciones                       | [{nombre: alumno, tipo: VARCHAR(30), no_nul... | []              |
+| 3   | FIN_SENTENCIA         | 1                                    | -                                              | -               |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| 4   | SENTENCIA 2           | INSERT INTO calificaciones VALUES... |                                                |                 |
+| 5   |   DEF_EXPR            | -                                    | -                                              | E1              |
+| 6   |     CONST             | 'Andrea'                             | -                                              | T1              |
+| 7   |     RETURN            | T1                                   | -                                              | -               |
+| 8   |   FIN_EXPR            | -                                    | -                                              | E1              |
+| 9   |   DEF_EXPR            | -                                    | -                                              | E2              |
+| 10  |     CONST             | 'Programación de Sistemas'           | -                                              | T2              |
+| 11  |     RETURN            | T2                                   | -                                              | -               |
+| 12  |   FIN_EXPR            | -                                    | -                                              | E2              |
+| 13  |   DEF_EXPR            | -                                    | -                                              | E3              |
+| 14  |     CONST             | 95                                   | -                                              | T3              |
+| 15  |     RETURN            | T3                                   | -                                              | -               |
+| 16  |   FIN_EXPR            | -                                    | -                                              | E3              |
+| 17  |   INSERTAR            | calificaciones                       | -                                              | [E1, E2, E3]    |
+| 18  |   DEF_EXPR            | -                                    | -                                              | E4              |
+| 19  |     CONST             | 'Andrea'                             | -                                              | T4              |
+| 20  |     RETURN            | T4                                   | -                                              | -               |
+| 21  |   FIN_EXPR            | -                                    | -                                              | E4              |
+| 22  |   DEF_EXPR            | -                                    | -                                              | E5              |
+| 23  |     CONST             | 'Redes'                              | -                                              | T5              |
+| 24  |     RETURN            | T5                                   | -                                              | -               |
+| 25  |   FIN_EXPR            | -                                    | -                                              | E5              |
+| 26  |   DEF_EXPR            | -                                    | -                                              | E6              |
+| 27  |     CONST             | 88                                   | -                                              | T6              |
+| 28  |     RETURN            | T6                                   | -                                              | -               |
+| 29  |   FIN_EXPR            | -                                    | -                                              | E6              |
+| 30  |   INSERTAR            | calificaciones                       | -                                              | [E4, E5, E6]    |
+| 31  |   DEF_EXPR            | -                                    | -                                              | E7              |
+| 32  |     CONST             | 'Bruno'                              | -                                              | T7              |
+| 33  |     RETURN            | T7                                   | -                                              | -               |
+| 34  |   FIN_EXPR            | -                                    | -                                              | E7              |
+| 35  |   DEF_EXPR            | -                                    | -                                              | E8              |
+| 36  |     CONST             | 'Programación de Sistemas'           | -                                              | T8              |
+| 37  |     RETURN            | T8                                   | -                                              | -               |
+| 38  |   FIN_EXPR            | -                                    | -                                              | E8              |
+| 39  |   DEF_EXPR            | -                                    | -                                              | E9              |
+| 40  |     CONST             | 64                                   | -                                              | T9              |
+| 41  |     RETURN            | T9                                   | -                                              | -               |
+| 42  |   FIN_EXPR            | -                                    | -                                              | E9              |
+| 43  |   INSERTAR            | calificaciones                       | -                                              | [E7, E8, E9]    |
+| 44  |   DEF_EXPR            | -                                    | -                                              | E10             |
+| 45  |     CONST             | 'Bruno'                              | -                                              | T10             |
+| 46  |     RETURN            | T10                                  | -                                              | -               |
+| 47  |   FIN_EXPR            | -                                    | -                                              | E10             |
+| 48  |   DEF_EXPR            | -                                    | -                                              | E11             |
+| 49  |     CONST             | 'Redes'                              | -                                              | T11             |
+| 50  |     RETURN            | T11                                  | -                                              | -               |
+| 51  |   FIN_EXPR            | -                                    | -                                              | E11             |
+| 52  |   DEF_EXPR            | -                                    | -                                              | E12             |
+| 53  |     CONST             | 71                                   | -                                              | T12             |
+| 54  |     RETURN            | T12                                  | -                                              | -               |
+| 55  |   FIN_EXPR            | -                                    | -                                              | E12             |
+| 56  |   INSERTAR            | calificaciones                       | -                                              | [E10, E11, E12] |
+| 57  |   DEF_EXPR            | -                                    | -                                              | E13             |
+| 58  |     CONST             | 'Carla'                              | -                                              | T13             |
+| 59  |     RETURN            | T13                                  | -                                              | -               |
+| 60  |   FIN_EXPR            | -                                    | -                                              | E13             |
+| 61  |   DEF_EXPR            | -                                    | -                                              | E14             |
+| 62  |     CONST             | 'Programación de Sistemas'           | -                                              | T14             |
+| 63  |     RETURN            | T14                                  | -                                              | -               |
+| 64  |   FIN_EXPR            | -                                    | -                                              | E14             |
+| 65  |   DEF_EXPR            | -                                    | -                                              | E15             |
+| 66  |     CONST             | 82                                   | -                                              | T15             |
+| 67  |     RETURN            | T15                                  | -                                              | -               |
+| 68  |   FIN_EXPR            | -                                    | -                                              | E15             |
+| 69  |   INSERTAR            | calificaciones                       | -                                              | [E13, E14, E15] |
+| 70  |   DEF_EXPR            | -                                    | -                                              | E16             |
+| 71  |     CONST             | 'Carla'                              | -                                              | T16             |
+| 72  |     RETURN            | T16                                  | -                                              | -               |
+| 73  |   FIN_EXPR            | -                                    | -                                              | E16             |
+| 74  |   DEF_EXPR            | -                                    | -                                              | E17             |
+| 75  |     CONST             | 'Redes'                              | -                                              | T17             |
+| 76  |     RETURN            | T17                                  | -                                              | -               |
+| 77  |   FIN_EXPR            | -                                    | -                                              | E17             |
+| 78  |   DEF_EXPR            | -                                    | -                                              | E18             |
+| 79  |     CONST             | 59                                   | -                                              | T18             |
+| 80  |     RETURN            | T18                                  | -                                              | -               |
+| 81  |   FIN_EXPR            | -                                    | -                                              | E18             |
+| 82  |   INSERTAR            | calificaciones                       | -                                              | [E16, E17, E18] |
+| 83  | FIN_SENTENCIA         | 2                                    | -                                              | -               |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| 84  | SENTENCIA 3           | CREATE FUNCTION situacion(promedi... |                                                |                 |
+| 85  |   DEF_RUTINA          | situacion                            | [promedio]                                     | P1              |
+| 86  |     FILA_VACIA        | -                                    | -                                              | R1              |
+| 87  |     DEF_EXPR          | -                                    | -                                              | E19             |
+| 88  |       COL             | -                                    | promedio                                       | T20             |
+| 89  |       CONST           | 90                                   | -                                              | T21             |
+| 90  |       >=              | T20                                  | T21                                            | T22             |
+| 91  |       SALTAR_SI_FALSO | T22                                  | -                                              | L2              |
+| 92  |       CONST           | 'excelente'                          | -                                              | T23             |
+| 93  |       =               | T23                                  | -                                              | T19             |
+| 94  |       SALTAR          | -                                    | -                                              | L1              |
+| 95  |       ETIQUETA        | -                                    | -                                              | L2              |
+| 96  |       COL             | -                                    | promedio                                       | T24             |
+| 97  |       CONST           | 70                                   | -                                              | T25             |
+| 98  |       >=              | T24                                  | T25                                            | T26             |
+| 99  |       SALTAR_SI_FALSO | T26                                  | -                                              | L3              |
+| 100 |       CONST           | 'aprobado'                           | -                                              | T27             |
+| 101 |       =               | T27                                  | -                                              | T19             |
+| 102 |       SALTAR          | -                                    | -                                              | L1              |
+| 103 |       ETIQUETA        | -                                    | -                                              | L3              |
+| 104 |       CONST           | 'en riesgo'                          | -                                              | T28             |
+| 105 |       =               | T28                                  | -                                              | T19             |
+| 106 |       ETIQUETA        | -                                    | -                                              | L1              |
+| 107 |       RETURN          | T19                                  | -                                              | -               |
+| 108 |     FIN_EXPR          | -                                    | -                                              | E19             |
+| 109 |     PROYECTAR         | R1                                   | [E19 AS case]                                  | R2              |
+| 110 |   FIN_RUTINA          | R2                                   | -                                              | P1              |
+| 111 |   CREAR_RUTINA        | situacion                            | FUNCTION                                       | P1              |
+| 112 | FIN_SENTENCIA         | 3                                    | -                                              | -               |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| 113 | SENTENCIA 4           | SELECT alumno, ROUND(AVG(califica... |                                                |                 |
+| 114 |   SCAN                | calificaciones                       | calificaciones                                 | R3              |
+| 115 |   DEF_EXPR            | -                                    | -                                              | E20             |
+| 116 |     COL               | -                                    | alumno                                         | T29             |
+| 117 |     RETURN            | T29                                  | -                                              | -               |
+| 118 |   FIN_EXPR            | -                                    | -                                              | E20             |
+| 119 |   AGRUPAR             | R3                                   | [E20]                                          | R4              |
+| 120 |   DEF_EXPR            | -                                    | -                                              | E21             |
+| 121 |     COL               | -                                    | alumno                                         | T30             |
+| 122 |     RETURN            | T30                                  | -                                              | -               |
+| 123 |   FIN_EXPR            | -                                    | -                                              | E21             |
+| 124 |   DEF_EXPR            | -                                    | -                                              | E23             |
+| 125 |     COL               | -                                    | calificacion                                   | T31             |
+| 126 |     RETURN            | T31                                  | -                                              | -               |
+| 127 |   FIN_EXPR            | -                                    | -                                              | E23             |
+| 128 |   DEF_EXPR            | -                                    | -                                              | E22             |
+| 129 |     AGR_AVG           | E23                                  | -                                              | T32             |
+| 130 |     CONST             | 1                                    | -                                              | T33             |
+| 131 |     PARAM             | T32                                  | -                                              | -               |
+| 132 |     PARAM             | T33                                  | -                                              | -               |
+| 133 |     CALL              | ROUND                                | 2                                              | T34             |
+| 134 |     RETURN            | T34                                  | -                                              | -               |
+| 135 |   FIN_EXPR            | -                                    | -                                              | E22             |
+| 136 |   DEF_EXPR            | -                                    | -                                              | E25             |
+| 137 |     COL               | -                                    | calificacion                                   | T35             |
+| 138 |     RETURN            | T35                                  | -                                              | -               |
+| 139 |   FIN_EXPR            | -                                    | -                                              | E25             |
+| 140 |   DEF_EXPR            | -                                    | -                                              | E24             |
+| 141 |     AGR_AVG           | E25                                  | -                                              | T36             |
+| 142 |     PARAM             | T36                                  | -                                              | -               |
+| 143 |     CALL              | SITUACION                            | 1                                              | T37             |
+| 144 |     RETURN            | T37                                  | -                                              | -               |
+| 145 |   FIN_EXPR            | -                                    | -                                              | E24             |
+| 146 |   DEF_EXPR            | -                                    | -                                              | E27             |
+| 147 |     COL               | -                                    | calificacion                                   | T38             |
+| 148 |     RETURN            | T38                                  | -                                              | -               |
+| 149 |   FIN_EXPR            | -                                    | -                                              | E27             |
+| 150 |   DEF_EXPR            | -                                    | -                                              | E26             |
+| 151 |     AGR_MIN           | E27                                  | -                                              | T39             |
+| 152 |     RETURN            | T39                                  | -                                              | -               |
+| 153 |   FIN_EXPR            | -                                    | -                                              | E26             |
+| 154 |   DEF_EXPR            | -                                    | -                                              | E29             |
+| 155 |     COL               | -                                    | calificacion                                   | T40             |
+| 156 |     RETURN            | T40                                  | -                                              | -               |
+| 157 |   FIN_EXPR            | -                                    | -                                              | E29             |
+| 158 |   DEF_EXPR            | -                                    | -                                              | E28             |
+| 159 |     AGR_MAX           | E29                                  | -                                              | T41             |
+| 160 |     RETURN            | T41                                  | -                                              | -               |
+| 161 |   FIN_EXPR            | -                                    | -                                              | E28             |
+| 162 |   PROYECTAR           | R4                                   | [E21 AS alumno, E22 AS promedio, E24 AS sit... | R5              |
+| 163 |   DEF_EXPR            | -                                    | -                                              | E30             |
+| 164 |     COL               | -                                    | promedio                                       | T42             |
+| 165 |     RETURN            | T42                                  | -                                              | -               |
+| 166 |   FIN_EXPR            | -                                    | -                                              | E30             |
+| 167 |   ORDENAR             | R5                                   | [E30 DESC]                                     | R6              |
+| 168 |   MOSTRAR             | R6                                   | -                                              | -               |
+| 169 | FIN_SENTENCIA         | 4                                    | -                                              | -               |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+| 170 | SENTENCIA 5           | SELECT alumno, materia, calificac... |                                                |                 |
+| 171 |   SCAN                | calificaciones                       | calificaciones                                 | R7              |
+| 172 |   DEF_EXPR            | -                                    | -                                              | E31             |
+| 173 |     COL               | -                                    | calificacion                                   | T43             |
+| 174 |     CONST             | 70                                   | -                                              | T44             |
+| 175 |     <                 | T43                                  | T44                                            | T45             |
+| 176 |     RETURN            | T45                                  | -                                              | -               |
+| 177 |   FIN_EXPR            | -                                    | -                                              | E31             |
+| 178 |   FILTRAR             | R7                                   | E31                                            | R8              |
+| 179 |   DEF_EXPR            | -                                    | -                                              | E32             |
+| 180 |     COL               | -                                    | alumno                                         | T46             |
+| 181 |     RETURN            | T46                                  | -                                              | -               |
+| 182 |   FIN_EXPR            | -                                    | -                                              | E32             |
+| 183 |   DEF_EXPR            | -                                    | -                                              | E33             |
+| 184 |     COL               | -                                    | materia                                        | T47             |
+| 185 |     RETURN            | T47                                  | -                                              | -               |
+| 186 |   FIN_EXPR            | -                                    | -                                              | E33             |
+| 187 |   DEF_EXPR            | -                                    | -                                              | E34             |
+| 188 |     COL               | -                                    | calificacion                                   | T48             |
+| 189 |     RETURN            | T48                                  | -                                              | -               |
+| 190 |   FIN_EXPR            | -                                    | -                                              | E34             |
+| 191 |   PROYECTAR           | R8                                   | [E32 AS alumno, E33 AS materia, E34 AS cali... | R9              |
+| 192 |   MOSTRAR             | R9                                   | -                                              | -               |
+| 193 | FIN_SENTENCIA         | 5                                    | -                                              | -               |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: CREATE TABLE calificaciones (alumno VARCHAR(30) NOT NULL, materia VARCHAR(30) NOT NULL, calificacion INT);
+
+Sentencia 2: INSERT INTO calificaciones VALUES ('Andrea', 'Programación de Sistemas', 95), ('Andrea', 'Redes', 88), ('Bruno', 'Programación de Sistemas', 64), ('Bruno', 'Redes', 71), ('Carla', 'Programación de Sistemas', 82), ('Carla', 'Redes', 59);
+  E1:
+     1. (ret, 'Andrea')
+  E2:
+     1. (ret, 'Programación de Sistemas')
+  E3:
+     1. (ret, 95)
+  E4:
+     1. (ret, 'Andrea')
+  E5:
+     1. (ret, 'Redes')
+  E6:
+     1. (ret, 88)
+  E7:
+     1. (ret, 'Bruno')
+  E8:
+     1. (ret, 'Programación de Sistemas')
+  E9:
+     1. (ret, 64)
+  E10:
+     1. (ret, 'Bruno')
+  E11:
+     1. (ret, 'Redes')
+  E12:
+     1. (ret, 71)
+  E13:
+     1. (ret, 'Carla')
+  E14:
+     1. (ret, 'Programación de Sistemas')
+  E15:
+     1. (ret, 82)
+  E16:
+     1. (ret, 'Carla')
+  E17:
+     1. (ret, 'Redes')
+  E18:
+     1. (ret, 59)
+
+Sentencia 3: CREATE FUNCTION situacion(promedio DECIMAL(5,2)) VARCHAR(20) BEGIN SELECT CASE WHEN promedio >= 90 THEN 'excelente' WHEN promedio >= 70 THEN 'aprobado' ELSE 'en riesgo' END; END;
+  E19:
+     1. (>=, promedio, 90)
+     2. (saltar si falso, (1), (5))
+     3. (=, T19, 'excelente')
+     4. (saltar, , (10))
+     5. (>=, promedio, 70)
+     6. (saltar si falso, (5), (9))
+     7. (=, T19, 'aprobado')
+     8. (saltar, , (10))
+     9. (=, T19, 'en riesgo')
+     10. (ret, T19)
+
+Sentencia 4: SELECT alumno, ROUND(AVG(calificacion), 1) AS promedio, situacion(AVG(calificacion)) AS situacion, MIN(calificacion) AS peor, MAX(calificacion) AS mejor FROM calificaciones GROUP BY alumno ORDER BY promedio DESC;
+  E20:
+     1. (ret, alumno)
+  E21:
+     1. (ret, alumno)
+  E23:
+     1. (ret, calificacion)
+  E22:
+     1. (AGR_AVG, E23)
+     2. (param, (1))
+     3. (param, 1)
+     4. (call, ROUND, 2)
+     5. (ret, (4))
+  E25:
+     1. (ret, calificacion)
+  E24:
+     1. (AGR_AVG, E25)
+     2. (param, (1))
+     3. (call, SITUACION, 1)
+     4. (ret, (3))
+  E27:
+     1. (ret, calificacion)
+  E26:
+     1. (AGR_MIN, E27)
+     2. (ret, (1))
+  E29:
+     1. (ret, calificacion)
+  E28:
+     1. (AGR_MAX, E29)
+     2. (ret, (1))
+  E30:
+     1. (ret, promedio)
+
+Sentencia 5: SELECT alumno, materia, calificacion FROM calificaciones WHERE calificacion < 70;
+  E31:
+     1. (<, calificacion, 70)
+     2. (ret, (1))
+  E32:
+     1. (ret, alumno)
+  E33:
+     1. (ret, materia)
+  E34:
+     1. (ret, calificacion)

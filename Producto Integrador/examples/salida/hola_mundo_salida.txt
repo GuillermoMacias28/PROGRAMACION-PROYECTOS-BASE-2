@@ -1,0 +1,160 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: examples/entrada/hola_mundo.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 64
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 1 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++--------+-----------+------+---------+-------+---------+
+| Nombre | Categoría | Tipo | Alcance | Línea | Detalle |
++--------+-----------+------+---------+-------+---------+
++--------+-----------+------+---------+-------+---------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 65  (temporales T: 29, etiquetas L: 2, relaciones R: 2, bloques E: 8)
+
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------+
+| No. | OPERADOR            | ARG1                                 | ARG2                                           | RESULTADO |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------+
+| 1   | SENTENCIA 1         | SELECT 'Hola, mundo' AS saludo, 2... |                                                |           |
+| 2   |   FILA_VACIA        | -                                    | -                                              | R1        |
+| 3   |   DEF_EXPR          | -                                    | -                                              | E1        |
+| 4   |     CONST           | 'Hola, mundo'                        | -                                              | T1        |
+| 5   |     RETURN          | T1                                   | -                                              | -         |
+| 6   |   FIN_EXPR          | -                                    | -                                              | E1        |
+| 7   |   DEF_EXPR          | -                                    | -                                              | E2        |
+| 8   |     CONST           | 2                                    | -                                              | T2        |
+| 9   |     CONST           | 3                                    | -                                              | T3        |
+| 10  |     CONST           | 4                                    | -                                              | T4        |
+| 11  |     *               | T3                                   | T4                                             | T5        |
+| 12  |     +               | T2                                   | T5                                             | T6        |
+| 13  |     RETURN          | T6                                   | -                                              | -         |
+| 14  |   FIN_EXPR          | -                                    | -                                              | E2        |
+| 15  |   DEF_EXPR          | -                                    | -                                              | E3        |
+| 16  |     CONST           | 2                                    | -                                              | T7        |
+| 17  |     CONST           | 3                                    | -                                              | T8        |
+| 18  |     +               | T7                                   | T8                                             | T9        |
+| 19  |     CONST           | 4                                    | -                                              | T10       |
+| 20  |     *               | T9                                   | T10                                            | T11       |
+| 21  |     RETURN          | T11                                  | -                                              | -         |
+| 22  |   FIN_EXPR          | -                                    | -                                              | E3        |
+| 23  |   DEF_EXPR          | -                                    | -                                              | E4        |
+| 24  |     CONST           | 'sqlexer'                            | -                                              | T12       |
+| 25  |     PARAM           | T12                                  | -                                              | -         |
+| 26  |     CALL            | UPPER                                | 1                                              | T13       |
+| 27  |     RETURN          | T13                                  | -                                              | -         |
+| 28  |   FIN_EXPR          | -                                    | -                                              | E4        |
+| 29  |   DEF_EXPR          | -                                    | -                                              | E5        |
+| 30  |     CONST           | 'transpilador'                       | -                                              | T14       |
+| 31  |     PARAM           | T14                                  | -                                              | -         |
+| 32  |     CALL            | LENGTH                               | 1                                              | T15       |
+| 33  |     RETURN          | T15                                  | -                                              | -         |
+| 34  |   FIN_EXPR          | -                                    | -                                              | E5        |
+| 35  |   DEF_EXPR          | -                                    | -                                              | E6        |
+| 36  |     CONST           | 10                                   | -                                              | T16       |
+| 37  |     CONST           | 4                                    | -                                              | T17       |
+| 38  |     /               | T16                                  | T17                                            | T18       |
+| 39  |     RETURN          | T18                                  | -                                              | -         |
+| 40  |   FIN_EXPR          | -                                    | -                                              | E6        |
+| 41  |   DEF_EXPR          | -                                    | -                                              | E7        |
+| 42  |     CONST           | 10                                   | -                                              | T19       |
+| 43  |     CONST           | 4.0                                  | -                                              | T20       |
+| 44  |     /               | T19                                  | T20                                            | T21       |
+| 45  |     RETURN          | T21                                  | -                                              | -         |
+| 46  |   FIN_EXPR          | -                                    | -                                              | E7        |
+| 47  |   DEF_EXPR          | -                                    | -                                              | E8        |
+| 48  |     CONST           | 7                                    | -                                              | T23       |
+| 49  |     CONST           | 2                                    | -                                              | T24       |
+| 50  |     %               | T23                                  | T24                                            | T25       |
+| 51  |     CONST           | 0                                    | -                                              | T26       |
+| 52  |     ==              | T25                                  | T26                                            | T27       |
+| 53  |     SALTAR_SI_FALSO | T27                                  | -                                              | L2        |
+| 54  |     CONST           | 'par'                                | -                                              | T28       |
+| 55  |     =               | T28                                  | -                                              | T22       |
+| 56  |     SALTAR          | -                                    | -                                              | L1        |
+| 57  |     ETIQUETA        | -                                    | -                                              | L2        |
+| 58  |     CONST           | 'impar'                              | -                                              | T29       |
+| 59  |     =               | T29                                  | -                                              | T22       |
+| 60  |     ETIQUETA        | -                                    | -                                              | L1        |
+| 61  |     RETURN          | T22                                  | -                                              | -         |
+| 62  |   FIN_EXPR          | -                                    | -                                              | E8        |
+| 63  |   PROYECTAR         | R1                                   | [E1 AS saludo, E2 AS aritmetica, E3 AS con_... | R2        |
+| 64  |   MOSTRAR           | R2                                   | -                                              | -         |
+| 65  | FIN_SENTENCIA       | 1                                    | -                                              | -         |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------+
+
+Tercetos:
+Sentencia 1: SELECT 'Hola, mundo' AS saludo, 2 + 3 * 4 AS aritmetica, (2 + 3) * 4 AS con_parentesis, UPPER('sqlexer') AS nombre, LENGTH('transpilador') AS letras, 10 / 4 AS division_entera, 10 / 4.0 AS division_decimal, CASE WHEN 7 % 2 = 0 THEN 'par' ELSE 'impar' END AS siete_es;
+  E1:
+     1. (ret, 'Hola, mundo')
+  E2:
+     1. (*, 3, 4)
+     2. (+, 2, (1))
+     3. (ret, (2))
+  E3:
+     1. (+, 2, 3)
+     2. (*, (1), 4)
+     3. (ret, (2))
+  E4:
+     1. (param, 'sqlexer')
+     2. (call, UPPER, 1)
+     3. (ret, (2))
+  E5:
+     1. (param, 'transpilador')
+     2. (call, LENGTH, 1)
+     3. (ret, (2))
+  E6:
+     1. (/, 10, 4)
+     2. (ret, (1))
+  E7:
+     1. (/, 10, 4.0)
+     2. (ret, (1))
+  E8:
+     1. (%, 7, 2)
+     2. (==, (1), 0)
+     3. (saltar si falso, (2), (6))
+     4. (=, T22, 'par')
+     5. (saltar, , (7))
+     6. (=, T22, 'impar')
+     7. (ret, T22)
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 80 líneas (sintaxis verificada).
+  examples/salida/hola_mundo_intermedio.txt
+  examples/salida/hola_mundo_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] SELECT 'Hola, mundo' AS saludo, 2 + 3 * 4 AS aritmetica, (2 + 3) * ...
++-------------+------------+----------------+---------+--------+-----------------+------------------+----------+
+| saludo      | aritmetica | con_parentesis | nombre  | letras | division_entera | division_decimal | siete_es |
++-------------+------------+----------------+---------+--------+-----------------+------------------+----------+
+| Hola, mundo | 14         | 20             | SQLEXER | 12     | 2               | 2.5              | impar    |
++-------------+------------+----------------+---------+--------+-----------------+------------------+----------+
+  (1 fila)
+
+============================================================
+Ejecución terminada: 1 sentencias, 0 con error.
+
+Código de salida: 0
