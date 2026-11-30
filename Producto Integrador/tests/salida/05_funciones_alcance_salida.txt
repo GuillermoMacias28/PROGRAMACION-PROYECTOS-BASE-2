@@ -1,0 +1,106 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/05_funciones_alcance.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 308
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 10 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++-----------+-----------+--------------+--------------------+-------+--------------------------------------------------------------+
+| Nombre    | Categoría | Tipo         | Alcance            | Línea | Detalle                                                      |
++-----------+-----------+--------------+--------------------+-------+--------------------------------------------------------------+
+| n         | VARIABLE  | INT          | global             | 7     |                                                              |
+| mensaje   | VARIABLE  | VARCHAR(30)  | global             | 8     |                                                              |
+| fibonacci | FUNCION   | INT          | global             | 10    | (n INT) -> INT                                               |
+| n         | PARAMETRO | INT          | FUNCTION fibonacci | 10    |                                                              |
+| potencia  | FUNCION   | INT          | global             | 14    | (base INT, exponente INT) -> INT                             |
+| base      | PARAMETRO | INT          | FUNCTION potencia  | 14    |                                                              |
+| exponente | PARAMETRO | INT          | FUNCTION potencia  | 14    |                                                              |
+| describir | FUNCION   | VARCHAR(40)  | global             | 18    | (valor INT) -> VARCHAR(40)                                   |
+| valor     | PARAMETRO | INT          | FUNCTION describir | 18    |                                                              |
+| mensaje   | VARIABLE  | VARCHAR(30)  | FUNCTION describir | 19    |                                                              |
+| promedio3 | FUNCION   | DECIMAL(8,2) | global             | 29    | (a DECIMAL(8,2), b DECIMAL(8,2), c DECIMAL(8,2)) -> DECIM... |
+| a         | PARAMETRO | DECIMAL(8,2) | FUNCTION promedio3 | 29    |                                                              |
+| b         | PARAMETRO | DECIMAL(8,2) | FUNCTION promedio3 | 29    |                                                              |
+| c         | PARAMETRO | DECIMAL(8,2) | FUNCTION promedio3 | 29    |                                                              |
++-----------+-----------+--------------+--------------------+-------+--------------------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 264  (temporales T: 100, etiquetas L: 11, relaciones R: 16, bloques E: 19)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 269 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/05_funciones_alcance_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/05_funciones_alcance_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] DECLARE n INT = 100;
+Variable 'n' (INT) declarada = 100.
+[2] DECLARE mensaje VARCHAR(30) = 'variable global';
+Variable 'mensaje' (VARCHAR(30)) declarada = variable global.
+[3] CREATE FUNCTION fibonacci(n INT) INT BEGIN SELECT CASE WHEN n <= 1 ...
+FUNCTION 'fibonacci' creado.
+[4] CREATE FUNCTION potencia(base INT, exponente INT) INT BEGIN SELECT ...
+FUNCTION 'potencia' creado.
+[5] CREATE FUNCTION describir(valor INT) VARCHAR(40) BEGIN DECLARE mens...
+FUNCTION 'describir' creado.
+[6] CREATE FUNCTION promedio3(a DECIMAL(8,2), b DECIMAL(8,2), c DECIMAL...
+FUNCTION 'promedio3' creado.
+[7] SELECT fibonacci(10) AS fib_10, potencia(2, 10) AS dos_a_la_10, pro...
++--------+-------------+----------+
+| fib_10 | dos_a_la_10 | promedio |
++--------+-------------+----------+
+| 55     | 1024        | 8.5      |
++--------+-------------+----------+
+  (1 fila)
+
+[8] SELECT describir(7) AS siete, describir(8) AS ocho, describir(0) AS...
++--------------+------------+------+------------+
+| siete        | ocho       | cero | menos_tres |
++--------------+------------+------+------------+
+| impar, local | par, local | cero | negativo   |
++--------------+------------+------+------------+
+  (1 fila)
+
+[9] SELECT n AS n_global, mensaje AS mensaje_global, fibonacci(n - 90) ...
++----------+-----------------+-------------------+
+| n_global | mensaje_global  | fib_de_n_menos_90 |
++----------+-----------------+-------------------+
+| 100      | variable global | 55                |
++----------+-----------------+-------------------+
+  (1 fila)
+
+[10] SELECT potencia(3, 4) - fibonacci(7) * 2 AS calculo, CASE WHEN fibo...
++---------+--------------+
+| calculo | comparacion  |
++---------+--------------+
+| 55      | fib(12) gana |
++---------+--------------+
+  (1 fila)
+
+============================================================
+Ejecución terminada: 10 sentencias, 0 con error.
+
+Código de salida: 0

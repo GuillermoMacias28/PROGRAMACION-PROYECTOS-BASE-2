@@ -1,0 +1,232 @@
+Archivo fuente: 06_errores_ejecucion.sql
+
+Código intermedio (cuartetos): 142 instrucciones
+
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| No. | OPERADOR      | ARG1                                 | ARG2                                           | RESULTADO       |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 1   | SENTENCIA 1   | CREATE TABLE cuentas (id INT PRIM... |                                                |                 |
+| 2   |   DEF_EXPR    | -                                    | -                                              | E1              |
+| 3   |     COL       | -                                    | saldo                                          | T1              |
+| 4   |     CONST     | 0                                    | -                                              | T2              |
+| 5   |     >=        | T1                                   | T2                                             | T3              |
+| 6   |     RETURN    | T3                                   | -                                              | -               |
+| 7   |   FIN_EXPR    | -                                    | -                                              | E1              |
+| 8   |   CREAR_TABLA | cuentas                              | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []              |
+| 9   | FIN_SENTENCIA | 1                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 10  | SENTENCIA 2   | CREATE TABLE pagos (folio INT PRI... |                                                |                 |
+| 11  |   CREAR_TABLA | pagos                                | [{nombre: folio, tipo: INT, pk: TRUE}, {nom... | []              |
+| 12  | FIN_SENTENCIA | 2                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 13  | SENTENCIA 3   | DECLARE divisor INT = 0;             |                                                |                 |
+| 14  |   DEF_EXPR    | -                                    | -                                              | E2              |
+| 15  |     CONST     | 0                                    | -                                              | T4              |
+| 16  |     RETURN    | T4                                   | -                                              | -               |
+| 17  |   FIN_EXPR    | -                                    | -                                              | E2              |
+| 18  |   DECLARAR    | divisor                              | INT                                            | E2              |
+| 19  | FIN_SENTENCIA | 3                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 20  | SENTENCIA 4   | INSERT INTO cuentas VALUES (1, 'A... |                                                |                 |
+| 21  |   DEF_EXPR    | -                                    | -                                              | E3              |
+| 22  |     CONST     | 1                                    | -                                              | T5              |
+| 23  |     RETURN    | T5                                   | -                                              | -               |
+| 24  |   FIN_EXPR    | -                                    | -                                              | E3              |
+| 25  |   DEF_EXPR    | -                                    | -                                              | E4              |
+| 26  |     CONST     | 'Ana'                                | -                                              | T6              |
+| 27  |     RETURN    | T6                                   | -                                              | -               |
+| 28  |   FIN_EXPR    | -                                    | -                                              | E4              |
+| 29  |   DEF_EXPR    | -                                    | -                                              | E5              |
+| 30  |     CONST     | 500                                  | -                                              | T7              |
+| 31  |     RETURN    | T7                                   | -                                              | -               |
+| 32  |   FIN_EXPR    | -                                    | -                                              | E5              |
+| 33  |   INSERTAR    | cuentas                              | -                                              | [E3, E4, E5]    |
+| 34  |   DEF_EXPR    | -                                    | -                                              | E6              |
+| 35  |     CONST     | 2                                    | -                                              | T8              |
+| 36  |     RETURN    | T8                                   | -                                              | -               |
+| 37  |   FIN_EXPR    | -                                    | -                                              | E6              |
+| 38  |   DEF_EXPR    | -                                    | -                                              | E7              |
+| 39  |     CONST     | 'Luis'                               | -                                              | T9              |
+| 40  |     RETURN    | T9                                   | -                                              | -               |
+| 41  |   FIN_EXPR    | -                                    | -                                              | E7              |
+| 42  |   DEF_EXPR    | -                                    | -                                              | E8              |
+| 43  |     CONST     | 0                                    | -                                              | T10             |
+| 44  |     RETURN    | T10                                  | -                                              | -               |
+| 45  |   FIN_EXPR    | -                                    | -                                              | E8              |
+| 46  |   INSERTAR    | cuentas                              | -                                              | [E6, E7, E8]    |
+| 47  | FIN_SENTENCIA | 4                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 48  | SENTENCIA 5   | SELECT saldo / divisor AS divisio... |                                                |                 |
+| 49  |   SCAN        | cuentas                              | cuentas                                        | R1              |
+| 50  |   DEF_EXPR    | -                                    | -                                              | E9              |
+| 51  |     COL       | -                                    | saldo                                          | T11             |
+| 52  |     COL       | -                                    | divisor                                        | T12             |
+| 53  |     /         | T11                                  | T12                                            | T13             |
+| 54  |     RETURN    | T13                                  | -                                              | -               |
+| 55  |   FIN_EXPR    | -                                    | -                                              | E9              |
+| 56  |   PROYECTAR   | R1                                   | [E9 AS division]                               | R2              |
+| 57  |   MOSTRAR     | R2                                   | -                                              | -               |
+| 58  | FIN_SENTENCIA | 5                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 59  | SENTENCIA 6   | INSERT INTO cuentas VALUES (1, 'R... |                                                |                 |
+| 60  |   DEF_EXPR    | -                                    | -                                              | E10             |
+| 61  |     CONST     | 1                                    | -                                              | T14             |
+| 62  |     RETURN    | T14                                  | -                                              | -               |
+| 63  |   FIN_EXPR    | -                                    | -                                              | E10             |
+| 64  |   DEF_EXPR    | -                                    | -                                              | E11             |
+| 65  |     CONST     | 'Repetido'                           | -                                              | T15             |
+| 66  |     RETURN    | T15                                  | -                                              | -               |
+| 67  |   FIN_EXPR    | -                                    | -                                              | E11             |
+| 68  |   DEF_EXPR    | -                                    | -                                              | E12             |
+| 69  |     CONST     | 10                                   | -                                              | T16             |
+| 70  |     RETURN    | T16                                  | -                                              | -               |
+| 71  |   FIN_EXPR    | -                                    | -                                              | E12             |
+| 72  |   INSERTAR    | cuentas                              | -                                              | [E10, E11, E12] |
+| 73  | FIN_SENTENCIA | 6                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 74  | SENTENCIA 7   | INSERT INTO pagos VALUES (100, 99... |                                                |                 |
+| 75  |   DEF_EXPR    | -                                    | -                                              | E13             |
+| 76  |     CONST     | 100                                  | -                                              | T17             |
+| 77  |     RETURN    | T17                                  | -                                              | -               |
+| 78  |   FIN_EXPR    | -                                    | -                                              | E13             |
+| 79  |   DEF_EXPR    | -                                    | -                                              | E14             |
+| 80  |     CONST     | 99                                   | -                                              | T18             |
+| 81  |     RETURN    | T18                                  | -                                              | -               |
+| 82  |   FIN_EXPR    | -                                    | -                                              | E14             |
+| 83  |   DEF_EXPR    | -                                    | -                                              | E15             |
+| 84  |     CONST     | 50                                   | -                                              | T19             |
+| 85  |     RETURN    | T19                                  | -                                              | -               |
+| 86  |   FIN_EXPR    | -                                    | -                                              | E15             |
+| 87  |   INSERTAR    | pagos                                | -                                              | [E13, E14, E15] |
+| 88  | FIN_SENTENCIA | 7                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 89  | SENTENCIA 8   | UPDATE cuentas SET saldo = saldo ... |                                                |                 |
+| 90  |   DEF_EXPR    | -                                    | -                                              | E16             |
+| 91  |     COL       | -                                    | saldo                                          | T20             |
+| 92  |     CONST     | 600                                  | -                                              | T21             |
+| 93  |     -         | T20                                  | T21                                            | T22             |
+| 94  |     RETURN    | T22                                  | -                                              | -               |
+| 95  |   FIN_EXPR    | -                                    | -                                              | E16             |
+| 96  |   DEF_EXPR    | -                                    | -                                              | E17             |
+| 97  |     COL       | -                                    | id                                             | T23             |
+| 98  |     CONST     | 1                                    | -                                              | T24             |
+| 99  |     ==        | T23                                  | T24                                            | T25             |
+| 100 |     RETURN    | T25                                  | -                                              | -               |
+| 101 |   FIN_EXPR    | -                                    | -                                              | E17             |
+| 102 |   ACTUALIZAR  | cuentas                              | [E16 AS saldo]                                 | E17             |
+| 103 | FIN_SENTENCIA | 8                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 104 | SENTENCIA 9   | SELECT (SELECT titular FROM cuent... |                                                |                 |
+| 105 |   FILA_VACIA  | -                                    | -                                              | R3              |
+| 106 |   DEF_SUB     | -                                    | -                                              | S1              |
+| 107 |     SCAN      | cuentas                              | cuentas                                        | R4              |
+| 108 |     DEF_EXPR  | -                                    | -                                              | E19             |
+| 109 |       COL     | -                                    | titular                                        | T26             |
+| 110 |       RETURN  | T26                                  | -                                              | -               |
+| 111 |     FIN_EXPR  | -                                    | -                                              | E19             |
+| 112 |     PROYECTAR | R4                                   | [E19 AS titular]                               | R5              |
+| 113 |   FIN_SUB     | R5                                   | -                                              | S1              |
+| 114 |   DEF_EXPR    | -                                    | -                                              | E18             |
+| 115 |     ESCALAR   | S1                                   | -                                              | T27             |
+| 116 |     RETURN    | T27                                  | -                                              | -               |
+| 117 |   FIN_EXPR    | -                                    | -                                              | E18             |
+| 118 |   PROYECTAR   | R3                                   | [E18 AS unico]                                 | R6              |
+| 119 |   MOSTRAR     | R6                                   | -                                              | -               |
+| 120 | FIN_SENTENCIA | 9                                    | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+| 121 | SENTENCIA 10  | SELECT id, titular, saldo FROM cu... |                                                |                 |
+| 122 |   SCAN        | cuentas                              | cuentas                                        | R7              |
+| 123 |   DEF_EXPR    | -                                    | -                                              | E20             |
+| 124 |     COL       | -                                    | id                                             | T28             |
+| 125 |     RETURN    | T28                                  | -                                              | -               |
+| 126 |   FIN_EXPR    | -                                    | -                                              | E20             |
+| 127 |   DEF_EXPR    | -                                    | -                                              | E21             |
+| 128 |     COL       | -                                    | titular                                        | T29             |
+| 129 |     RETURN    | T29                                  | -                                              | -               |
+| 130 |   FIN_EXPR    | -                                    | -                                              | E21             |
+| 131 |   DEF_EXPR    | -                                    | -                                              | E22             |
+| 132 |     COL       | -                                    | saldo                                          | T30             |
+| 133 |     RETURN    | T30                                  | -                                              | -               |
+| 134 |   FIN_EXPR    | -                                    | -                                              | E22             |
+| 135 |   PROYECTAR   | R7                                   | [E20 AS id, E21 AS titular, E22 AS saldo]      | R8              |
+| 136 |   DEF_EXPR    | -                                    | -                                              | E23             |
+| 137 |     COL       | -                                    | id                                             | T31             |
+| 138 |     RETURN    | T31                                  | -                                              | -               |
+| 139 |   FIN_EXPR    | -                                    | -                                              | E23             |
+| 140 |   ORDENAR     | R8                                   | [E23 ASC]                                      | R9              |
+| 141 |   MOSTRAR     | R9                                   | -                                              | -               |
+| 142 | FIN_SENTENCIA | 10                                   | -                                              | -               |
++-----+---------------+--------------------------------------+------------------------------------------------+-----------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: CREATE TABLE cuentas (id INT PRIMARY KEY, titular VARCHAR(20) NOT NULL, saldo DECIMAL(10,2) CHECK (saldo >= 0));
+  E1:
+     1. (>=, saldo, 0)
+     2. (ret, (1))
+
+Sentencia 2: CREATE TABLE pagos (folio INT PRIMARY KEY, cuenta INT REFERENCES cuentas(id), monto DECIMAL(10,2));
+
+Sentencia 3: DECLARE divisor INT = 0;
+  E2:
+     1. (ret, 0)
+
+Sentencia 4: INSERT INTO cuentas VALUES (1, 'Ana', 500), (2, 'Luis', 0);
+  E3:
+     1. (ret, 1)
+  E4:
+     1. (ret, 'Ana')
+  E5:
+     1. (ret, 500)
+  E6:
+     1. (ret, 2)
+  E7:
+     1. (ret, 'Luis')
+  E8:
+     1. (ret, 0)
+
+Sentencia 5: SELECT saldo / divisor AS division FROM cuentas;
+  E9:
+     1. (/, saldo, divisor)
+     2. (ret, (1))
+
+Sentencia 6: INSERT INTO cuentas VALUES (1, 'Repetido', 10);
+  E10:
+     1. (ret, 1)
+  E11:
+     1. (ret, 'Repetido')
+  E12:
+     1. (ret, 10)
+
+Sentencia 7: INSERT INTO pagos VALUES (100, 99, 50);
+  E13:
+     1. (ret, 100)
+  E14:
+     1. (ret, 99)
+  E15:
+     1. (ret, 50)
+
+Sentencia 8: UPDATE cuentas SET saldo = saldo - 600 WHERE id = 1;
+  E16:
+     1. (-, saldo, 600)
+     2. (ret, (1))
+  E17:
+     1. (==, id, 1)
+     2. (ret, (1))
+
+Sentencia 9: SELECT (SELECT titular FROM cuentas) AS unico;
+  E19:
+     1. (ret, titular)
+  E18:
+     1. (ESCALAR, S1)
+     2. (ret, (1))
+
+Sentencia 10: SELECT id, titular, saldo FROM cuentas ORDER BY id;
+  E20:
+     1. (ret, id)
+  E21:
+     1. (ret, titular)
+  E22:
+     1. (ret, saldo)
+  E23:
+     1. (ret, id)

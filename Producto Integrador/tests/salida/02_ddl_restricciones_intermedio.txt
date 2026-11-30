@@ -1,0 +1,604 @@
+Archivo fuente: 02_ddl_restricciones.sql
+
+Código intermedio (cuartetos): 373 instrucciones
+
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| No. | OPERADOR            | ARG1                                 | ARG2                                           | RESULTADO                      |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 1   | SENTENCIA 1         | CREATE DATABASE escuela;             |                                                |                                |
+| 2   |   CREAR_OBJETO      | DATABASE                             | escuela                                        | -                              |
+| 3   | FIN_SENTENCIA       | 1                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 4   | SENTENCIA 2         | CREATE SCHEMA academico;             |                                                |                                |
+| 5   |   CREAR_OBJETO      | SCHEMA                               | academico                                      | -                              |
+| 6   | FIN_SENTENCIA       | 2                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 7   | SENTENCIA 3         | CREATE TABLE alumnos ( matricula ... |                                                |                                |
+| 8   |   DEF_EXPR          | -                                    | -                                              | E1                             |
+| 9   |     CONST           | 'ISC'                                | -                                              | T1                             |
+| 10  |     RETURN          | T1                                   | -                                              | -                              |
+| 11  |   FIN_EXPR          | -                                    | -                                              | E1                             |
+| 12  |   DEF_EXPR          | -                                    | -                                              | E2                             |
+| 13  |     COL             | -                                    | promedio                                       | T2                             |
+| 14  |     CONST           | 0                                    | -                                              | T3                             |
+| 15  |     >=              | T2                                   | T3                                             | T4                             |
+| 16  |     COL             | -                                    | promedio                                       | T5                             |
+| 17  |     CONST           | 10                                   | -                                              | T6                             |
+| 18  |     <=              | T5                                   | T6                                             | T7                             |
+| 19  |     AND             | T4                                   | T7                                             | T8                             |
+| 20  |     RETURN          | T8                                   | -                                              | -                              |
+| 21  |   FIN_EXPR          | -                                    | -                                              | E2                             |
+| 22  |   CREAR_TABLA       | alumnos                              | [{nombre: matricula, tipo: INT, pk: TRUE}, ... | []                             |
+| 23  | FIN_SENTENCIA       | 3                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 24  | SENTENCIA 4         | CREATE TABLE materias ( clave VAR... |                                                |                                |
+| 25  |   DEF_EXPR          | -                                    | -                                              | E3                             |
+| 26  |     CONST           | 5                                    | -                                              | T9                             |
+| 27  |     RETURN          | T9                                   | -                                              | -                              |
+| 28  |   FIN_EXPR          | -                                    | -                                              | E3                             |
+| 29  |   CREAR_TABLA       | materias                             | [{nombre: clave, tipo: VARCHAR(8), pk: TRUE... | []                             |
+| 30  | FIN_SENTENCIA       | 4                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 31  | SENTENCIA 5         | CREATE TABLE inscripciones ( id I... |                                                |                                |
+| 32  |   DEF_EXPR          | -                                    | -                                              | E4                             |
+| 33  |     COL             | -                                    | calificacion                                   | T10                            |
+| 34  |     CONST           | 0                                    | -                                              | T11                            |
+| 35  |     CONST           | 100                                  | -                                              | T12                            |
+| 36  |     >=              | T10                                  | T11                                            | T13                            |
+| 37  |     <=              | T10                                  | T12                                            | T14                            |
+| 38  |     AND             | T13                                  | T14                                            | T15                            |
+| 39  |     RETURN          | T15                                  | -                                              | -                              |
+| 40  |   FIN_EXPR          | -                                    | -                                              | E4                             |
+| 41  |   CREAR_TABLA       | inscripciones                        | [{nombre: id, tipo: INT, pk: TRUE, auto: TR... | [{tipo: FOREIGN KEY, nombre... |
+| 42  | FIN_SENTENCIA       | 5                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 43  | SENTENCIA 6         | CREATE UNIQUE INDEX idx_inscripci... |                                                |                                |
+| 44  |   CREAR_INDICE      | idx_inscripcion                      | inscripciones                                  | {columnas: [matricula, clav... |
+| 45  | FIN_SENTENCIA       | 6                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 46  | SENTENCIA 7         | INSERT INTO alumnos (matricula, n... |                                                |                                |
+| 47  |   DEF_EXPR          | -                                    | -                                              | E5                             |
+| 48  |     CONST           | 1001                                 | -                                              | T16                            |
+| 49  |     RETURN          | T16                                  | -                                              | -                              |
+| 50  |   FIN_EXPR          | -                                    | -                                              | E5                             |
+| 51  |   DEF_EXPR          | -                                    | -                                              | E6                             |
+| 52  |     CONST           | 'Andrea Salinas'                     | -                                              | T17                            |
+| 53  |     RETURN          | T17                                  | -                                              | -                              |
+| 54  |   FIN_EXPR          | -                                    | -                                              | E6                             |
+| 55  |   DEF_EXPR          | -                                    | -                                              | E7                             |
+| 56  |     CONST           | 9.4                                  | -                                              | T18                            |
+| 57  |     RETURN          | T18                                  | -                                              | -                              |
+| 58  |   FIN_EXPR          | -                                    | -                                              | E7                             |
+| 59  |   INSERTAR          | alumnos                              | [matricula, nombre, promedio]                  | [E5, E6, E7]                   |
+| 60  |   DEF_EXPR          | -                                    | -                                              | E8                             |
+| 61  |     CONST           | 1002                                 | -                                              | T19                            |
+| 62  |     RETURN          | T19                                  | -                                              | -                              |
+| 63  |   FIN_EXPR          | -                                    | -                                              | E8                             |
+| 64  |   DEF_EXPR          | -                                    | -                                              | E9                             |
+| 65  |     CONST           | 'Bruno Castillo'                     | -                                              | T20                            |
+| 66  |     RETURN          | T20                                  | -                                              | -                              |
+| 67  |   FIN_EXPR          | -                                    | -                                              | E9                             |
+| 68  |   DEF_EXPR          | -                                    | -                                              | E10                            |
+| 69  |     CONST           | 8.1                                  | -                                              | T21                            |
+| 70  |     RETURN          | T21                                  | -                                              | -                              |
+| 71  |   FIN_EXPR          | -                                    | -                                              | E10                            |
+| 72  |   INSERTAR          | alumnos                              | [matricula, nombre, promedio]                  | [E8, E9, E10]                  |
+| 73  |   DEF_EXPR          | -                                    | -                                              | E11                            |
+| 74  |     CONST           | 1003                                 | -                                              | T22                            |
+| 75  |     RETURN          | T22                                  | -                                              | -                              |
+| 76  |   FIN_EXPR          | -                                    | -                                              | E11                            |
+| 77  |   DEF_EXPR          | -                                    | -                                              | E12                            |
+| 78  |     CONST           | 'Carla Ibarra'                       | -                                              | T23                            |
+| 79  |     RETURN          | T23                                  | -                                              | -                              |
+| 80  |   FIN_EXPR          | -                                    | -                                              | E12                            |
+| 81  |   DEF_EXPR          | -                                    | -                                              | E13                            |
+| 82  |     CONST           | 7.6                                  | -                                              | T24                            |
+| 83  |     RETURN          | T24                                  | -                                              | -                              |
+| 84  |   FIN_EXPR          | -                                    | -                                              | E13                            |
+| 85  |   INSERTAR          | alumnos                              | [matricula, nombre, promedio]                  | [E11, E12, E13]                |
+| 86  | FIN_SENTENCIA       | 7                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 87  | SENTENCIA 8         | INSERT INTO alumnos VALUES (1004,... |                                                |                                |
+| 88  |   DEF_EXPR          | -                                    | -                                              | E14                            |
+| 89  |     CONST           | 1004                                 | -                                              | T25                            |
+| 90  |     RETURN          | T25                                  | -                                              | -                              |
+| 91  |   FIN_EXPR          | -                                    | -                                              | E14                            |
+| 92  |   DEF_EXPR          | -                                    | -                                              | E15                            |
+| 93  |     CONST           | 'Diego Fuentes'                      | -                                              | T26                            |
+| 94  |     RETURN          | T26                                  | -                                              | -                              |
+| 95  |   FIN_EXPR          | -                                    | -                                              | E15                            |
+| 96  |   DEF_EXPR          | -                                    | -                                              | E16                            |
+| 97  |     CONST           | 'IME'                                | -                                              | T27                            |
+| 98  |     RETURN          | T27                                  | -                                              | -                              |
+| 99  |   FIN_EXPR          | -                                    | -                                              | E16                            |
+| 100 |   DEF_EXPR          | -                                    | -                                              | E17                            |
+| 101 |     CONST           | 8.8                                  | -                                              | T28                            |
+| 102 |     RETURN          | T28                                  | -                                              | -                              |
+| 103 |   FIN_EXPR          | -                                    | -                                              | E17                            |
+| 104 |   INSERTAR          | alumnos                              | -                                              | [E14, E15, E16, E17]           |
+| 105 | FIN_SENTENCIA       | 8                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 106 | SENTENCIA 9         | INSERT INTO materias (clave, nomb... |                                                |                                |
+| 107 |   DEF_EXPR          | -                                    | -                                              | E18                            |
+| 108 |     CONST           | 'PSB2'                               | -                                              | T29                            |
+| 109 |     RETURN          | T29                                  | -                                              | -                              |
+| 110 |   FIN_EXPR          | -                                    | -                                              | E18                            |
+| 111 |   DEF_EXPR          | -                                    | -                                              | E19                            |
+| 112 |     CONST           | 'Programación de Sistemas de Base 2' | -                                              | T30                            |
+| 113 |     RETURN          | T30                                  | -                                              | -                              |
+| 114 |   FIN_EXPR          | -                                    | -                                              | E19                            |
+| 115 |   DEF_EXPR          | -                                    | -                                              | E20                            |
+| 116 |     CONST           | 8                                    | -                                              | T31                            |
+| 117 |     RETURN          | T31                                  | -                                              | -                              |
+| 118 |   FIN_EXPR          | -                                    | -                                              | E20                            |
+| 119 |   INSERTAR          | materias                             | [clave, nombre, creditos]                      | [E18, E19, E20]                |
+| 120 |   DEF_EXPR          | -                                    | -                                              | E21                            |
+| 121 |     CONST           | 'BD1'                                | -                                              | T32                            |
+| 122 |     RETURN          | T32                                  | -                                              | -                              |
+| 123 |   FIN_EXPR          | -                                    | -                                              | E21                            |
+| 124 |   DEF_EXPR          | -                                    | -                                              | E22                            |
+| 125 |     CONST           | 'Bases de Datos'                     | -                                              | T33                            |
+| 126 |     RETURN          | T33                                  | -                                              | -                              |
+| 127 |   FIN_EXPR          | -                                    | -                                              | E22                            |
+| 128 |   DEF_EXPR          | -                                    | -                                              | E23                            |
+| 129 |     CONST           | 6                                    | -                                              | T34                            |
+| 130 |     RETURN          | T34                                  | -                                              | -                              |
+| 131 |   FIN_EXPR          | -                                    | -                                              | E23                            |
+| 132 |   INSERTAR          | materias                             | [clave, nombre, creditos]                      | [E21, E22, E23]                |
+| 133 | FIN_SENTENCIA       | 9                                    | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 134 | SENTENCIA 10        | INSERT INTO materias (clave, nomb... |                                                |                                |
+| 135 |   DEF_EXPR          | -                                    | -                                              | E24                            |
+| 136 |     CONST           | 'RED'                                | -                                              | T35                            |
+| 137 |     RETURN          | T35                                  | -                                              | -                              |
+| 138 |   FIN_EXPR          | -                                    | -                                              | E24                            |
+| 139 |   DEF_EXPR          | -                                    | -                                              | E25                            |
+| 140 |     CONST           | 'Redes de Computadoras'              | -                                              | T36                            |
+| 141 |     RETURN          | T36                                  | -                                              | -                              |
+| 142 |   FIN_EXPR          | -                                    | -                                              | E25                            |
+| 143 |   INSERTAR          | materias                             | [clave, nombre]                                | [E24, E25]                     |
+| 144 | FIN_SENTENCIA       | 10                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 145 | SENTENCIA 11        | INSERT INTO inscripciones (matric... |                                                |                                |
+| 146 |   DEF_EXPR          | -                                    | -                                              | E26                            |
+| 147 |     CONST           | 1001                                 | -                                              | T37                            |
+| 148 |     RETURN          | T37                                  | -                                              | -                              |
+| 149 |   FIN_EXPR          | -                                    | -                                              | E26                            |
+| 150 |   DEF_EXPR          | -                                    | -                                              | E27                            |
+| 151 |     CONST           | 'PSB2'                               | -                                              | T38                            |
+| 152 |     RETURN          | T38                                  | -                                              | -                              |
+| 153 |   FIN_EXPR          | -                                    | -                                              | E27                            |
+| 154 |   DEF_EXPR          | -                                    | -                                              | E28                            |
+| 155 |     CONST           | 95                                   | -                                              | T39                            |
+| 156 |     RETURN          | T39                                  | -                                              | -                              |
+| 157 |   FIN_EXPR          | -                                    | -                                              | E28                            |
+| 158 |   INSERTAR          | inscripciones                        | [matricula, clave, calificacion]               | [E26, E27, E28]                |
+| 159 |   DEF_EXPR          | -                                    | -                                              | E29                            |
+| 160 |     CONST           | 1001                                 | -                                              | T40                            |
+| 161 |     RETURN          | T40                                  | -                                              | -                              |
+| 162 |   FIN_EXPR          | -                                    | -                                              | E29                            |
+| 163 |   DEF_EXPR          | -                                    | -                                              | E30                            |
+| 164 |     CONST           | 'BD1'                                | -                                              | T41                            |
+| 165 |     RETURN          | T41                                  | -                                              | -                              |
+| 166 |   FIN_EXPR          | -                                    | -                                              | E30                            |
+| 167 |   DEF_EXPR          | -                                    | -                                              | E31                            |
+| 168 |     CONST           | 88                                   | -                                              | T42                            |
+| 169 |     RETURN          | T42                                  | -                                              | -                              |
+| 170 |   FIN_EXPR          | -                                    | -                                              | E31                            |
+| 171 |   INSERTAR          | inscripciones                        | [matricula, clave, calificacion]               | [E29, E30, E31]                |
+| 172 |   DEF_EXPR          | -                                    | -                                              | E32                            |
+| 173 |     CONST           | 1002                                 | -                                              | T43                            |
+| 174 |     RETURN          | T43                                  | -                                              | -                              |
+| 175 |   FIN_EXPR          | -                                    | -                                              | E32                            |
+| 176 |   DEF_EXPR          | -                                    | -                                              | E33                            |
+| 177 |     CONST           | 'PSB2'                               | -                                              | T44                            |
+| 178 |     RETURN          | T44                                  | -                                              | -                              |
+| 179 |   FIN_EXPR          | -                                    | -                                              | E33                            |
+| 180 |   DEF_EXPR          | -                                    | -                                              | E34                            |
+| 181 |     CONST           | 65                                   | -                                              | T45                            |
+| 182 |     RETURN          | T45                                  | -                                              | -                              |
+| 183 |   FIN_EXPR          | -                                    | -                                              | E34                            |
+| 184 |   INSERTAR          | inscripciones                        | [matricula, clave, calificacion]               | [E32, E33, E34]                |
+| 185 |   DEF_EXPR          | -                                    | -                                              | E35                            |
+| 186 |     CONST           | 1003                                 | -                                              | T46                            |
+| 187 |     RETURN          | T46                                  | -                                              | -                              |
+| 188 |   FIN_EXPR          | -                                    | -                                              | E35                            |
+| 189 |   DEF_EXPR          | -                                    | -                                              | E36                            |
+| 190 |     CONST           | 'RED'                                | -                                              | T47                            |
+| 191 |     RETURN          | T47                                  | -                                              | -                              |
+| 192 |   FIN_EXPR          | -                                    | -                                              | E36                            |
+| 193 |   DEF_EXPR          | -                                    | -                                              | E37                            |
+| 194 |     CONST           | 72                                   | -                                              | T48                            |
+| 195 |     RETURN          | T48                                  | -                                              | -                              |
+| 196 |   FIN_EXPR          | -                                    | -                                              | E37                            |
+| 197 |   INSERTAR          | inscripciones                        | [matricula, clave, calificacion]               | [E35, E36, E37]                |
+| 198 |   DEF_EXPR          | -                                    | -                                              | E38                            |
+| 199 |     CONST           | 1004                                 | -                                              | T49                            |
+| 200 |     RETURN          | T49                                  | -                                              | -                              |
+| 201 |   FIN_EXPR          | -                                    | -                                              | E38                            |
+| 202 |   DEF_EXPR          | -                                    | -                                              | E39                            |
+| 203 |     CONST           | 'PSB2'                               | -                                              | T50                            |
+| 204 |     RETURN          | T50                                  | -                                              | -                              |
+| 205 |   FIN_EXPR          | -                                    | -                                              | E39                            |
+| 206 |   DEF_EXPR          | -                                    | -                                              | E40                            |
+| 207 |     CONST           | NULL                                 | -                                              | T51                            |
+| 208 |     RETURN          | T51                                  | -                                              | -                              |
+| 209 |   FIN_EXPR          | -                                    | -                                              | E40                            |
+| 210 |   INSERTAR          | inscripciones                        | [matricula, clave, calificacion]               | [E38, E39, E40]                |
+| 211 | FIN_SENTENCIA       | 11                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 212 | SENTENCIA 12        | SELECT * FROM alumnos;               |                                                |                                |
+| 213 |   SCAN              | alumnos                              | alumnos                                        | R1                             |
+| 214 |   PROYECTAR         | R1                                   | [*]                                            | R2                             |
+| 215 |   MOSTRAR           | R2                                   | -                                              | -                              |
+| 216 | FIN_SENTENCIA       | 12                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 217 | SENTENCIA 13        | SELECT * FROM inscripciones;         |                                                |                                |
+| 218 |   SCAN              | inscripciones                        | inscripciones                                  | R3                             |
+| 219 |   PROYECTAR         | R3                                   | [*]                                            | R4                             |
+| 220 |   MOSTRAR           | R4                                   | -                                              | -                              |
+| 221 | FIN_SENTENCIA       | 13                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 222 | SENTENCIA 14        | ALTER TABLE alumnos ADD COLUMN co... |                                                |                                |
+| 223 |   ALT_AGREGAR_COL   | alumnos                              | {nombre: correo, tipo: VARCHAR(60)}            | -                              |
+| 224 | FIN_SENTENCIA       | 14                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 225 | SENTENCIA 15        | ALTER TABLE alumnos RENAME COLUMN... |                                                |                                |
+| 226 |   ALT_RENOMBRAR_COL | alumnos                              | carrera                                        | programa                       |
+| 227 | FIN_SENTENCIA       | 15                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 228 | SENTENCIA 16        | ALTER TABLE materias ALTER COLUMN... |                                                |                                |
+| 229 |   ALT_TIPO_COL      | materias                             | creditos                                       | BIGINT                         |
+| 230 | FIN_SENTENCIA       | 16                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 231 | SENTENCIA 17        | UPDATE alumnos SET correo = LOWER... |                                                |                                |
+| 232 |   DEF_EXPR          | -                                    | -                                              | E41                            |
+| 233 |     COL             | -                                    | nombre                                         | T52                            |
+| 234 |     CONST           | 1                                    | -                                              | T53                            |
+| 235 |     CONST           | 5                                    | -                                              | T54                            |
+| 236 |     PARAM           | T52                                  | -                                              | -                              |
+| 237 |     PARAM           | T53                                  | -                                              | -                              |
+| 238 |     PARAM           | T54                                  | -                                              | -                              |
+| 239 |     CALL            | SUBSTR                               | 3                                              | T55                            |
+| 240 |     PARAM           | T55                                  | -                                              | -                              |
+| 241 |     CALL            | LOWER                                | 1                                              | T56                            |
+| 242 |     CONST           | '@uat.edu.mx'                        | -                                              | T57                            |
+| 243 |     ||              | T56                                  | T57                                            | T58                            |
+| 244 |     RETURN          | T58                                  | -                                              | -                              |
+| 245 |   FIN_EXPR          | -                                    | -                                              | E41                            |
+| 246 |   ACTUALIZAR        | alumnos                              | [E41 AS correo]                                | -                              |
+| 247 | FIN_SENTENCIA       | 17                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 248 | SENTENCIA 18        | UPDATE inscripciones SET califica... |                                                |                                |
+| 249 |   DEF_EXPR          | -                                    | -                                              | E42                            |
+| 250 |     COL             | -                                    | calificacion                                   | T59                            |
+| 251 |     CONST           | 5                                    | -                                              | T60                            |
+| 252 |     +               | T59                                  | T60                                            | T61                            |
+| 253 |     RETURN          | T61                                  | -                                              | -                              |
+| 254 |   FIN_EXPR          | -                                    | -                                              | E42                            |
+| 255 |   DEF_EXPR          | -                                    | -                                              | E43                            |
+| 256 |     COL             | -                                    | calificacion                                   | T62                            |
+| 257 |     CONST           | 70                                   | -                                              | T63                            |
+| 258 |     <               | T62                                  | T63                                            | T64                            |
+| 259 |     RETURN          | T64                                  | -                                              | -                              |
+| 260 |   FIN_EXPR          | -                                    | -                                              | E43                            |
+| 261 |   ACTUALIZAR        | inscripciones                        | [E42 AS calificacion]                          | E43                            |
+| 262 | FIN_SENTENCIA       | 18                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 263 | SENTENCIA 19        | DELETE FROM inscripciones WHERE c... |                                                |                                |
+| 264 |   DEF_EXPR          | -                                    | -                                              | E44                            |
+| 265 |     COL             | -                                    | calificacion                                   | T65                            |
+| 266 |     IS_NULL         | T65                                  | -                                              | T66                            |
+| 267 |     RETURN          | T66                                  | -                                              | -                              |
+| 268 |   FIN_EXPR          | -                                    | -                                              | E44                            |
+| 269 |   ELIMINAR          | inscripciones                        | E44                                            | -                              |
+| 270 | FIN_SENTENCIA       | 19                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 271 | SENTENCIA 20        | SELECT a.nombre, a.programa, a.co... |                                                |                                |
+| 272 |   SCAN              | inscripciones                        | i                                              | R5                             |
+| 273 |   SCAN              | alumnos                              | a                                              | R6                             |
+| 274 |   DEF_EXPR          | -                                    | -                                              | E45                            |
+| 275 |     COL             | i                                    | matricula                                      | T67                            |
+| 276 |     COL             | a                                    | matricula                                      | T68                            |
+| 277 |     ==              | T67                                  | T68                                            | T69                            |
+| 278 |     RETURN          | T69                                  | -                                              | -                              |
+| 279 |   FIN_EXPR          | -                                    | -                                              | E45                            |
+| 280 |   JOIN_INNER        | [R5, R6]                             | E45                                            | R7                             |
+| 281 |   SCAN              | materias                             | m                                              | R8                             |
+| 282 |   DEF_EXPR          | -                                    | -                                              | E46                            |
+| 283 |     COL             | i                                    | clave                                          | T70                            |
+| 284 |     COL             | m                                    | clave                                          | T71                            |
+| 285 |     ==              | T70                                  | T71                                            | T72                            |
+| 286 |     RETURN          | T72                                  | -                                              | -                              |
+| 287 |   FIN_EXPR          | -                                    | -                                              | E46                            |
+| 288 |   JOIN_INNER        | [R7, R8]                             | E46                                            | R9                             |
+| 289 |   DEF_EXPR          | -                                    | -                                              | E47                            |
+| 290 |     COL             | a                                    | nombre                                         | T73                            |
+| 291 |     RETURN          | T73                                  | -                                              | -                              |
+| 292 |   FIN_EXPR          | -                                    | -                                              | E47                            |
+| 293 |   DEF_EXPR          | -                                    | -                                              | E48                            |
+| 294 |     COL             | a                                    | programa                                       | T74                            |
+| 295 |     RETURN          | T74                                  | -                                              | -                              |
+| 296 |   FIN_EXPR          | -                                    | -                                              | E48                            |
+| 297 |   DEF_EXPR          | -                                    | -                                              | E49                            |
+| 298 |     COL             | a                                    | correo                                         | T75                            |
+| 299 |     RETURN          | T75                                  | -                                              | -                              |
+| 300 |   FIN_EXPR          | -                                    | -                                              | E49                            |
+| 301 |   DEF_EXPR          | -                                    | -                                              | E50                            |
+| 302 |     COL             | m                                    | nombre                                         | T76                            |
+| 303 |     RETURN          | T76                                  | -                                              | -                              |
+| 304 |   FIN_EXPR          | -                                    | -                                              | E50                            |
+| 305 |   DEF_EXPR          | -                                    | -                                              | E51                            |
+| 306 |     COL             | i                                    | calificacion                                   | T77                            |
+| 307 |     RETURN          | T77                                  | -                                              | -                              |
+| 308 |   FIN_EXPR          | -                                    | -                                              | E51                            |
+| 309 |   PROYECTAR         | R9                                   | [E47 AS nombre, E48 AS programa, E49 AS cor... | R10                            |
+| 310 |   DEF_EXPR          | -                                    | -                                              | E52                            |
+| 311 |     COL             | a                                    | nombre                                         | T78                            |
+| 312 |     RETURN          | T78                                  | -                                              | -                              |
+| 313 |   FIN_EXPR          | -                                    | -                                              | E52                            |
+| 314 |   DEF_EXPR          | -                                    | -                                              | E53                            |
+| 315 |     COL             | i                                    | calificacion                                   | T79                            |
+| 316 |     RETURN          | T79                                  | -                                              | -                              |
+| 317 |   FIN_EXPR          | -                                    | -                                              | E53                            |
+| 318 |   ORDENAR           | R10                                  | [E52 ASC, E53 DESC]                            | R11                            |
+| 319 |   MOSTRAR           | R11                                  | -                                              | -                              |
+| 320 | FIN_SENTENCIA       | 20                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 321 | SENTENCIA 21        | TRUNCATE TABLE inscripciones;        |                                                |                                |
+| 322 |   TRUNCAR           | inscripciones                        | -                                              | -                              |
+| 323 | FIN_SENTENCIA       | 21                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 324 | SENTENCIA 22        | SELECT COUNT(*) AS inscripciones_... |                                                |                                |
+| 325 |   SCAN              | inscripciones                        | inscripciones                                  | R12                            |
+| 326 |   AGRUPAR           | R12                                  | []                                             | R13                            |
+| 327 |   DEF_EXPR          | -                                    | -                                              | E54                            |
+| 328 |     AGR_COUNT       | *                                    | -                                              | T80                            |
+| 329 |     RETURN          | T80                                  | -                                              | -                              |
+| 330 |   FIN_EXPR          | -                                    | -                                              | E54                            |
+| 331 |   PROYECTAR         | R13                                  | [E54 AS inscripciones_restantes]               | R14                            |
+| 332 |   MOSTRAR           | R14                                  | -                                              | -                              |
+| 333 | FIN_SENTENCIA       | 22                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 334 | SENTENCIA 23        | ALTER TABLE alumnos DROP COLUMN c... |                                                |                                |
+| 335 |   ALT_ELIMINAR_COL  | alumnos                              | correo                                         | -                              |
+| 336 | FIN_SENTENCIA       | 23                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 337 | SENTENCIA 24        | RENAME TABLE materias TO asignatu... |                                                |                                |
+| 338 |   RENOMBRAR_TABLA   | materias                             | asignaturas                                    | -                              |
+| 339 | FIN_SENTENCIA       | 24                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 340 | SENTENCIA 25        | SELECT clave, nombre, creditos FR... |                                                |                                |
+| 341 |   SCAN              | asignaturas                          | asignaturas                                    | R15                            |
+| 342 |   DEF_EXPR          | -                                    | -                                              | E55                            |
+| 343 |     COL             | -                                    | clave                                          | T81                            |
+| 344 |     RETURN          | T81                                  | -                                              | -                              |
+| 345 |   FIN_EXPR          | -                                    | -                                              | E55                            |
+| 346 |   DEF_EXPR          | -                                    | -                                              | E56                            |
+| 347 |     COL             | -                                    | nombre                                         | T82                            |
+| 348 |     RETURN          | T82                                  | -                                              | -                              |
+| 349 |   FIN_EXPR          | -                                    | -                                              | E56                            |
+| 350 |   DEF_EXPR          | -                                    | -                                              | E57                            |
+| 351 |     COL             | -                                    | creditos                                       | T83                            |
+| 352 |     RETURN          | T83                                  | -                                              | -                              |
+| 353 |   FIN_EXPR          | -                                    | -                                              | E57                            |
+| 354 |   PROYECTAR         | R15                                  | [E55 AS clave, E56 AS nombre, E57 AS creditos] | R16                            |
+| 355 |   DEF_EXPR          | -                                    | -                                              | E58                            |
+| 356 |     COL             | -                                    | creditos                                       | T84                            |
+| 357 |     RETURN          | T84                                  | -                                              | -                              |
+| 358 |   FIN_EXPR          | -                                    | -                                              | E58                            |
+| 359 |   ORDENAR           | R16                                  | [E58 DESC]                                     | R17                            |
+| 360 |   MOSTRAR           | R17                                  | -                                              | -                              |
+| 361 | FIN_SENTENCIA       | 25                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 362 | SENTENCIA 26        | DROP INDEX idx_inscripcion;          |                                                |                                |
+| 363 |   ELIMINAR_OBJETO   | INDEX                                | idx_inscripcion                                | -                              |
+| 364 | FIN_SENTENCIA       | 26                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 365 | SENTENCIA 27        | DROP TABLE inscripciones;            |                                                |                                |
+| 366 |   ELIMINAR_OBJETO   | TABLE                                | inscripciones                                  | -                              |
+| 367 | FIN_SENTENCIA       | 27                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 368 | SENTENCIA 28        | DROP TABLE alumnos;                  |                                                |                                |
+| 369 |   ELIMINAR_OBJETO   | TABLE                                | alumnos                                        | -                              |
+| 370 | FIN_SENTENCIA       | 28                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+| 371 | SENTENCIA 29        | DROP SCHEMA academico;               |                                                |                                |
+| 372 |   ELIMINAR_OBJETO   | SCHEMA                               | academico                                      | -                              |
+| 373 | FIN_SENTENCIA       | 29                                   | -                                              | -                              |
++-----+---------------------+--------------------------------------+------------------------------------------------+--------------------------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: CREATE DATABASE escuela;
+
+Sentencia 2: CREATE SCHEMA academico;
+
+Sentencia 3: CREATE TABLE alumnos ( matricula INT PRIMARY KEY, nombre VARCHAR(40) NOT NULL, carrera VARCHAR(10) DEFAULT 'ISC', promedio DECIMAL(4,2) CHECK (promedio >= 0 AND promedio <= 10) );
+  E1:
+     1. (ret, 'ISC')
+  E2:
+     1. (>=, promedio, 0)
+     2. (<=, promedio, 10)
+     3. (AND, (1), (2))
+     4. (ret, (3))
+
+Sentencia 4: CREATE TABLE materias ( clave VARCHAR(8) PRIMARY KEY, nombre VARCHAR(40) NOT NULL UNIQUE, creditos INT DEFAULT 5 );
+  E3:
+     1. (ret, 5)
+
+Sentencia 5: CREATE TABLE inscripciones ( id INT AUTO_INCREMENT PRIMARY KEY, matricula INT NOT NULL, clave VARCHAR(8) NOT NULL, calificacion INT, CONSTRAINT fk_alumno FOREIGN KEY (matricula) REFERENCES alumnos (matricula), CONSTRAINT fk_materia FOREIGN KEY (clave) REFERENCES materias (clave), CHECK (calificacion BETWEEN 0 AND 100) );
+  E4:
+     1. (>=, calificacion, 0)
+     2. (<=, calificacion, 100)
+     3. (AND, (1), (2))
+     4. (ret, (3))
+
+Sentencia 6: CREATE UNIQUE INDEX idx_inscripcion ON inscripciones (matricula, clave);
+
+Sentencia 7: INSERT INTO alumnos (matricula, nombre, promedio) VALUES (1001, 'Andrea Salinas', 9.4), (1002, 'Bruno Castillo', 8.1), (1003, 'Carla Ibarra', 7.6);
+  E5:
+     1. (ret, 1001)
+  E6:
+     1. (ret, 'Andrea Salinas')
+  E7:
+     1. (ret, 9.4)
+  E8:
+     1. (ret, 1002)
+  E9:
+     1. (ret, 'Bruno Castillo')
+  E10:
+     1. (ret, 8.1)
+  E11:
+     1. (ret, 1003)
+  E12:
+     1. (ret, 'Carla Ibarra')
+  E13:
+     1. (ret, 7.6)
+
+Sentencia 8: INSERT INTO alumnos VALUES (1004, 'Diego Fuentes', 'IME', 8.8);
+  E14:
+     1. (ret, 1004)
+  E15:
+     1. (ret, 'Diego Fuentes')
+  E16:
+     1. (ret, 'IME')
+  E17:
+     1. (ret, 8.8)
+
+Sentencia 9: INSERT INTO materias (clave, nombre, creditos) VALUES ('PSB2', 'Programación de Sistemas de Base 2', 8), ('BD1', 'Bases de Datos', 6);
+  E18:
+     1. (ret, 'PSB2')
+  E19:
+     1. (ret, 'Programación de Sistemas de Base 2')
+  E20:
+     1. (ret, 8)
+  E21:
+     1. (ret, 'BD1')
+  E22:
+     1. (ret, 'Bases de Datos')
+  E23:
+     1. (ret, 6)
+
+Sentencia 10: INSERT INTO materias (clave, nombre) VALUES ('RED', 'Redes de Computadoras');
+  E24:
+     1. (ret, 'RED')
+  E25:
+     1. (ret, 'Redes de Computadoras')
+
+Sentencia 11: INSERT INTO inscripciones (matricula, clave, calificacion) VALUES (1001, 'PSB2', 95), (1001, 'BD1', 88), (1002, 'PSB2', 65), (1003, 'RED', 72), (1004, 'PSB2', NULL);
+  E26:
+     1. (ret, 1001)
+  E27:
+     1. (ret, 'PSB2')
+  E28:
+     1. (ret, 95)
+  E29:
+     1. (ret, 1001)
+  E30:
+     1. (ret, 'BD1')
+  E31:
+     1. (ret, 88)
+  E32:
+     1. (ret, 1002)
+  E33:
+     1. (ret, 'PSB2')
+  E34:
+     1. (ret, 65)
+  E35:
+     1. (ret, 1003)
+  E36:
+     1. (ret, 'RED')
+  E37:
+     1. (ret, 72)
+  E38:
+     1. (ret, 1004)
+  E39:
+     1. (ret, 'PSB2')
+  E40:
+     1. (ret, NULL)
+
+Sentencia 12: SELECT * FROM alumnos;
+
+Sentencia 13: SELECT * FROM inscripciones;
+
+Sentencia 14: ALTER TABLE alumnos ADD COLUMN correo VARCHAR(60);
+
+Sentencia 15: ALTER TABLE alumnos RENAME COLUMN carrera TO programa;
+
+Sentencia 16: ALTER TABLE materias ALTER COLUMN creditos BIGINT;
+
+Sentencia 17: UPDATE alumnos SET correo = LOWER(SUBSTR(nombre, 1, 5)) || '@uat.edu.mx';
+  E41:
+     1. (param, nombre)
+     2. (param, 1)
+     3. (param, 5)
+     4. (call, SUBSTR, 3)
+     5. (param, (4))
+     6. (call, LOWER, 1)
+     7. (||, (6), '@uat.edu.mx')
+     8. (ret, (7))
+
+Sentencia 18: UPDATE inscripciones SET calificacion = calificacion + 5 WHERE calificacion < 70;
+  E42:
+     1. (+, calificacion, 5)
+     2. (ret, (1))
+  E43:
+     1. (<, calificacion, 70)
+     2. (ret, (1))
+
+Sentencia 19: DELETE FROM inscripciones WHERE calificacion IS NULL;
+  E44:
+     1. (IS_NULL, calificacion)
+     2. (ret, (1))
+
+Sentencia 20: SELECT a.nombre, a.programa, a.correo, m.nombre AS materia, i.calificacion FROM inscripciones AS i INNER JOIN alumnos AS a ON i.matricula = a.matricula INNER JOIN materias AS m ON i.clave = m.clave ORDER BY a.nombre, i.calificacion DESC;
+  E45:
+     1. (==, i.matricula, a.matricula)
+     2. (ret, (1))
+  E46:
+     1. (==, i.clave, m.clave)
+     2. (ret, (1))
+  E47:
+     1. (ret, a.nombre)
+  E48:
+     1. (ret, a.programa)
+  E49:
+     1. (ret, a.correo)
+  E50:
+     1. (ret, m.nombre)
+  E51:
+     1. (ret, i.calificacion)
+  E52:
+     1. (ret, a.nombre)
+  E53:
+     1. (ret, i.calificacion)
+
+Sentencia 21: TRUNCATE TABLE inscripciones;
+
+Sentencia 22: SELECT COUNT(*) AS inscripciones_restantes FROM inscripciones;
+  E54:
+     1. (AGR_COUNT, *)
+     2. (ret, (1))
+
+Sentencia 23: ALTER TABLE alumnos DROP COLUMN correo;
+
+Sentencia 24: RENAME TABLE materias TO asignaturas;
+
+Sentencia 25: SELECT clave, nombre, creditos FROM asignaturas ORDER BY creditos DESC;
+  E55:
+     1. (ret, clave)
+  E56:
+     1. (ret, nombre)
+  E57:
+     1. (ret, creditos)
+  E58:
+     1. (ret, creditos)
+
+Sentencia 26: DROP INDEX idx_inscripcion;
+
+Sentencia 27: DROP TABLE inscripciones;
+
+Sentencia 28: DROP TABLE alumnos;
+
+Sentencia 29: DROP SCHEMA academico;

@@ -1,0 +1,161 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/02_ddl_restricciones.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 492
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 29 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++-----------------+-----------+------+---------+-------+--------------------------------------------------------------+
+| Nombre          | Categoría | Tipo | Alcance | Línea | Detalle                                                      |
++-----------------+-----------+------+---------+-------+--------------------------------------------------------------+
+| escuela         | DATABASE  | -    | global  | 8     |                                                              |
+| academico       | SCHEMA    | -    | global  | 9     |                                                              |
+| alumnos         | TABLA     | -    | global  | 11    | matricula INT, nombre VARCHAR(40), promedio DECIMAL(4,2),... |
+| asignaturas     | TABLA     | -    | global  | 18    | clave VARCHAR(8), nombre VARCHAR(40), creditos BIGINT        |
+| inscripciones   | TABLA     | -    | global  | 24    | id INT, matricula INT, clave VARCHAR(8), calificacion INT    |
+| idx_inscripcion | INDICE    | -    | global  | 34    | sobre inscripciones                                          |
++-----------------+-----------+------+---------+-------+--------------------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 373  (temporales T: 84, etiquetas L: 0, relaciones R: 17, bloques E: 58)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 440 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/02_ddl_restricciones_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/02_ddl_restricciones_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] CREATE DATABASE escuela;
+DATABASE 'escuela' creado.
+[2] CREATE SCHEMA academico;
+SCHEMA 'academico' creado.
+[3] CREATE TABLE alumnos ( matricula INT PRIMARY KEY, nombre VARCHAR(40...
+Tabla 'alumnos' creada (4 columnas).
+[4] CREATE TABLE materias ( clave VARCHAR(8) PRIMARY KEY, nombre VARCHA...
+Tabla 'materias' creada (3 columnas).
+[5] CREATE TABLE inscripciones ( id INT AUTO_INCREMENT PRIMARY KEY, mat...
+Tabla 'inscripciones' creada (4 columnas).
+[6] CREATE UNIQUE INDEX idx_inscripcion ON inscripciones (matricula, cl...
+Índice 'idx_inscripcion' creado sobre inscripciones(matricula, clave).
+[7] INSERT INTO alumnos (matricula, nombre, promedio) VALUES (1001, 'An...
+INSERT en 'alumnos': 1 fila insertada.
+INSERT en 'alumnos': 1 fila insertada.
+INSERT en 'alumnos': 1 fila insertada.
+[8] INSERT INTO alumnos VALUES (1004, 'Diego Fuentes', 'IME', 8.8);
+INSERT en 'alumnos': 1 fila insertada.
+[9] INSERT INTO materias (clave, nombre, creditos) VALUES ('PSB2', 'Pro...
+INSERT en 'materias': 1 fila insertada.
+INSERT en 'materias': 1 fila insertada.
+[10] INSERT INTO materias (clave, nombre) VALUES ('RED', 'Redes de Compu...
+INSERT en 'materias': 1 fila insertada.
+[11] INSERT INTO inscripciones (matricula, clave, calificacion) VALUES (...
+INSERT en 'inscripciones': 1 fila insertada.
+INSERT en 'inscripciones': 1 fila insertada.
+INSERT en 'inscripciones': 1 fila insertada.
+INSERT en 'inscripciones': 1 fila insertada.
+INSERT en 'inscripciones': 1 fila insertada.
+[12] SELECT * FROM alumnos;
++-----------+----------------+---------+----------+
+| matricula | nombre         | carrera | promedio |
++-----------+----------------+---------+----------+
+| 1001      | Andrea Salinas | ISC     | 9.4      |
+| 1002      | Bruno Castillo | ISC     | 8.1      |
+| 1003      | Carla Ibarra   | ISC     | 7.6      |
+| 1004      | Diego Fuentes  | IME     | 8.8      |
++-----------+----------------+---------+----------+
+  (4 filas)
+
+[13] SELECT * FROM inscripciones;
++----+-----------+-------+--------------+
+| id | matricula | clave | calificacion |
++----+-----------+-------+--------------+
+| 1  | 1001      | PSB2  | 95           |
+| 2  | 1001      | BD1   | 88           |
+| 3  | 1002      | PSB2  | 65           |
+| 4  | 1003      | RED   | 72           |
+| 5  | 1004      | PSB2  | NULL         |
++----+-----------+-------+--------------+
+  (5 filas)
+
+[14] ALTER TABLE alumnos ADD COLUMN correo VARCHAR(60);
+Columna 'correo' agregada a 'alumnos'.
+[15] ALTER TABLE alumnos RENAME COLUMN carrera TO programa;
+Columna 'carrera' renombrada a 'programa'.
+[16] ALTER TABLE materias ALTER COLUMN creditos BIGINT;
+Columna 'creditos' cambiada a BIGINT.
+[17] UPDATE alumnos SET correo = LOWER(SUBSTR(nombre, 1, 5)) || '@uat.ed...
+UPDATE en 'alumnos': 4 filas actualizadas.
+[18] UPDATE inscripciones SET calificacion = calificacion + 5 WHERE cali...
+UPDATE en 'inscripciones': 1 fila actualizada.
+[19] DELETE FROM inscripciones WHERE calificacion IS NULL;
+DELETE en 'inscripciones': 1 fila eliminada.
+[20] SELECT a.nombre, a.programa, a.correo, m.nombre AS materia, i.calif...
++----------------+----------+------------------+------------------------------------+--------------+
+| nombre         | programa | correo           | materia                            | calificacion |
++----------------+----------+------------------+------------------------------------+--------------+
+| Andrea Salinas | ISC      | andre@uat.edu.mx | Programación de Sistemas de Base 2 | 95           |
+| Andrea Salinas | ISC      | andre@uat.edu.mx | Bases de Datos                     | 88           |
+| Bruno Castillo | ISC      | bruno@uat.edu.mx | Programación de Sistemas de Base 2 | 70           |
+| Carla Ibarra   | ISC      | carla@uat.edu.mx | Redes de Computadoras              | 72           |
++----------------+----------+------------------+------------------------------------+--------------+
+  (4 filas)
+
+[21] TRUNCATE TABLE inscripciones;
+Tabla 'inscripciones' vaciada (4 filas eliminadas).
+[22] SELECT COUNT(*) AS inscripciones_restantes FROM inscripciones;
++-------------------------+
+| inscripciones_restantes |
++-------------------------+
+| 0                       |
++-------------------------+
+  (1 fila)
+
+[23] ALTER TABLE alumnos DROP COLUMN correo;
+Columna 'correo' eliminada de 'alumnos'.
+[24] RENAME TABLE materias TO asignaturas;
+Tabla 'materias' renombrada a 'asignaturas'.
+[25] SELECT clave, nombre, creditos FROM asignaturas ORDER BY creditos D...
++-------+------------------------------------+----------+
+| clave | nombre                             | creditos |
++-------+------------------------------------+----------+
+| PSB2  | Programación de Sistemas de Base 2 | 8        |
+| BD1   | Bases de Datos                     | 6        |
+| RED   | Redes de Computadoras              | 5        |
++-------+------------------------------------+----------+
+  (3 filas)
+
+[26] DROP INDEX idx_inscripcion;
+INDEX 'idx_inscripcion' eliminado.
+[27] DROP TABLE inscripciones;
+TABLE 'inscripciones' eliminado.
+[28] DROP TABLE alumnos;
+TABLE 'alumnos' eliminado.
+[29] DROP SCHEMA academico;
+SCHEMA 'academico' eliminado.
+============================================================
+Ejecución terminada: 29 sentencias, 0 con error.
+
+Código de salida: 0

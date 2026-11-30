@@ -1,0 +1,148 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/01_empresa_completa.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 623
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 17 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++---------------+-----------+---------------+--------------------+-------+--------------------------------------------------------------+
+| Nombre        | Categoría | Tipo          | Alcance            | Línea | Detalle                                                      |
++---------------+-----------+---------------+--------------------+-------+--------------------------------------------------------------+
+| tasa_isr      | VARIABLE  | DECIMAL(5,2)  | global             | 12    |                                                              |
+| bono_base     | VARIABLE  | INT           | global             | 13    |                                                              |
+| departamentos | TABLA     | -             | global             | 15    | id INT, nombre VARCHAR(30), presupuesto DECIMAL(12,2)        |
+| empleados     | TABLA     | -             | global             | 21    | id INT, nombre VARCHAR(40), salario DECIMAL(10,2), antigu... |
+| impuesto      | FUNCION   | DECIMAL(10,2) | global             | 38    | (monto DECIMAL(10,2)) -> DECIMAL(10,2)                       |
+| monto         | PARAMETRO | DECIMAL(10,2) | FUNCTION impuesto  | 38    |                                                              |
+| extra         | VARIABLE  | DECIMAL(5,2)  | FUNCTION impuesto  | 39    |                                                              |
+| bono          | FUNCION   | INT           | global             | 46    | (salario DECIMAL(10,2), anios INT) -> INT                    |
+| salario       | PARAMETRO | DECIMAL(10,2) | FUNCTION bono      | 46    |                                                              |
+| anios         | PARAMETRO | INT           | FUNCTION bono      | 46    |                                                              |
+| factorial     | FUNCION   | INT           | global             | 56    | (n INT) -> INT                                               |
+| n             | PARAMETRO | INT           | FUNCTION factorial | 56    |                                                              |
++---------------+-----------+---------------+--------------------+-------+--------------------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 556  (temporales T: 170, etiquetas L: 9, relaciones R: 34, bloques E: 83)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 542 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/01_empresa_completa_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/01_empresa_completa_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] DECLARE tasa_isr DECIMAL(5,2) = 0.10;
+Variable 'tasa_isr' (DECIMAL(5,2)) declarada = 0.1.
+[2] DECLARE bono_base INT = 500;
+Variable 'bono_base' (INT) declarada = 500.
+[3] CREATE TABLE departamentos ( id INT PRIMARY KEY, nombre VARCHAR(30)...
+Tabla 'departamentos' creada (3 columnas).
+[4] CREATE TABLE empleados ( id INT AUTO_INCREMENT PRIMARY KEY, nombre ...
+Tabla 'empleados' creada (6 columnas).
+[5] INSERT INTO departamentos (id, nombre, presupuesto) VALUES (1, 'Ven...
+INSERT en 'departamentos': 1 fila insertada.
+INSERT en 'departamentos': 1 fila insertada.
+INSERT en 'departamentos': 1 fila insertada.
+[6] INSERT INTO empleados (nombre, salario, antiguedad, dept_id) VALUES...
+INSERT en 'empleados': 1 fila insertada.
+INSERT en 'empleados': 1 fila insertada.
+INSERT en 'empleados': 1 fila insertada.
+INSERT en 'empleados': 1 fila insertada.
+INSERT en 'empleados': 1 fila insertada.
+INSERT en 'empleados': 1 fila insertada.
+[7] CREATE FUNCTION impuesto(monto DECIMAL(10,2)) DECIMAL(10,2) BEGIN D...
+FUNCTION 'impuesto' creado.
+[8] CREATE FUNCTION bono(salario DECIMAL(10,2), anios INT) INT BEGIN SE...
+FUNCTION 'bono' creado.
+[9] CREATE FUNCTION factorial(n INT) INT BEGIN SELECT CASE WHEN n <= 1 ...
+FUNCTION 'factorial' creado.
+[10] SELECT factorial(5) AS cinco_factorial, factorial(10) AS diez_facto...
++-----------------+----------------+
+| cinco_factorial | diez_factorial |
++-----------------+----------------+
+| 120             | 3628800        |
++-----------------+----------------+
+  (1 fila)
+
+[11] SELECT e.nombre, d.nombre AS departamento, e.salario, impuesto(e.sa...
++--------+--------------+----------+---------+------+----------+
+| nombre | departamento | salario  | isr     | bono | neto     |
++--------+--------------+----------+---------+------+----------+
+| Sofia  | Sistemas     | 150000.0 | 22500.0 | 2000 | 129500.0 |
+| Luis   | Sistemas     | 120000.0 | 18000.0 | 1000 | 103000.0 |
+| Marta  | Sistemas     | 98000.0  | 9800.0  | 1000 | 89200.0  |
+| Jorge  | Compras      | 52000.0  | 5200.0  | 1000 | 47800.0  |
+| Ana    | Ventas       | 45000.0  | 4500.0  | 500  | 41000.0  |
++--------+--------------+----------+---------+------+----------+
+  (5 filas)
+
+[12] SELECT d.nombre AS departamento, COUNT(e.id) AS empleados, SUM(e.sa...
++--------------+-----------+----------+-----------+
+| departamento | empleados | nomina   | promedio  |
++--------------+-----------+----------+-----------+
+| Sistemas     | 3         | 368000.0 | 122666.67 |
+| Ventas       | 2         | 75000.0  | 37500.0   |
+| Compras      | 1         | 52000.0  | 52000.0   |
++--------------+-----------+----------+-----------+
+  (3 filas)
+
+[13] SELECT e.nombre, e.salario FROM empleados AS e WHERE e.salario > (S...
++--------+----------+
+| nombre | salario  |
++--------+----------+
+| Sofia  | 150000.0 |
+| Ana    | 45000.0  |
++--------+----------+
+  (2 filas)
+
+[14] UPDATE empleados SET salario = salario * 1.05 WHERE antiguedad >= 5...
+UPDATE en 'empleados': 3 filas actualizadas.
+[15] DELETE FROM empleados WHERE salario < 35000;
+DELETE en 'empleados': 1 fila eliminada.
+[16] SELECT nombre, salario, antiguedad FROM empleados ORDER BY salario ...
++--------+----------+------------+
+| nombre | salario  | antiguedad |
++--------+----------+------------+
+| Sofia  | 157500.0 | 12         |
+| Luis   | 126000.0 | 8          |
+| Marta  | 102900.0 | 5          |
+| Jorge  | 52000.0  | 3          |
+| Ana    | 45000.0  | 2          |
++--------+----------+------------+
+  (5 filas)
+
+[17] SELECT tasa_isr AS tasa_global, bono_base AS bono_global, impuesto(...
++-------------+-------------+----------+
+| tasa_global | bono_global | isr_200k |
++-------------+-------------+----------+
+| 0.1         | 500         | 30000.0  |
++-------------+-------------+----------+
+  (1 fila)
+
+============================================================
+Ejecución terminada: 17 sentencias, 0 con error.
+
+Código de salida: 0

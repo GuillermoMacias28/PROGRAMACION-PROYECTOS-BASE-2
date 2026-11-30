@@ -1,0 +1,31 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/02_errores_sintacticos.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 114
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+
+Se encontraron errores. El parser se recuperó después de cada uno y siguió
+analizando, así que se muestran todos los errores del archivo:
+
+  [PARSER] Línea 9, Columna 49: falta ')' antes de ';'
+  [PARSER] Línea 10, Columna 16: ')' está de más o fuera de lugar; se esperaba una palabra reservada, expresión o símbolo válido en esa posición
+  [PARSER] Línea 11, Columna 29: falta ';' al final de la sentencia antes de 'SELECT'
+  [PARSER] Línea 13, Columna 8: 'FROM' está de más o fuera de lugar; se esperaba una expresión (columna, número, cadena o función)
+  [PARSER] Línea 14, Columna 18: falta 'SET' antes de 'precio'
+  [PARSER] Línea 15, Columna 33: 'Martillo' está de más o fuera de lugar; se esperaba ',' o ')'
+  [PARSER] Línea 16, Columna 8: falta 'FROM' antes de 'productos'
+  [PARSER] Línea 17, Columna 36: falta 'BY' antes de 'precio'
+  [PARSER] Línea 18, Columna 41: se encontró 'nombre' pero se esperaba ',' o ')'
+
+Compilación fallida: 9 error(es) léxicos/sintácticos.
+
+Código de salida: 1

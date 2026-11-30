@@ -1,0 +1,222 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/03_consultas_avanzadas.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 640
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 20 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++------------+-----------+------+----------+-------+--------------------------------------------------------------+
+| Nombre     | Categoría | Tipo | Alcance  | Línea | Detalle                                                      |
++------------+-----------+------+----------+-------+--------------------------------------------------------------+
+| categorias | TABLA     | -    | global   | 9     | id INT, nombre VARCHAR(20)                                   |
+| productos  | TABLA     | -    | global   | 11    | id INT, nombre VARCHAR(30), precio DECIMAL(8,2), existenc... |
+| caros      | CTE       | -    | consulta | 69    | nombre VARCHAR(30), precio DECIMAL(8,2)                      |
++------------+-----------+------+----------+-------+--------------------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 704  (temporales T: 179, etiquetas L: 3, relaciones R: 85, bloques E: 118)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 675 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/03_consultas_avanzadas_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/03_consultas_avanzadas_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] CREATE TABLE categorias (id INT PRIMARY KEY, nombre VARCHAR(20) NOT...
+Tabla 'categorias' creada (2 columnas).
+[2] CREATE TABLE productos ( id INT PRIMARY KEY, nombre VARCHAR(30) NOT...
+Tabla 'productos' creada (5 columnas).
+[3] INSERT INTO categorias VALUES (1, 'Herrajes'), (2, 'Maderas'), (3, ...
+INSERT en 'categorias': 1 fila insertada.
+INSERT en 'categorias': 1 fila insertada.
+INSERT en 'categorias': 1 fila insertada.
+INSERT en 'categorias': 1 fila insertada.
+[4] INSERT INTO productos VALUES (1, 'Bisagra cazoleta', 35.5, 120, 1),...
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+INSERT en 'productos': 1 fila insertada.
+[5] SELECT id, UPPER(nombre) AS nombre, precio * 1.16 AS con_iva, CASE ...
++----+-----------------+---------+---------+
+| id | nombre          | con_iva | tipo    |
++----+-----------------+---------+---------+
+| 4  | TRIPLAY PINO    | 603.2   | Madera  |
+| 5  | SELLADOR        | 359.6   | Otro    |
+| 2  | CORREDERA 45 CM | 208.8   | Herraje |
+| 7  | JALADERA ACERO  | 71.92   | Otro    |
++----+-----------------+---------+---------+
+  (4 filas)
+
+[6] SELECT nombre, existencia FROM productos WHERE existencia IS NULL O...
++-------------------+------------+
+| nombre            | existencia |
++-------------------+------------+
+| Triplay pino      | 0          |
+| Sellador          | 18         |
+| Laca transparente | NULL       |
++-------------------+------------+
+  (3 filas)
+
+[7] SELECT c.nombre AS categoria, COUNT(p.id) AS productos, COALESCE(SU...
++--------------+-----------+------------------+
+| categoria    | productos | valor_inventario |
++--------------+-----------+------------------+
+| Maderas      | 2         | 16250.0          |
+| Herrajes     | 2         | 11460.0          |
+| Pinturas     | 2         | 5580.0           |
+| Herramientas | 0         | 0                |
++--------------+-----------+------------------+
+  (4 filas)
+
+[8] SELECT p.nombre, c.nombre AS categoria FROM categorias AS c RIGHT J...
++----------------+-----------+
+| nombre         | categoria |
++----------------+-----------+
+| Jaladera acero | NULL      |
++----------------+-----------+
+  (1 fila)
+
+[9] SELECT c.nombre AS categoria, p.nombre AS producto FROM categorias ...
++--------------+----------------+
+| categoria    | producto       |
++--------------+----------------+
+| Herramientas | NULL           |
+| NULL         | Jaladera acero |
++--------------+----------------+
+  (2 filas)
+
+[10] SELECT COUNT(*) AS combinaciones FROM categorias CROSS JOIN productos;
++---------------+
+| combinaciones |
++---------------+
+| 28            |
++---------------+
+  (1 fila)
+
+[11] SELECT categoria_id FROM productos WHERE precio > 300 INTERSECT SEL...
++--------------+
+| categoria_id |
++--------------+
+| 2            |
++--------------+
+  (1 fila)
+
+[12] SELECT id FROM categorias EXCEPT SELECT categoria_id FROM productos;
++----+
+| id |
++----+
+| 4  |
++----+
+  (1 fila)
+
+[13] SELECT nombre FROM categorias UNION SELECT nombre FROM productos WH...
++--------------+
+| nombre       |
++--------------+
+| Herramientas |
+| MDF 15 mm    |
+| Maderas      |
+| Pinturas     |
++--------------+
+  (4 filas)
+
+[14] SELECT DISTINCT categoria_id FROM productos;
++--------------+
+| categoria_id |
++--------------+
+| 1            |
+| 2            |
+| 3            |
+| NULL         |
++--------------+
+  (4 filas)
+
+[15] SELECT TOP 2 nombre, precio FROM productos ORDER BY precio DESC;
++--------------+--------+
+| nombre       | precio |
++--------------+--------+
+| MDF 15 mm    | 650.0  |
+| Triplay pino | 520.0  |
++--------------+--------+
+  (2 filas)
+
+[16] SELECT nombre FROM productos ORDER BY id OFFSET 5 ROWS FETCH NEXT 2...
++-------------------+
+| nombre            |
++-------------------+
+| Laca transparente |
+| Jaladera acero    |
++-------------------+
+  (2 filas)
+
+[17] WITH caros(nombre, precio) AS (SELECT nombre, precio FROM productos...
++-------------------+--------+---------------+
+| nombre            | precio | precio_maximo |
++-------------------+--------+---------------+
+| MDF 15 mm         | 650.0  | 650.0         |
+| Triplay pino      | 520.0  | 650.0         |
+| Laca transparente | 455.0  | 650.0         |
++-------------------+--------+---------------+
+  (3 filas)
+
+[18] SELECT t.categoria_id, t.total FROM (SELECT categoria_id, COUNT(*) ...
++--------------+-------+
+| categoria_id | total |
++--------------+-------+
+| 1            | 2     |
+| 2            | 2     |
+| 3            | 2     |
++--------------+-------+
+  (3 filas)
+
+[19] SELECT c.nombre FROM categorias AS c WHERE EXISTS (SELECT p.id FROM...
++----------+
+| nombre   |
++----------+
+| Herrajes |
++----------+
+  (1 fila)
+
+[20] SELECT nombre, categoria_id, precio, ROW_NUMBER() OVER (PARTITION B...
++-------------------+--------------+--------+-------+-----------+
+| nombre            | categoria_id | precio | lugar | acumulado |
++-------------------+--------------+--------+-------+-----------+
+| Corredera 45 cm   | 1            | 180.0  | 1     | 215.5     |
+| Bisagra cazoleta  | 1            | 35.5   | 2     | 35.5      |
+| MDF 15 mm         | 2            | 650.0  | 1     | 865.5     |
+| Triplay pino      | 2            | 520.0  | 2     | 1385.5    |
+| Laca transparente | 3            | 455.0  | 1     | 2150.5    |
+| Sellador          | 3            | 310.0  | 2     | 1695.5    |
++-------------------+--------------+--------+-------+-----------+
+  (6 filas)
+
+============================================================
+Ejecución terminada: 20 sentencias, 0 con error.
+
+Código de salida: 0

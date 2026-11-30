@@ -1,0 +1,859 @@
+Archivo fuente: 01_empresa_completa.sql
+
+Código intermedio (cuartetos): 556 instrucciones
+
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| No. | OPERADOR              | ARG1                                 | ARG2                                           | RESULTADO            |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 1   | SENTENCIA 1           | DECLARE tasa_isr DECIMAL(5,2) = 0... |                                                |                      |
+| 2   |   DEF_EXPR            | -                                    | -                                              | E1                   |
+| 3   |     CONST             | 0.1                                  | -                                              | T1                   |
+| 4   |     RETURN            | T1                                   | -                                              | -                    |
+| 5   |   FIN_EXPR            | -                                    | -                                              | E1                   |
+| 6   |   DECLARAR            | tasa_isr                             | DECIMAL(5,2)                                   | E1                   |
+| 7   | FIN_SENTENCIA         | 1                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 8   | SENTENCIA 2           | DECLARE bono_base INT = 500;         |                                                |                      |
+| 9   |   DEF_EXPR            | -                                    | -                                              | E2                   |
+| 10  |     CONST             | 500                                  | -                                              | T2                   |
+| 11  |     RETURN            | T2                                   | -                                              | -                    |
+| 12  |   FIN_EXPR            | -                                    | -                                              | E2                   |
+| 13  |   DECLARAR            | bono_base                            | INT                                            | E2                   |
+| 14  | FIN_SENTENCIA         | 2                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 15  | SENTENCIA 3           | CREATE TABLE departamentos ( id I... |                                                |                      |
+| 16  |   DEF_EXPR            | -                                    | -                                              | E3                   |
+| 17  |     CONST             | 0                                    | -                                              | T3                   |
+| 18  |     RETURN            | T3                                   | -                                              | -                    |
+| 19  |   FIN_EXPR            | -                                    | -                                              | E3                   |
+| 20  |   CREAR_TABLA         | departamentos                        | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []                   |
+| 21  | FIN_SENTENCIA         | 3                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 22  | SENTENCIA 4           | CREATE TABLE empleados ( id INT A... |                                                |                      |
+| 23  |   DEF_EXPR            | -                                    | -                                              | E4                   |
+| 24  |     COL               | -                                    | salario                                        | T4                   |
+| 25  |     CONST             | 0                                    | -                                              | T5                   |
+| 26  |     >                 | T4                                   | T5                                             | T6                   |
+| 27  |     RETURN            | T6                                   | -                                              | -                    |
+| 28  |   FIN_EXPR            | -                                    | -                                              | E4                   |
+| 29  |   DEF_EXPR            | -                                    | -                                              | E5                   |
+| 30  |     CONST             | 0                                    | -                                              | T7                   |
+| 31  |     RETURN            | T7                                   | -                                              | -                    |
+| 32  |   FIN_EXPR            | -                                    | -                                              | E5                   |
+| 33  |   DEF_EXPR            | -                                    | -                                              | E6                   |
+| 34  |     CONST             | TRUE                                 | -                                              | T8                   |
+| 35  |     RETURN            | T8                                   | -                                              | -                    |
+| 36  |   FIN_EXPR            | -                                    | -                                              | E6                   |
+| 37  |   CREAR_TABLA         | empleados                            | [{nombre: id, tipo: INT, pk: TRUE, auto: TR... | []                   |
+| 38  | FIN_SENTENCIA         | 4                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 39  | SENTENCIA 5           | INSERT INTO departamentos (id, no... |                                                |                      |
+| 40  |   DEF_EXPR            | -                                    | -                                              | E7                   |
+| 41  |     CONST             | 1                                    | -                                              | T9                   |
+| 42  |     RETURN            | T9                                   | -                                              | -                    |
+| 43  |   FIN_EXPR            | -                                    | -                                              | E7                   |
+| 44  |   DEF_EXPR            | -                                    | -                                              | E8                   |
+| 45  |     CONST             | 'Ventas'                             | -                                              | T10                  |
+| 46  |     RETURN            | T10                                  | -                                              | -                    |
+| 47  |   FIN_EXPR            | -                                    | -                                              | E8                   |
+| 48  |   DEF_EXPR            | -                                    | -                                              | E9                   |
+| 49  |     CONST             | 300000                               | -                                              | T11                  |
+| 50  |     RETURN            | T11                                  | -                                              | -                    |
+| 51  |   FIN_EXPR            | -                                    | -                                              | E9                   |
+| 52  |   INSERTAR            | departamentos                        | [id, nombre, presupuesto]                      | [E7, E8, E9]         |
+| 53  |   DEF_EXPR            | -                                    | -                                              | E10                  |
+| 54  |     CONST             | 2                                    | -                                              | T12                  |
+| 55  |     RETURN            | T12                                  | -                                              | -                    |
+| 56  |   FIN_EXPR            | -                                    | -                                              | E10                  |
+| 57  |   DEF_EXPR            | -                                    | -                                              | E11                  |
+| 58  |     CONST             | 'Sistemas'                           | -                                              | T13                  |
+| 59  |     RETURN            | T13                                  | -                                              | -                    |
+| 60  |   FIN_EXPR            | -                                    | -                                              | E11                  |
+| 61  |   DEF_EXPR            | -                                    | -                                              | E12                  |
+| 62  |     CONST             | 500000                               | -                                              | T14                  |
+| 63  |     RETURN            | T14                                  | -                                              | -                    |
+| 64  |   FIN_EXPR            | -                                    | -                                              | E12                  |
+| 65  |   INSERTAR            | departamentos                        | [id, nombre, presupuesto]                      | [E10, E11, E12]      |
+| 66  |   DEF_EXPR            | -                                    | -                                              | E13                  |
+| 67  |     CONST             | 3                                    | -                                              | T15                  |
+| 68  |     RETURN            | T15                                  | -                                              | -                    |
+| 69  |   FIN_EXPR            | -                                    | -                                              | E13                  |
+| 70  |   DEF_EXPR            | -                                    | -                                              | E14                  |
+| 71  |     CONST             | 'Compras'                            | -                                              | T16                  |
+| 72  |     RETURN            | T16                                  | -                                              | -                    |
+| 73  |   FIN_EXPR            | -                                    | -                                              | E14                  |
+| 74  |   DEF_EXPR            | -                                    | -                                              | E15                  |
+| 75  |     CONST             | 150000                               | -                                              | T17                  |
+| 76  |     RETURN            | T17                                  | -                                              | -                    |
+| 77  |   FIN_EXPR            | -                                    | -                                              | E15                  |
+| 78  |   INSERTAR            | departamentos                        | [id, nombre, presupuesto]                      | [E13, E14, E15]      |
+| 79  | FIN_SENTENCIA         | 5                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 80  | SENTENCIA 6           | INSERT INTO empleados (nombre, sa... |                                                |                      |
+| 81  |   DEF_EXPR            | -                                    | -                                              | E16                  |
+| 82  |     CONST             | 'Ana'                                | -                                              | T18                  |
+| 83  |     RETURN            | T18                                  | -                                              | -                    |
+| 84  |   FIN_EXPR            | -                                    | -                                              | E16                  |
+| 85  |   DEF_EXPR            | -                                    | -                                              | E17                  |
+| 86  |     CONST             | 45000                                | -                                              | T19                  |
+| 87  |     RETURN            | T19                                  | -                                              | -                    |
+| 88  |   FIN_EXPR            | -                                    | -                                              | E17                  |
+| 89  |   DEF_EXPR            | -                                    | -                                              | E18                  |
+| 90  |     CONST             | 2                                    | -                                              | T20                  |
+| 91  |     RETURN            | T20                                  | -                                              | -                    |
+| 92  |   FIN_EXPR            | -                                    | -                                              | E18                  |
+| 93  |   DEF_EXPR            | -                                    | -                                              | E19                  |
+| 94  |     CONST             | 1                                    | -                                              | T21                  |
+| 95  |     RETURN            | T21                                  | -                                              | -                    |
+| 96  |   FIN_EXPR            | -                                    | -                                              | E19                  |
+| 97  |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E16, E17, E18, E19] |
+| 98  |   DEF_EXPR            | -                                    | -                                              | E20                  |
+| 99  |     CONST             | 'Luis'                               | -                                              | T22                  |
+| 100 |     RETURN            | T22                                  | -                                              | -                    |
+| 101 |   FIN_EXPR            | -                                    | -                                              | E20                  |
+| 102 |   DEF_EXPR            | -                                    | -                                              | E21                  |
+| 103 |     CONST             | 120000                               | -                                              | T23                  |
+| 104 |     RETURN            | T23                                  | -                                              | -                    |
+| 105 |   FIN_EXPR            | -                                    | -                                              | E21                  |
+| 106 |   DEF_EXPR            | -                                    | -                                              | E22                  |
+| 107 |     CONST             | 8                                    | -                                              | T24                  |
+| 108 |     RETURN            | T24                                  | -                                              | -                    |
+| 109 |   FIN_EXPR            | -                                    | -                                              | E22                  |
+| 110 |   DEF_EXPR            | -                                    | -                                              | E23                  |
+| 111 |     CONST             | 2                                    | -                                              | T25                  |
+| 112 |     RETURN            | T25                                  | -                                              | -                    |
+| 113 |   FIN_EXPR            | -                                    | -                                              | E23                  |
+| 114 |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E20, E21, E22, E23] |
+| 115 |   DEF_EXPR            | -                                    | -                                              | E24                  |
+| 116 |     CONST             | 'Marta'                              | -                                              | T26                  |
+| 117 |     RETURN            | T26                                  | -                                              | -                    |
+| 118 |   FIN_EXPR            | -                                    | -                                              | E24                  |
+| 119 |   DEF_EXPR            | -                                    | -                                              | E25                  |
+| 120 |     CONST             | 98000                                | -                                              | T27                  |
+| 121 |     RETURN            | T27                                  | -                                              | -                    |
+| 122 |   FIN_EXPR            | -                                    | -                                              | E25                  |
+| 123 |   DEF_EXPR            | -                                    | -                                              | E26                  |
+| 124 |     CONST             | 5                                    | -                                              | T28                  |
+| 125 |     RETURN            | T28                                  | -                                              | -                    |
+| 126 |   FIN_EXPR            | -                                    | -                                              | E26                  |
+| 127 |   DEF_EXPR            | -                                    | -                                              | E27                  |
+| 128 |     CONST             | 2                                    | -                                              | T29                  |
+| 129 |     RETURN            | T29                                  | -                                              | -                    |
+| 130 |   FIN_EXPR            | -                                    | -                                              | E27                  |
+| 131 |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E24, E25, E26, E27] |
+| 132 |   DEF_EXPR            | -                                    | -                                              | E28                  |
+| 133 |     CONST             | 'Pedro'                              | -                                              | T30                  |
+| 134 |     RETURN            | T30                                  | -                                              | -                    |
+| 135 |   FIN_EXPR            | -                                    | -                                              | E28                  |
+| 136 |   DEF_EXPR            | -                                    | -                                              | E29                  |
+| 137 |     CONST             | 30000                                | -                                              | T31                  |
+| 138 |     RETURN            | T31                                  | -                                              | -                    |
+| 139 |   FIN_EXPR            | -                                    | -                                              | E29                  |
+| 140 |   DEF_EXPR            | -                                    | -                                              | E30                  |
+| 141 |     CONST             | 1                                    | -                                              | T32                  |
+| 142 |     RETURN            | T32                                  | -                                              | -                    |
+| 143 |   FIN_EXPR            | -                                    | -                                              | E30                  |
+| 144 |   DEF_EXPR            | -                                    | -                                              | E31                  |
+| 145 |     CONST             | 1                                    | -                                              | T33                  |
+| 146 |     RETURN            | T33                                  | -                                              | -                    |
+| 147 |   FIN_EXPR            | -                                    | -                                              | E31                  |
+| 148 |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E28, E29, E30, E31] |
+| 149 |   DEF_EXPR            | -                                    | -                                              | E32                  |
+| 150 |     CONST             | 'Sofia'                              | -                                              | T34                  |
+| 151 |     RETURN            | T34                                  | -                                              | -                    |
+| 152 |   FIN_EXPR            | -                                    | -                                              | E32                  |
+| 153 |   DEF_EXPR            | -                                    | -                                              | E33                  |
+| 154 |     CONST             | 150000                               | -                                              | T35                  |
+| 155 |     RETURN            | T35                                  | -                                              | -                    |
+| 156 |   FIN_EXPR            | -                                    | -                                              | E33                  |
+| 157 |   DEF_EXPR            | -                                    | -                                              | E34                  |
+| 158 |     CONST             | 12                                   | -                                              | T36                  |
+| 159 |     RETURN            | T36                                  | -                                              | -                    |
+| 160 |   FIN_EXPR            | -                                    | -                                              | E34                  |
+| 161 |   DEF_EXPR            | -                                    | -                                              | E35                  |
+| 162 |     CONST             | 2                                    | -                                              | T37                  |
+| 163 |     RETURN            | T37                                  | -                                              | -                    |
+| 164 |   FIN_EXPR            | -                                    | -                                              | E35                  |
+| 165 |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E32, E33, E34, E35] |
+| 166 |   DEF_EXPR            | -                                    | -                                              | E36                  |
+| 167 |     CONST             | 'Jorge'                              | -                                              | T38                  |
+| 168 |     RETURN            | T38                                  | -                                              | -                    |
+| 169 |   FIN_EXPR            | -                                    | -                                              | E36                  |
+| 170 |   DEF_EXPR            | -                                    | -                                              | E37                  |
+| 171 |     CONST             | 52000                                | -                                              | T39                  |
+| 172 |     RETURN            | T39                                  | -                                              | -                    |
+| 173 |   FIN_EXPR            | -                                    | -                                              | E37                  |
+| 174 |   DEF_EXPR            | -                                    | -                                              | E38                  |
+| 175 |     CONST             | 3                                    | -                                              | T40                  |
+| 176 |     RETURN            | T40                                  | -                                              | -                    |
+| 177 |   FIN_EXPR            | -                                    | -                                              | E38                  |
+| 178 |   DEF_EXPR            | -                                    | -                                              | E39                  |
+| 179 |     CONST             | 3                                    | -                                              | T41                  |
+| 180 |     RETURN            | T41                                  | -                                              | -                    |
+| 181 |   FIN_EXPR            | -                                    | -                                              | E39                  |
+| 182 |   INSERTAR            | empleados                            | [nombre, salario, antiguedad, dept_id]         | [E36, E37, E38, E39] |
+| 183 | FIN_SENTENCIA         | 6                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 184 | SENTENCIA 7           | CREATE FUNCTION impuesto(monto DE... |                                                |                      |
+| 185 |   DEF_RUTINA          | impuesto                             | [monto]                                        | P1                   |
+| 186 |     DEF_EXPR          | -                                    | -                                              | E40                  |
+| 187 |       CONST           | 0.05                                 | -                                              | T42                  |
+| 188 |       RETURN          | T42                                  | -                                              | -                    |
+| 189 |     FIN_EXPR          | -                                    | -                                              | E40                  |
+| 190 |     DECLARAR          | extra                                | DECIMAL(5,2)                                   | E40                  |
+| 191 |     FILA_VACIA        | -                                    | -                                              | R1                   |
+| 192 |     DEF_EXPR          | -                                    | -                                              | E41                  |
+| 193 |       COL             | -                                    | monto                                          | T44                  |
+| 194 |       CONST           | 100000                               | -                                              | T45                  |
+| 195 |       >               | T44                                  | T45                                            | T46                  |
+| 196 |       SALTAR_SI_FALSO | T46                                  | -                                              | L2                   |
+| 197 |       COL             | -                                    | monto                                          | T47                  |
+| 198 |       COL             | -                                    | tasa_isr                                       | T48                  |
+| 199 |       COL             | -                                    | extra                                          | T49                  |
+| 200 |       +               | T48                                  | T49                                            | T50                  |
+| 201 |       *               | T47                                  | T50                                            | T51                  |
+| 202 |       =               | T51                                  | -                                              | T43                  |
+| 203 |       SALTAR          | -                                    | -                                              | L1                   |
+| 204 |       ETIQUETA        | -                                    | -                                              | L2                   |
+| 205 |       COL             | -                                    | monto                                          | T52                  |
+| 206 |       COL             | -                                    | tasa_isr                                       | T53                  |
+| 207 |       *               | T52                                  | T53                                            | T54                  |
+| 208 |       =               | T54                                  | -                                              | T43                  |
+| 209 |       ETIQUETA        | -                                    | -                                              | L1                   |
+| 210 |       RETURN          | T43                                  | -                                              | -                    |
+| 211 |     FIN_EXPR          | -                                    | -                                              | E41                  |
+| 212 |     PROYECTAR         | R1                                   | [E41 AS case]                                  | R2                   |
+| 213 |   FIN_RUTINA          | R2                                   | -                                              | P1                   |
+| 214 |   CREAR_RUTINA        | impuesto                             | FUNCTION                                       | P1                   |
+| 215 | FIN_SENTENCIA         | 7                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 216 | SENTENCIA 8           | CREATE FUNCTION bono(salario DECI... |                                                |                      |
+| 217 |   DEF_RUTINA          | bono                                 | [salario, anios]                               | P2                   |
+| 218 |     FILA_VACIA        | -                                    | -                                              | R3                   |
+| 219 |     DEF_EXPR          | -                                    | -                                              | E42                  |
+| 220 |       COL             | -                                    | anios                                          | T56                  |
+| 221 |       CONST           | 10                                   | -                                              | T57                  |
+| 222 |       >=              | T56                                  | T57                                            | T58                  |
+| 223 |       SALTAR_SI_FALSO | T58                                  | -                                              | L4                   |
+| 224 |       COL             | -                                    | salario                                        | T60                  |
+| 225 |       CONST           | 100000                               | -                                              | T61                  |
+| 226 |       >               | T60                                  | T61                                            | T62                  |
+| 227 |       SALTAR_SI_FALSO | T62                                  | -                                              | L6                   |
+| 228 |       COL             | -                                    | bono_base                                      | T63                  |
+| 229 |       CONST           | 4                                    | -                                              | T64                  |
+| 230 |       *               | T63                                  | T64                                            | T65                  |
+| 231 |       =               | T65                                  | -                                              | T59                  |
+| 232 |       SALTAR          | -                                    | -                                              | L5                   |
+| 233 |       ETIQUETA        | -                                    | -                                              | L6                   |
+| 234 |       COL             | -                                    | bono_base                                      | T66                  |
+| 235 |       CONST           | 3                                    | -                                              | T67                  |
+| 236 |       *               | T66                                  | T67                                            | T68                  |
+| 237 |       =               | T68                                  | -                                              | T59                  |
+| 238 |       ETIQUETA        | -                                    | -                                              | L5                   |
+| 239 |       =               | T59                                  | -                                              | T55                  |
+| 240 |       SALTAR          | -                                    | -                                              | L3                   |
+| 241 |       ETIQUETA        | -                                    | -                                              | L4                   |
+| 242 |       COL             | -                                    | anios                                          | T69                  |
+| 243 |       CONST           | 3                                    | -                                              | T70                  |
+| 244 |       >=              | T69                                  | T70                                            | T71                  |
+| 245 |       SALTAR_SI_FALSO | T71                                  | -                                              | L7                   |
+| 246 |       COL             | -                                    | bono_base                                      | T72                  |
+| 247 |       CONST           | 2                                    | -                                              | T73                  |
+| 248 |       *               | T72                                  | T73                                            | T74                  |
+| 249 |       =               | T74                                  | -                                              | T55                  |
+| 250 |       SALTAR          | -                                    | -                                              | L3                   |
+| 251 |       ETIQUETA        | -                                    | -                                              | L7                   |
+| 252 |       COL             | -                                    | bono_base                                      | T75                  |
+| 253 |       =               | T75                                  | -                                              | T55                  |
+| 254 |       ETIQUETA        | -                                    | -                                              | L3                   |
+| 255 |       RETURN          | T55                                  | -                                              | -                    |
+| 256 |     FIN_EXPR          | -                                    | -                                              | E42                  |
+| 257 |     PROYECTAR         | R3                                   | [E42 AS case]                                  | R4                   |
+| 258 |   FIN_RUTINA          | R4                                   | -                                              | P2                   |
+| 259 |   CREAR_RUTINA        | bono                                 | FUNCTION                                       | P2                   |
+| 260 | FIN_SENTENCIA         | 8                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 261 | SENTENCIA 9           | CREATE FUNCTION factorial(n INT) ... |                                                |                      |
+| 262 |   DEF_RUTINA          | factorial                            | [n]                                            | P3                   |
+| 263 |     FILA_VACIA        | -                                    | -                                              | R5                   |
+| 264 |     DEF_EXPR          | -                                    | -                                              | E43                  |
+| 265 |       COL             | -                                    | n                                              | T77                  |
+| 266 |       CONST           | 1                                    | -                                              | T78                  |
+| 267 |       <=              | T77                                  | T78                                            | T79                  |
+| 268 |       SALTAR_SI_FALSO | T79                                  | -                                              | L9                   |
+| 269 |       CONST           | 1                                    | -                                              | T80                  |
+| 270 |       =               | T80                                  | -                                              | T76                  |
+| 271 |       SALTAR          | -                                    | -                                              | L8                   |
+| 272 |       ETIQUETA        | -                                    | -                                              | L9                   |
+| 273 |       COL             | -                                    | n                                              | T81                  |
+| 274 |       COL             | -                                    | n                                              | T82                  |
+| 275 |       CONST           | 1                                    | -                                              | T83                  |
+| 276 |       -               | T82                                  | T83                                            | T84                  |
+| 277 |       PARAM           | T84                                  | -                                              | -                    |
+| 278 |       CALL            | FACTORIAL                            | 1                                              | T85                  |
+| 279 |       *               | T81                                  | T85                                            | T86                  |
+| 280 |       =               | T86                                  | -                                              | T76                  |
+| 281 |       ETIQUETA        | -                                    | -                                              | L8                   |
+| 282 |       RETURN          | T76                                  | -                                              | -                    |
+| 283 |     FIN_EXPR          | -                                    | -                                              | E43                  |
+| 284 |     PROYECTAR         | R5                                   | [E43 AS case]                                  | R6                   |
+| 285 |   FIN_RUTINA          | R6                                   | -                                              | P3                   |
+| 286 |   CREAR_RUTINA        | factorial                            | FUNCTION                                       | P3                   |
+| 287 | FIN_SENTENCIA         | 9                                    | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 288 | SENTENCIA 10          | SELECT factorial(5) AS cinco_fact... |                                                |                      |
+| 289 |   FILA_VACIA          | -                                    | -                                              | R7                   |
+| 290 |   DEF_EXPR            | -                                    | -                                              | E44                  |
+| 291 |     CONST             | 5                                    | -                                              | T87                  |
+| 292 |     PARAM             | T87                                  | -                                              | -                    |
+| 293 |     CALL              | FACTORIAL                            | 1                                              | T88                  |
+| 294 |     RETURN            | T88                                  | -                                              | -                    |
+| 295 |   FIN_EXPR            | -                                    | -                                              | E44                  |
+| 296 |   DEF_EXPR            | -                                    | -                                              | E45                  |
+| 297 |     CONST             | 10                                   | -                                              | T89                  |
+| 298 |     PARAM             | T89                                  | -                                              | -                    |
+| 299 |     CALL              | FACTORIAL                            | 1                                              | T90                  |
+| 300 |     RETURN            | T90                                  | -                                              | -                    |
+| 301 |   FIN_EXPR            | -                                    | -                                              | E45                  |
+| 302 |   PROYECTAR           | R7                                   | [E44 AS cinco_factorial, E45 AS diez_factor... | R8                   |
+| 303 |   MOSTRAR             | R8                                   | -                                              | -                    |
+| 304 | FIN_SENTENCIA         | 10                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 305 | SENTENCIA 11          | SELECT e.nombre, d.nombre AS depa... |                                                |                      |
+| 306 |   SCAN                | empleados                            | e                                              | R9                   |
+| 307 |   SCAN                | departamentos                        | d                                              | R10                  |
+| 308 |   DEF_EXPR            | -                                    | -                                              | E46                  |
+| 309 |     COL               | e                                    | dept_id                                        | T91                  |
+| 310 |     COL               | d                                    | id                                             | T92                  |
+| 311 |     ==                | T91                                  | T92                                            | T93                  |
+| 312 |     RETURN            | T93                                  | -                                              | -                    |
+| 313 |   FIN_EXPR            | -                                    | -                                              | E46                  |
+| 314 |   JOIN_INNER          | [R9, R10]                            | E46                                            | R11                  |
+| 315 |   DEF_EXPR            | -                                    | -                                              | E47                  |
+| 316 |     COL               | e                                    | activo                                         | T94                  |
+| 317 |     CONST             | TRUE                                 | -                                              | T95                  |
+| 318 |     ==                | T94                                  | T95                                            | T96                  |
+| 319 |     COL               | e                                    | salario                                        | T97                  |
+| 320 |     CONST             | 40000                                | -                                              | T98                  |
+| 321 |     CONST             | 160000                               | -                                              | T99                  |
+| 322 |     >=                | T97                                  | T98                                            | T100                 |
+| 323 |     <=                | T97                                  | T99                                            | T101                 |
+| 324 |     AND               | T100                                 | T101                                           | T102                 |
+| 325 |     AND               | T96                                  | T102                                           | T103                 |
+| 326 |     RETURN            | T103                                 | -                                              | -                    |
+| 327 |   FIN_EXPR            | -                                    | -                                              | E47                  |
+| 328 |   FILTRAR             | R11                                  | E47                                            | R12                  |
+| 329 |   DEF_EXPR            | -                                    | -                                              | E48                  |
+| 330 |     COL               | e                                    | nombre                                         | T104                 |
+| 331 |     RETURN            | T104                                 | -                                              | -                    |
+| 332 |   FIN_EXPR            | -                                    | -                                              | E48                  |
+| 333 |   DEF_EXPR            | -                                    | -                                              | E49                  |
+| 334 |     COL               | d                                    | nombre                                         | T105                 |
+| 335 |     RETURN            | T105                                 | -                                              | -                    |
+| 336 |   FIN_EXPR            | -                                    | -                                              | E49                  |
+| 337 |   DEF_EXPR            | -                                    | -                                              | E50                  |
+| 338 |     COL               | e                                    | salario                                        | T106                 |
+| 339 |     RETURN            | T106                                 | -                                              | -                    |
+| 340 |   FIN_EXPR            | -                                    | -                                              | E50                  |
+| 341 |   DEF_EXPR            | -                                    | -                                              | E51                  |
+| 342 |     COL               | e                                    | salario                                        | T107                 |
+| 343 |     PARAM             | T107                                 | -                                              | -                    |
+| 344 |     CALL              | IMPUESTO                             | 1                                              | T108                 |
+| 345 |     RETURN            | T108                                 | -                                              | -                    |
+| 346 |   FIN_EXPR            | -                                    | -                                              | E51                  |
+| 347 |   DEF_EXPR            | -                                    | -                                              | E52                  |
+| 348 |     COL               | e                                    | salario                                        | T109                 |
+| 349 |     COL               | e                                    | antiguedad                                     | T110                 |
+| 350 |     PARAM             | T109                                 | -                                              | -                    |
+| 351 |     PARAM             | T110                                 | -                                              | -                    |
+| 352 |     CALL              | BONO                                 | 2                                              | T111                 |
+| 353 |     RETURN            | T111                                 | -                                              | -                    |
+| 354 |   FIN_EXPR            | -                                    | -                                              | E52                  |
+| 355 |   DEF_EXPR            | -                                    | -                                              | E53                  |
+| 356 |     COL               | e                                    | salario                                        | T112                 |
+| 357 |     COL               | e                                    | salario                                        | T113                 |
+| 358 |     PARAM             | T113                                 | -                                              | -                    |
+| 359 |     CALL              | IMPUESTO                             | 1                                              | T114                 |
+| 360 |     -                 | T112                                 | T114                                           | T115                 |
+| 361 |     COL               | e                                    | salario                                        | T116                 |
+| 362 |     COL               | e                                    | antiguedad                                     | T117                 |
+| 363 |     PARAM             | T116                                 | -                                              | -                    |
+| 364 |     PARAM             | T117                                 | -                                              | -                    |
+| 365 |     CALL              | BONO                                 | 2                                              | T118                 |
+| 366 |     +                 | T115                                 | T118                                           | T119                 |
+| 367 |     RETURN            | T119                                 | -                                              | -                    |
+| 368 |   FIN_EXPR            | -                                    | -                                              | E53                  |
+| 369 |   PROYECTAR           | R12                                  | [E48 AS nombre, E49 AS departamento, E50 AS... | R13                  |
+| 370 |   DEF_EXPR            | -                                    | -                                              | E54                  |
+| 371 |     COL               | -                                    | neto                                           | T120                 |
+| 372 |     RETURN            | T120                                 | -                                              | -                    |
+| 373 |   FIN_EXPR            | -                                    | -                                              | E54                  |
+| 374 |   ORDENAR             | R13                                  | [E54 DESC]                                     | R14                  |
+| 375 |   MOSTRAR             | R14                                  | -                                              | -                    |
+| 376 | FIN_SENTENCIA         | 11                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 377 | SENTENCIA 12          | SELECT d.nombre AS departamento, ... |                                                |                      |
+| 378 |   SCAN                | departamentos                        | d                                              | R15                  |
+| 379 |   SCAN                | empleados                            | e                                              | R16                  |
+| 380 |   DEF_EXPR            | -                                    | -                                              | E55                  |
+| 381 |     COL               | e                                    | dept_id                                        | T121                 |
+| 382 |     COL               | d                                    | id                                             | T122                 |
+| 383 |     ==                | T121                                 | T122                                           | T123                 |
+| 384 |     RETURN            | T123                                 | -                                              | -                    |
+| 385 |   FIN_EXPR            | -                                    | -                                              | E55                  |
+| 386 |   JOIN_LEFT           | [R15, R16]                           | E55                                            | R17                  |
+| 387 |   DEF_EXPR            | -                                    | -                                              | E56                  |
+| 388 |     COL               | d                                    | nombre                                         | T124                 |
+| 389 |     RETURN            | T124                                 | -                                              | -                    |
+| 390 |   FIN_EXPR            | -                                    | -                                              | E56                  |
+| 391 |   AGRUPAR             | R17                                  | [E56]                                          | R18                  |
+| 392 |   DEF_EXPR            | -                                    | -                                              | E58                  |
+| 393 |     COL               | e                                    | id                                             | T125                 |
+| 394 |     RETURN            | T125                                 | -                                              | -                    |
+| 395 |   FIN_EXPR            | -                                    | -                                              | E58                  |
+| 396 |   DEF_EXPR            | -                                    | -                                              | E57                  |
+| 397 |     AGR_COUNT         | E58                                  | -                                              | T126                 |
+| 398 |     CONST             | 0                                    | -                                              | T127                 |
+| 399 |     >                 | T126                                 | T127                                           | T128                 |
+| 400 |     RETURN            | T128                                 | -                                              | -                    |
+| 401 |   FIN_EXPR            | -                                    | -                                              | E57                  |
+| 402 |   FILTRAR             | R18                                  | E57                                            | R19                  |
+| 403 |   DEF_EXPR            | -                                    | -                                              | E59                  |
+| 404 |     COL               | d                                    | nombre                                         | T129                 |
+| 405 |     RETURN            | T129                                 | -                                              | -                    |
+| 406 |   FIN_EXPR            | -                                    | -                                              | E59                  |
+| 407 |   DEF_EXPR            | -                                    | -                                              | E61                  |
+| 408 |     COL               | e                                    | id                                             | T130                 |
+| 409 |     RETURN            | T130                                 | -                                              | -                    |
+| 410 |   FIN_EXPR            | -                                    | -                                              | E61                  |
+| 411 |   DEF_EXPR            | -                                    | -                                              | E60                  |
+| 412 |     AGR_COUNT         | E61                                  | -                                              | T131                 |
+| 413 |     RETURN            | T131                                 | -                                              | -                    |
+| 414 |   FIN_EXPR            | -                                    | -                                              | E60                  |
+| 415 |   DEF_EXPR            | -                                    | -                                              | E63                  |
+| 416 |     COL               | e                                    | salario                                        | T132                 |
+| 417 |     RETURN            | T132                                 | -                                              | -                    |
+| 418 |   FIN_EXPR            | -                                    | -                                              | E63                  |
+| 419 |   DEF_EXPR            | -                                    | -                                              | E62                  |
+| 420 |     AGR_SUM           | E63                                  | -                                              | T133                 |
+| 421 |     RETURN            | T133                                 | -                                              | -                    |
+| 422 |   FIN_EXPR            | -                                    | -                                              | E62                  |
+| 423 |   DEF_EXPR            | -                                    | -                                              | E65                  |
+| 424 |     COL               | e                                    | salario                                        | T134                 |
+| 425 |     RETURN            | T134                                 | -                                              | -                    |
+| 426 |   FIN_EXPR            | -                                    | -                                              | E65                  |
+| 427 |   DEF_EXPR            | -                                    | -                                              | E64                  |
+| 428 |     AGR_AVG           | E65                                  | -                                              | T135                 |
+| 429 |     CONST             | 2                                    | -                                              | T136                 |
+| 430 |     PARAM             | T135                                 | -                                              | -                    |
+| 431 |     PARAM             | T136                                 | -                                              | -                    |
+| 432 |     CALL              | ROUND                                | 2                                              | T137                 |
+| 433 |     RETURN            | T137                                 | -                                              | -                    |
+| 434 |   FIN_EXPR            | -                                    | -                                              | E64                  |
+| 435 |   PROYECTAR           | R19                                  | [E59 AS departamento, E60 AS empleados, E62... | R20                  |
+| 436 |   DEF_EXPR            | -                                    | -                                              | E66                  |
+| 437 |     COL               | -                                    | nomina                                         | T138                 |
+| 438 |     RETURN            | T138                                 | -                                              | -                    |
+| 439 |   FIN_EXPR            | -                                    | -                                              | E66                  |
+| 440 |   ORDENAR             | R20                                  | [E66 DESC]                                     | R21                  |
+| 441 |   MOSTRAR             | R21                                  | -                                              | -                    |
+| 442 | FIN_SENTENCIA         | 12                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 443 | SENTENCIA 13          | SELECT e.nombre, e.salario FROM e... |                                                |                      |
+| 444 |   SCAN                | empleados                            | e                                              | R22                  |
+| 445 |   DEF_SUB             | -                                    | -                                              | S1                   |
+| 446 |     SCAN              | empleados                            | x                                              | R23                  |
+| 447 |     DEF_EXPR          | -                                    | -                                              | E68                  |
+| 448 |       COL             | x                                    | dept_id                                        | T140                 |
+| 449 |       COL             | e                                    | dept_id                                        | T141                 |
+| 450 |       ==              | T140                                 | T141                                           | T142                 |
+| 451 |       RETURN          | T142                                 | -                                              | -                    |
+| 452 |     FIN_EXPR          | -                                    | -                                              | E68                  |
+| 453 |     FILTRAR           | R23                                  | E68                                            | R24                  |
+| 454 |     AGRUPAR           | R24                                  | []                                             | R25                  |
+| 455 |     DEF_EXPR          | -                                    | -                                              | E70                  |
+| 456 |       COL             | x                                    | salario                                        | T143                 |
+| 457 |       RETURN          | T143                                 | -                                              | -                    |
+| 458 |     FIN_EXPR          | -                                    | -                                              | E70                  |
+| 459 |     DEF_EXPR          | -                                    | -                                              | E69                  |
+| 460 |       AGR_AVG         | E70                                  | -                                              | T144                 |
+| 461 |       RETURN          | T144                                 | -                                              | -                    |
+| 462 |     FIN_EXPR          | -                                    | -                                              | E69                  |
+| 463 |     PROYECTAR         | R25                                  | [E69 AS avg]                                   | R26                  |
+| 464 |   FIN_SUB             | R26                                  | -                                              | S1                   |
+| 465 |   DEF_EXPR            | -                                    | -                                              | E67                  |
+| 466 |     COL               | e                                    | salario                                        | T139                 |
+| 467 |     ESCALAR           | S1                                   | -                                              | T145                 |
+| 468 |     >                 | T139                                 | T145                                           | T146                 |
+| 469 |     RETURN            | T146                                 | -                                              | -                    |
+| 470 |   FIN_EXPR            | -                                    | -                                              | E67                  |
+| 471 |   FILTRAR             | R22                                  | E67                                            | R27                  |
+| 472 |   DEF_EXPR            | -                                    | -                                              | E71                  |
+| 473 |     COL               | e                                    | nombre                                         | T147                 |
+| 474 |     RETURN            | T147                                 | -                                              | -                    |
+| 475 |   FIN_EXPR            | -                                    | -                                              | E71                  |
+| 476 |   DEF_EXPR            | -                                    | -                                              | E72                  |
+| 477 |     COL               | e                                    | salario                                        | T148                 |
+| 478 |     RETURN            | T148                                 | -                                              | -                    |
+| 479 |   FIN_EXPR            | -                                    | -                                              | E72                  |
+| 480 |   PROYECTAR           | R27                                  | [E71 AS nombre, E72 AS salario]                | R28                  |
+| 481 |   DEF_EXPR            | -                                    | -                                              | E73                  |
+| 482 |     COL               | e                                    | salario                                        | T149                 |
+| 483 |     RETURN            | T149                                 | -                                              | -                    |
+| 484 |   FIN_EXPR            | -                                    | -                                              | E73                  |
+| 485 |   ORDENAR             | R28                                  | [E73 DESC]                                     | R29                  |
+| 486 |   MOSTRAR             | R29                                  | -                                              | -                    |
+| 487 | FIN_SENTENCIA         | 13                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 488 | SENTENCIA 14          | UPDATE empleados SET salario = sa... |                                                |                      |
+| 489 |   DEF_EXPR            | -                                    | -                                              | E74                  |
+| 490 |     COL               | -                                    | salario                                        | T150                 |
+| 491 |     CONST             | 1.05                                 | -                                              | T151                 |
+| 492 |     *                 | T150                                 | T151                                           | T152                 |
+| 493 |     RETURN            | T152                                 | -                                              | -                    |
+| 494 |   FIN_EXPR            | -                                    | -                                              | E74                  |
+| 495 |   DEF_EXPR            | -                                    | -                                              | E75                  |
+| 496 |     COL               | -                                    | antiguedad                                     | T153                 |
+| 497 |     CONST             | 5                                    | -                                              | T154                 |
+| 498 |     >=                | T153                                 | T154                                           | T155                 |
+| 499 |     COL               | -                                    | dept_id                                        | T156                 |
+| 500 |     CONST             | 2                                    | -                                              | T157                 |
+| 501 |     ==                | T156                                 | T157                                           | T158                 |
+| 502 |     AND               | T155                                 | T158                                           | T159                 |
+| 503 |     RETURN            | T159                                 | -                                              | -                    |
+| 504 |   FIN_EXPR            | -                                    | -                                              | E75                  |
+| 505 |   ACTUALIZAR          | empleados                            | [E74 AS salario]                               | E75                  |
+| 506 | FIN_SENTENCIA         | 14                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 507 | SENTENCIA 15          | DELETE FROM empleados WHERE salar... |                                                |                      |
+| 508 |   DEF_EXPR            | -                                    | -                                              | E76                  |
+| 509 |     COL               | -                                    | salario                                        | T160                 |
+| 510 |     CONST             | 35000                                | -                                              | T161                 |
+| 511 |     <                 | T160                                 | T161                                           | T162                 |
+| 512 |     RETURN            | T162                                 | -                                              | -                    |
+| 513 |   FIN_EXPR            | -                                    | -                                              | E76                  |
+| 514 |   ELIMINAR            | empleados                            | E76                                            | -                    |
+| 515 | FIN_SENTENCIA         | 15                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 516 | SENTENCIA 16          | SELECT nombre, salario, antigueda... |                                                |                      |
+| 517 |   SCAN                | empleados                            | empleados                                      | R30                  |
+| 518 |   DEF_EXPR            | -                                    | -                                              | E77                  |
+| 519 |     COL               | -                                    | nombre                                         | T163                 |
+| 520 |     RETURN            | T163                                 | -                                              | -                    |
+| 521 |   FIN_EXPR            | -                                    | -                                              | E77                  |
+| 522 |   DEF_EXPR            | -                                    | -                                              | E78                  |
+| 523 |     COL               | -                                    | salario                                        | T164                 |
+| 524 |     RETURN            | T164                                 | -                                              | -                    |
+| 525 |   FIN_EXPR            | -                                    | -                                              | E78                  |
+| 526 |   DEF_EXPR            | -                                    | -                                              | E79                  |
+| 527 |     COL               | -                                    | antiguedad                                     | T165                 |
+| 528 |     RETURN            | T165                                 | -                                              | -                    |
+| 529 |   FIN_EXPR            | -                                    | -                                              | E79                  |
+| 530 |   PROYECTAR           | R30                                  | [E77 AS nombre, E78 AS salario, E79 AS anti... | R31                  |
+| 531 |   DEF_EXPR            | -                                    | -                                              | E80                  |
+| 532 |     COL               | -                                    | salario                                        | T166                 |
+| 533 |     RETURN            | T166                                 | -                                              | -                    |
+| 534 |   FIN_EXPR            | -                                    | -                                              | E80                  |
+| 535 |   ORDENAR             | R31                                  | [E80 DESC]                                     | R32                  |
+| 536 |   MOSTRAR             | R32                                  | -                                              | -                    |
+| 537 | FIN_SENTENCIA         | 16                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+| 538 | SENTENCIA 17          | SELECT tasa_isr AS tasa_global, b... |                                                |                      |
+| 539 |   FILA_VACIA          | -                                    | -                                              | R33                  |
+| 540 |   DEF_EXPR            | -                                    | -                                              | E81                  |
+| 541 |     COL               | -                                    | tasa_isr                                       | T167                 |
+| 542 |     RETURN            | T167                                 | -                                              | -                    |
+| 543 |   FIN_EXPR            | -                                    | -                                              | E81                  |
+| 544 |   DEF_EXPR            | -                                    | -                                              | E82                  |
+| 545 |     COL               | -                                    | bono_base                                      | T168                 |
+| 546 |     RETURN            | T168                                 | -                                              | -                    |
+| 547 |   FIN_EXPR            | -                                    | -                                              | E82                  |
+| 548 |   DEF_EXPR            | -                                    | -                                              | E83                  |
+| 549 |     CONST             | 200000                               | -                                              | T169                 |
+| 550 |     PARAM             | T169                                 | -                                              | -                    |
+| 551 |     CALL              | IMPUESTO                             | 1                                              | T170                 |
+| 552 |     RETURN            | T170                                 | -                                              | -                    |
+| 553 |   FIN_EXPR            | -                                    | -                                              | E83                  |
+| 554 |   PROYECTAR           | R33                                  | [E81 AS tasa_global, E82 AS bono_global, E8... | R34                  |
+| 555 |   MOSTRAR             | R34                                  | -                                              | -                    |
+| 556 | FIN_SENTENCIA         | 17                                   | -                                              | -                    |
++-----+-----------------------+--------------------------------------+------------------------------------------------+----------------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: DECLARE tasa_isr DECIMAL(5,2) = 0.10;
+  E1:
+     1. (ret, 0.1)
+
+Sentencia 2: DECLARE bono_base INT = 500;
+  E2:
+     1. (ret, 500)
+
+Sentencia 3: CREATE TABLE departamentos ( id INT PRIMARY KEY, nombre VARCHAR(30) NOT NULL UNIQUE, presupuesto DECIMAL(12,2) DEFAULT 0 );
+  E3:
+     1. (ret, 0)
+
+Sentencia 4: CREATE TABLE empleados ( id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(40) NOT NULL, salario DECIMAL(10,2) CHECK (salario > 0), antiguedad INT DEFAULT 0, dept_id INT REFERENCES departamentos(id), activo BOOLEAN DEFAULT TRUE );
+  E4:
+     1. (>, salario, 0)
+     2. (ret, (1))
+  E5:
+     1. (ret, 0)
+  E6:
+     1. (ret, TRUE)
+
+Sentencia 5: INSERT INTO departamentos (id, nombre, presupuesto) VALUES (1, 'Ventas', 300000), (2, 'Sistemas', 500000), (3, 'Compras', 150000);
+  E7:
+     1. (ret, 1)
+  E8:
+     1. (ret, 'Ventas')
+  E9:
+     1. (ret, 300000)
+  E10:
+     1. (ret, 2)
+  E11:
+     1. (ret, 'Sistemas')
+  E12:
+     1. (ret, 500000)
+  E13:
+     1. (ret, 3)
+  E14:
+     1. (ret, 'Compras')
+  E15:
+     1. (ret, 150000)
+
+Sentencia 6: INSERT INTO empleados (nombre, salario, antiguedad, dept_id) VALUES ('Ana', 45000, 2, 1), ('Luis', 120000, 8, 2), ('Marta', 98000, 5, 2), ('Pedro', 30000, 1, 1), ('Sofia', 150000, 12, 2), ('Jorge', 52000, 3, 3);
+  E16:
+     1. (ret, 'Ana')
+  E17:
+     1. (ret, 45000)
+  E18:
+     1. (ret, 2)
+  E19:
+     1. (ret, 1)
+  E20:
+     1. (ret, 'Luis')
+  E21:
+     1. (ret, 120000)
+  E22:
+     1. (ret, 8)
+  E23:
+     1. (ret, 2)
+  E24:
+     1. (ret, 'Marta')
+  E25:
+     1. (ret, 98000)
+  E26:
+     1. (ret, 5)
+  E27:
+     1. (ret, 2)
+  E28:
+     1. (ret, 'Pedro')
+  E29:
+     1. (ret, 30000)
+  E30:
+     1. (ret, 1)
+  E31:
+     1. (ret, 1)
+  E32:
+     1. (ret, 'Sofia')
+  E33:
+     1. (ret, 150000)
+  E34:
+     1. (ret, 12)
+  E35:
+     1. (ret, 2)
+  E36:
+     1. (ret, 'Jorge')
+  E37:
+     1. (ret, 52000)
+  E38:
+     1. (ret, 3)
+  E39:
+     1. (ret, 3)
+
+Sentencia 7: CREATE FUNCTION impuesto(monto DECIMAL(10,2)) DECIMAL(10,2) BEGIN DECLARE extra DECIMAL(5,2) = 0.05; SELECT CASE WHEN monto > 100000 THEN monto * (tasa_isr + extra) ELSE monto * tasa_isr END; END;
+  E40:
+     1. (ret, 0.05)
+  E41:
+     1. (>, monto, 100000)
+     2. (saltar si falso, (1), (7))
+     3. (+, tasa_isr, extra)
+     4. (*, monto, (3))
+     5. (=, T43, (4))
+     6. (saltar, , (9))
+     7. (*, monto, tasa_isr)
+     8. (=, T43, (7))
+     9. (ret, T43)
+
+Sentencia 8: CREATE FUNCTION bono(salario DECIMAL(10,2), anios INT) INT BEGIN SELECT CASE WHEN anios >= 10 THEN CASE WHEN salario > 100000 THEN bono_base * 4 ELSE bono_base * 3 END WHEN anios >= 3 THEN bono_base * 2 ELSE bono_base END; END;
+  E42:
+     1. (>=, anios, 10)
+     2. (saltar si falso, (1), (12))
+     3. (>, salario, 100000)
+     4. (saltar si falso, (3), (8))
+     5. (*, bono_base, 4)
+     6. (=, T59, (5))
+     7. (saltar, , (10))
+     8. (*, bono_base, 3)
+     9. (=, T59, (8))
+     10. (=, T55, T59)
+     11. (saltar, , (18))
+     12. (>=, anios, 3)
+     13. (saltar si falso, (12), (17))
+     14. (*, bono_base, 2)
+     15. (=, T55, (14))
+     16. (saltar, , (18))
+     17. (=, T55, bono_base)
+     18. (ret, T55)
+
+Sentencia 9: CREATE FUNCTION factorial(n INT) INT BEGIN SELECT CASE WHEN n <= 1 THEN 1 ELSE n * factorial(n - 1) END; END;
+  E43:
+     1. (<=, n, 1)
+     2. (saltar si falso, (1), (5))
+     3. (=, T76, 1)
+     4. (saltar, , (10))
+     5. (-, n, 1)
+     6. (param, (5))
+     7. (call, FACTORIAL, 1)
+     8. (*, n, (7))
+     9. (=, T76, (8))
+     10. (ret, T76)
+
+Sentencia 10: SELECT factorial(5) AS cinco_factorial, factorial(10) AS diez_factorial;
+  E44:
+     1. (param, 5)
+     2. (call, FACTORIAL, 1)
+     3. (ret, (2))
+  E45:
+     1. (param, 10)
+     2. (call, FACTORIAL, 1)
+     3. (ret, (2))
+
+Sentencia 11: SELECT e.nombre, d.nombre AS departamento, e.salario, impuesto(e.salario) AS isr, bono(e.salario, e.antiguedad) AS bono, e.salario - impuesto(e.salario) + bono(e.salario, e.antiguedad) AS neto FROM empleados AS e INNER JOIN departamentos AS d ON e.dept_id = d.id WHERE e.activo = TRUE AND e.salario BETWEEN 40000 AND 160000 ORDER BY neto DESC;
+  E46:
+     1. (==, e.dept_id, d.id)
+     2. (ret, (1))
+  E47:
+     1. (==, e.activo, TRUE)
+     2. (>=, e.salario, 40000)
+     3. (<=, e.salario, 160000)
+     4. (AND, (2), (3))
+     5. (AND, (1), (4))
+     6. (ret, (5))
+  E48:
+     1. (ret, e.nombre)
+  E49:
+     1. (ret, d.nombre)
+  E50:
+     1. (ret, e.salario)
+  E51:
+     1. (param, e.salario)
+     2. (call, IMPUESTO, 1)
+     3. (ret, (2))
+  E52:
+     1. (param, e.salario)
+     2. (param, e.antiguedad)
+     3. (call, BONO, 2)
+     4. (ret, (3))
+  E53:
+     1. (param, e.salario)
+     2. (call, IMPUESTO, 1)
+     3. (-, e.salario, (2))
+     4. (param, e.salario)
+     5. (param, e.antiguedad)
+     6. (call, BONO, 2)
+     7. (+, (3), (6))
+     8. (ret, (7))
+  E54:
+     1. (ret, neto)
+
+Sentencia 12: SELECT d.nombre AS departamento, COUNT(e.id) AS empleados, SUM(e.salario) AS nomina, ROUND(AVG(e.salario), 2) AS promedio FROM departamentos AS d LEFT JOIN empleados AS e ON e.dept_id = d.id GROUP BY d.nombre HAVING COUNT(e.id) > 0 ORDER BY nomina DESC;
+  E55:
+     1. (==, e.dept_id, d.id)
+     2. (ret, (1))
+  E56:
+     1. (ret, d.nombre)
+  E58:
+     1. (ret, e.id)
+  E57:
+     1. (AGR_COUNT, E58)
+     2. (>, (1), 0)
+     3. (ret, (2))
+  E59:
+     1. (ret, d.nombre)
+  E61:
+     1. (ret, e.id)
+  E60:
+     1. (AGR_COUNT, E61)
+     2. (ret, (1))
+  E63:
+     1. (ret, e.salario)
+  E62:
+     1. (AGR_SUM, E63)
+     2. (ret, (1))
+  E65:
+     1. (ret, e.salario)
+  E64:
+     1. (AGR_AVG, E65)
+     2. (param, (1))
+     3. (param, 2)
+     4. (call, ROUND, 2)
+     5. (ret, (4))
+  E66:
+     1. (ret, nomina)
+
+Sentencia 13: SELECT e.nombre, e.salario FROM empleados AS e WHERE e.salario > (SELECT AVG(x.salario) FROM empleados AS x WHERE x.dept_id = e.dept_id) ORDER BY e.salario DESC;
+  E68:
+     1. (==, x.dept_id, e.dept_id)
+     2. (ret, (1))
+  E70:
+     1. (ret, x.salario)
+  E69:
+     1. (AGR_AVG, E70)
+     2. (ret, (1))
+  E67:
+     1. (ESCALAR, S1)
+     2. (>, e.salario, (1))
+     3. (ret, (2))
+  E71:
+     1. (ret, e.nombre)
+  E72:
+     1. (ret, e.salario)
+  E73:
+     1. (ret, e.salario)
+
+Sentencia 14: UPDATE empleados SET salario = salario * 1.05 WHERE antiguedad >= 5 AND dept_id = 2;
+  E74:
+     1. (*, salario, 1.05)
+     2. (ret, (1))
+  E75:
+     1. (>=, antiguedad, 5)
+     2. (==, dept_id, 2)
+     3. (AND, (1), (2))
+     4. (ret, (3))
+
+Sentencia 15: DELETE FROM empleados WHERE salario < 35000;
+  E76:
+     1. (<, salario, 35000)
+     2. (ret, (1))
+
+Sentencia 16: SELECT nombre, salario, antiguedad FROM empleados ORDER BY salario DESC;
+  E77:
+     1. (ret, nombre)
+  E78:
+     1. (ret, salario)
+  E79:
+     1. (ret, antiguedad)
+  E80:
+     1. (ret, salario)
+
+Sentencia 17: SELECT tasa_isr AS tasa_global, bono_base AS bono_global, impuesto(200000) AS isr_200k;
+  E81:
+     1. (ret, tasa_isr)
+  E82:
+     1. (ret, bono_base)
+  E83:
+     1. (param, 200000)
+     2. (call, IMPUESTO, 1)
+     3. (ret, (2))

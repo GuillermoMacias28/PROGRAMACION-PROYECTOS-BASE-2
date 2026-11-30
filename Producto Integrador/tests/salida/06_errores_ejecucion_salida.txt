@@ -1,0 +1,84 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/06_errores_ejecucion.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 152
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 10 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++---------+-----------+------+---------+-------+--------------------------------------------------+
+| Nombre  | Categoría | Tipo | Alcance | Línea | Detalle                                          |
++---------+-----------+------+---------+-------+--------------------------------------------------+
+| cuentas | TABLA     | -    | global  | 7     | id INT, titular VARCHAR(20), saldo DECIMAL(10,2) |
+| pagos   | TABLA     | -    | global  | 8     | folio INT, cuenta INT, monto DECIMAL(10,2)       |
+| divisor | VARIABLE  | INT  | global  | 9     |                                                  |
++---------+-----------+------+---------+-------+--------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 142  (temporales T: 31, etiquetas L: 0, relaciones R: 9, bloques E: 23)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 182 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/06_errores_ejecucion_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/06_errores_ejecucion_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] CREATE TABLE cuentas (id INT PRIMARY KEY, titular VARCHAR(20) NOT N...
+Tabla 'cuentas' creada (3 columnas).
+[2] CREATE TABLE pagos (folio INT PRIMARY KEY, cuenta INT REFERENCES cu...
+Tabla 'pagos' creada (3 columnas).
+[3] DECLARE divisor INT = 0;
+Variable 'divisor' (INT) declarada = 0.
+[4] INSERT INTO cuentas VALUES (1, 'Ana', 500), (2, 'Luis', 0);
+INSERT en 'cuentas': 1 fila insertada.
+INSERT en 'cuentas': 1 fila insertada.
+[5] SELECT saldo / divisor AS division FROM cuentas;
+    [EJECUCION] Línea 12: división entre cero
+
+[6] INSERT INTO cuentas VALUES (1, 'Repetido', 10);
+    [EJECUCION] Línea 13: valor duplicado 1 para PRIMARY KEY (id) en 'cuentas'
+
+[7] INSERT INTO pagos VALUES (100, 99, 50);
+    [EJECUCION] Línea 14: llave foránea: no existe 99 en cuentas(id)
+
+[8] UPDATE cuentas SET saldo = saldo - 600 WHERE id = 1;
+    [EJECUCION] Línea 15: se violó la restricción CHECK de la columna 'saldo'
+
+[9] SELECT (SELECT titular FROM cuentas) AS unico;
+    [EJECUCION] Línea 16: una subconsulta escalar regresó más de una fila
+
+[10] SELECT id, titular, saldo FROM cuentas ORDER BY id;
++----+---------+-------+
+| id | titular | saldo |
++----+---------+-------+
+| 1  | Ana     | 500.0 |
+| 2  | Luis    | 0.0   |
++----+---------+-------+
+  (2 filas)
+
+============================================================
+Ejecución terminada: 10 sentencias, 5 con error.
+
+Código de salida: 3

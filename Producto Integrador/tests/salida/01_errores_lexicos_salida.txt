@@ -1,0 +1,27 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/01_errores_lexicos.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 63
+Errores léxicos: 5
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+
+Se encontraron errores. El parser se recuperó después de cada uno y siguió
+analizando, así que se muestran todos los errores del archivo:
+
+  [LEXICO] Línea 7, Columna 47: símbolo no reconocido '@'
+  [LEXICO] Línea 8, Columna 54: símbolo no reconocido '#'
+  [LEXICO] Línea 9, Columna 41: símbolo no reconocido '$'
+  [LEXICO] Línea 10, Columna 8: símbolo no reconocido '¿'
+  [LEXICO] Línea 10, Columna 15: símbolo no reconocido '?'
+
+Compilación fallida: 5 error(es) léxicos/sintácticos.
+
+Código de salida: 1

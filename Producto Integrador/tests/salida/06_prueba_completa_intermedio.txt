@@ -1,0 +1,356 @@
+Archivo fuente: 06_prueba_completa.sql
+
+Código intermedio (cuartetos): 219 instrucciones
+
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| No. | OPERADOR            | ARG1                                 | ARG2                                           | RESULTADO             |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 1   | SENTENCIA 1         | CREATE TABLE departamentos ( id I... |                                                |                       |
+| 2   |   CREAR_TABLA       | departamentos                        | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []                    |
+| 3   | FIN_SENTENCIA       | 1                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 4   | SENTENCIA 2         | CREATE TABLE empleados ( id INT P... |                                                |                       |
+| 5   |   DEF_EXPR          | -                                    | -                                              | E1                    |
+| 6   |     CONST           | 0                                    | -                                              | T1                    |
+| 7   |     RETURN          | T1                                   | -                                              | -                     |
+| 8   |   FIN_EXPR          | -                                    | -                                              | E1                    |
+| 9   |   CREAR_TABLA       | empleados                            | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []                    |
+| 10  | FIN_SENTENCIA       | 2                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 11  | SENTENCIA 3         | CREATE INDEX idx_dept ON empleado... |                                                |                       |
+| 12  |   CREAR_INDICE      | idx_dept                             | empleados                                      | {columnas: [dept_id]} |
+| 13  | FIN_SENTENCIA       | 3                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 14  | SENTENCIA 4         | GRANT SELECT, UPDATE ON empleados... |                                                |                       |
+| 15  |   OTORGAR           | [SELECT, UPDATE]                     | empleados                                      | [analista]            |
+| 16  | FIN_SENTENCIA       | 4                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 17  | SENTENCIA 5         | REVOKE DELETE ON empleados FROM a... |                                                |                       |
+| 18  |   REVOCAR           | [DELETE]                             | empleados                                      | [analista]            |
+| 19  | FIN_SENTENCIA       | 5                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 20  | SENTENCIA 6         | BEGIN TRANSACTION;                   |                                                |                       |
+| 21  |   INICIAR_TRANS     | -                                    | -                                              | -                     |
+| 22  | FIN_SENTENCIA       | 6                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 23  | SENTENCIA 7         | DECLARE contador INT;                |                                                |                       |
+| 24  |   DECLARAR          | contador                             | INT                                            | -                     |
+| 25  | FIN_SENTENCIA       | 7                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 26  | SENTENCIA 8         | INSERT INTO departamentos (id, no... |                                                |                       |
+| 27  |   DEF_EXPR          | -                                    | -                                              | E2                    |
+| 28  |     CONST           | 1                                    | -                                              | T2                    |
+| 29  |     RETURN          | T2                                   | -                                              | -                     |
+| 30  |   FIN_EXPR          | -                                    | -                                              | E2                    |
+| 31  |   DEF_EXPR          | -                                    | -                                              | E3                    |
+| 32  |     CONST           | 'Ventas'                             | -                                              | T3                    |
+| 33  |     RETURN          | T3                                   | -                                              | -                     |
+| 34  |   FIN_EXPR          | -                                    | -                                              | E3                    |
+| 35  |   INSERTAR          | departamentos                        | [id, nombre]                                   | [E2, E3]              |
+| 36  | FIN_SENTENCIA       | 8                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 37  | SENTENCIA 9         | INSERT INTO empleados (id, nombre... |                                                |                       |
+| 38  |   DEF_EXPR          | -                                    | -                                              | E4                    |
+| 39  |     CONST           | 1                                    | -                                              | T4                    |
+| 40  |     RETURN          | T4                                   | -                                              | -                     |
+| 41  |   FIN_EXPR          | -                                    | -                                              | E4                    |
+| 42  |   DEF_EXPR          | -                                    | -                                              | E5                    |
+| 43  |     CONST           | 'Ana'                                | -                                              | T5                    |
+| 44  |     RETURN          | T5                                   | -                                              | -                     |
+| 45  |   FIN_EXPR          | -                                    | -                                              | E5                    |
+| 46  |   DEF_EXPR          | -                                    | -                                              | E6                    |
+| 47  |     CONST           | 45000                                | -                                              | T6                    |
+| 48  |     RETURN          | T6                                   | -                                              | -                     |
+| 49  |   FIN_EXPR          | -                                    | -                                              | E6                    |
+| 50  |   DEF_EXPR          | -                                    | -                                              | E7                    |
+| 51  |     CONST           | 1                                    | -                                              | T7                    |
+| 52  |     RETURN          | T7                                   | -                                              | -                     |
+| 53  |   FIN_EXPR          | -                                    | -                                              | E7                    |
+| 54  |   DEF_EXPR          | -                                    | -                                              | E8                    |
+| 55  |     CONST           | TRUE                                 | -                                              | T8                    |
+| 56  |     RETURN          | T8                                   | -                                              | -                     |
+| 57  |   FIN_EXPR          | -                                    | -                                              | E8                    |
+| 58  |   INSERTAR          | empleados                            | [id, nombre, salario, dept_id, activo]         | [E4, E5, E6, E7, E8]  |
+| 59  | FIN_SENTENCIA       | 9                                    | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 60  | SENTENCIA 10        | UPDATE empleados SET salario = sa... |                                                |                       |
+| 61  |   DEF_EXPR          | -                                    | -                                              | E9                    |
+| 62  |     COL             | -                                    | salario                                        | T9                    |
+| 63  |     CONST           | 1.1                                  | -                                              | T10                   |
+| 64  |     *               | T9                                   | T10                                            | T11                   |
+| 65  |     RETURN          | T11                                  | -                                              | -                     |
+| 66  |   FIN_EXPR          | -                                    | -                                              | E9                    |
+| 67  |   DEF_EXPR          | -                                    | -                                              | E10                   |
+| 68  |     COL             | -                                    | dept_id                                        | T12                   |
+| 69  |     CONST           | 1                                    | -                                              | T13                   |
+| 70  |     ==              | T12                                  | T13                                            | T14                   |
+| 71  |     RETURN          | T14                                  | -                                              | -                     |
+| 72  |   FIN_EXPR          | -                                    | -                                              | E10                   |
+| 73  |   ACTUALIZAR        | empleados                            | [E9 AS salario]                                | E10                   |
+| 74  | FIN_SENTENCIA       | 10                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 75  | SENTENCIA 11        | WITH EstadisticasDept AS ( SELECT... |                                                |                       |
+| 76  |   SCAN              | empleados                            | e                                              | R1                    |
+| 77  |   DEF_EXPR          | -                                    | -                                              | E11                   |
+| 78  |     COL             | e                                    | activo                                         | T15                   |
+| 79  |     CONST           | TRUE                                 | -                                              | T16                   |
+| 80  |     ==              | T15                                  | T16                                            | T17                   |
+| 81  |     RETURN          | T17                                  | -                                              | -                     |
+| 82  |   FIN_EXPR          | -                                    | -                                              | E11                   |
+| 83  |   FILTRAR           | R1                                   | E11                                            | R2                    |
+| 84  |   DEF_EXPR          | -                                    | -                                              | E12                   |
+| 85  |     COL             | e                                    | dept_id                                        | T18                   |
+| 86  |     RETURN          | T18                                  | -                                              | -                     |
+| 87  |   FIN_EXPR          | -                                    | -                                              | E12                   |
+| 88  |   DEF_EXPR          | -                                    | -                                              | E13                   |
+| 89  |     COL             | e                                    | salario                                        | T19                   |
+| 90  |     RETURN          | T19                                  | -                                              | -                     |
+| 91  |   FIN_EXPR          | -                                    | -                                              | E13                   |
+| 92  |   AGRUPAR           | R2                                   | [E12, E13]                                     | R3                    |
+| 93  |   DEF_EXPR          | -                                    | -                                              | E14                   |
+| 94  |     COL             | e                                    | dept_id                                        | T20                   |
+| 95  |     RETURN          | T20                                  | -                                              | -                     |
+| 96  |   FIN_EXPR          | -                                    | -                                              | E14                   |
+| 97  |   DEF_EXPR          | -                                    | -                                              | E16                   |
+| 98  |     COL             | e                                    | id                                             | T21                   |
+| 99  |     RETURN          | T21                                  | -                                              | -                     |
+| 100 |   FIN_EXPR          | -                                    | -                                              | E16                   |
+| 101 |   DEF_EXPR          | -                                    | -                                              | E15                   |
+| 102 |     AGR_COUNT       | E16                                  | -                                              | T22                   |
+| 103 |     RETURN          | T22                                  | -                                              | -                     |
+| 104 |   FIN_EXPR          | -                                    | -                                              | E15                   |
+| 105 |   DEF_EXPR          | -                                    | -                                              | E18                   |
+| 106 |     COL             | e                                    | salario                                        | T23                   |
+| 107 |     RETURN          | T23                                  | -                                              | -                     |
+| 108 |   FIN_EXPR          | -                                    | -                                              | E18                   |
+| 109 |   DEF_EXPR          | -                                    | -                                              | E19                   |
+| 110 |     COL             | e                                    | dept_id                                        | T24                   |
+| 111 |     RETURN          | T24                                  | -                                              | -                     |
+| 112 |   FIN_EXPR          | -                                    | -                                              | E19                   |
+| 113 |   DEF_EXPR          | -                                    | -                                              | E17                   |
+| 114 |     VENTANA_AVG     | E18                                  | {particion: [E19]}                             | T25                   |
+| 115 |     RETURN          | T25                                  | -                                              | -                     |
+| 116 |   FIN_EXPR          | -                                    | -                                              | E17                   |
+| 117 |   DEF_EXPR          | -                                    | -                                              | E20                   |
+| 118 |     COL             | e                                    | salario                                        | T27                   |
+| 119 |     CONST           | 100000                               | -                                              | T28                   |
+| 120 |     >               | T27                                  | T28                                            | T29                   |
+| 121 |     SALTAR_SI_FALSO | T29                                  | -                                              | L2                    |
+| 122 |     CONST           | 'Alto'                               | -                                              | T30                   |
+| 123 |     =               | T30                                  | -                                              | T26                   |
+| 124 |     SALTAR          | -                                    | -                                              | L1                    |
+| 125 |     ETIQUETA        | -                                    | -                                              | L2                    |
+| 126 |     CONST           | 'Normal'                             | -                                              | T31                   |
+| 127 |     =               | T31                                  | -                                              | T26                   |
+| 128 |     ETIQUETA        | -                                    | -                                              | L1                    |
+| 129 |     RETURN          | T26                                  | -                                              | -                     |
+| 130 |   FIN_EXPR          | -                                    | -                                              | E20                   |
+| 131 |   PROYECTAR         | R3                                   | [E14 AS dept_id, E15 AS total_empleados, E1... | R4                    |
+| 132 |   DEF_CTE           | R4                                   | -                                              | EstadisticasDept      |
+| 133 |   SCAN              | EstadisticasDept                     | ed                                             | R5                    |
+| 134 |   SCAN              | departamentos                        | d                                              | R6                    |
+| 135 |   DEF_EXPR          | -                                    | -                                              | E21                   |
+| 136 |     COL             | ed                                   | dept_id                                        | T32                   |
+| 137 |     COL             | d                                    | id                                             | T33                   |
+| 138 |     ==              | T32                                  | T33                                            | T34                   |
+| 139 |     RETURN          | T34                                  | -                                              | -                     |
+| 140 |   FIN_EXPR          | -                                    | -                                              | E21                   |
+| 141 |   JOIN_INNER        | [R5, R6]                             | E21                                            | R7                    |
+| 142 |   DEF_EXPR          | -                                    | -                                              | E22                   |
+| 143 |     COL             | ed                                   | total_empleados                                | T35                   |
+| 144 |     CONST           | 0                                    | -                                              | T36                   |
+| 145 |     >               | T35                                  | T36                                            | T37                   |
+| 146 |     RETURN          | T37                                  | -                                              | -                     |
+| 147 |   FIN_EXPR          | -                                    | -                                              | E22                   |
+| 148 |   FILTRAR           | R7                                   | E22                                            | R8                    |
+| 149 |   DEF_EXPR          | -                                    | -                                              | E23                   |
+| 150 |     COL             | ed                                   | dept_id                                        | T38                   |
+| 151 |     RETURN          | T38                                  | -                                              | -                     |
+| 152 |   FIN_EXPR          | -                                    | -                                              | E23                   |
+| 153 |   DEF_EXPR          | -                                    | -                                              | E24                   |
+| 154 |     COL             | ed                                   | total_empleados                                | T39                   |
+| 155 |     RETURN          | T39                                  | -                                              | -                     |
+| 156 |   FIN_EXPR          | -                                    | -                                              | E24                   |
+| 157 |   DEF_EXPR          | -                                    | -                                              | E25                   |
+| 158 |     COL             | d                                    | nombre                                         | T40                   |
+| 159 |     RETURN          | T40                                  | -                                              | -                     |
+| 160 |   FIN_EXPR          | -                                    | -                                              | E25                   |
+| 161 |   PROYECTAR         | R8                                   | [E23 AS dept_id, E24 AS total_empleados, E2... | R9                    |
+| 162 |   DEF_EXPR          | -                                    | -                                              | E26                   |
+| 163 |     COL             | ed                                   | dept_id                                        | T41                   |
+| 164 |     RETURN          | T41                                  | -                                              | -                     |
+| 165 |   FIN_EXPR          | -                                    | -                                              | E26                   |
+| 166 |   ORDENAR           | R9                                   | [E26 DESC]                                     | R10                   |
+| 167 |   MOSTRAR           | R10                                  | -                                              | -                     |
+| 168 | FIN_SENTENCIA       | 11                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 169 | SENTENCIA 12        | SELECT nombre FROM empleados WHER... |                                                |                       |
+| 170 |   SCAN              | empleados                            | empleados                                      | R11                   |
+| 171 |   DEF_SUB           | -                                    | -                                              | S1                    |
+| 172 |     SCAN            | departamentos                        | departamentos                                  | R12                   |
+| 173 |     DEF_EXPR        | -                                    | -                                              | E28                   |
+| 174 |       COL           | -                                    | nombre                                         | T43                   |
+| 175 |       CONST         | 'Ventas'                             | -                                              | T44                   |
+| 176 |       ==            | T43                                  | T44                                            | T45                   |
+| 177 |       RETURN        | T45                                  | -                                              | -                     |
+| 178 |     FIN_EXPR        | -                                    | -                                              | E28                   |
+| 179 |     FILTRAR         | R12                                  | E28                                            | R13                   |
+| 180 |     DEF_EXPR        | -                                    | -                                              | E29                   |
+| 181 |       COL           | -                                    | id                                             | T46                   |
+| 182 |       RETURN        | T46                                  | -                                              | -                     |
+| 183 |     FIN_EXPR        | -                                    | -                                              | E29                   |
+| 184 |     PROYECTAR       | R13                                  | [E29 AS id]                                    | R14                   |
+| 185 |   FIN_SUB           | R14                                  | -                                              | S1                    |
+| 186 |   DEF_EXPR          | -                                    | -                                              | E27                   |
+| 187 |     COL             | -                                    | dept_id                                        | T42                   |
+| 188 |     IN_SUB          | T42                                  | S1                                             | T47                   |
+| 189 |     RETURN          | T47                                  | -                                              | -                     |
+| 190 |   FIN_EXPR          | -                                    | -                                              | E27                   |
+| 191 |   FILTRAR           | R11                                  | E27                                            | R15                   |
+| 192 |   DEF_EXPR          | -                                    | -                                              | E30                   |
+| 193 |     COL             | -                                    | nombre                                         | T48                   |
+| 194 |     RETURN          | T48                                  | -                                              | -                     |
+| 195 |   FIN_EXPR          | -                                    | -                                              | E30                   |
+| 196 |   PROYECTAR         | R15                                  | [E30 AS nombre]                                | R16                   |
+| 197 |   MOSTRAR           | R16                                  | -                                              | -                     |
+| 198 | FIN_SENTENCIA       | 12                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 199 | SENTENCIA 13        | DELETE FROM empleados WHERE activ... |                                                |                       |
+| 200 |   DEF_EXPR          | -                                    | -                                              | E31                   |
+| 201 |     COL             | -                                    | activo                                         | T49                   |
+| 202 |     CONST           | FALSE                                | -                                              | T50                   |
+| 203 |     ==              | T49                                  | T50                                            | T51                   |
+| 204 |     RETURN          | T51                                  | -                                              | -                     |
+| 205 |   FIN_EXPR          | -                                    | -                                              | E31                   |
+| 206 |   ELIMINAR          | empleados                            | E31                                            | -                     |
+| 207 | FIN_SENTENCIA       | 13                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 208 | SENTENCIA 14        | ALTER TABLE empleados ADD COLUMN ... |                                                |                       |
+| 209 |   ALT_AGREGAR_COL   | empleados                            | {nombre: correo, tipo: VARCHAR(100)}           | -                     |
+| 210 | FIN_SENTENCIA       | 14                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 211 | SENTENCIA 15        | TRUNCATE TABLE empleados;            |                                                |                       |
+| 212 |   TRUNCAR           | empleados                            | -                                              | -                     |
+| 213 | FIN_SENTENCIA       | 15                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 214 | SENTENCIA 16        | DROP TABLE empleados;                |                                                |                       |
+| 215 |   ELIMINAR_OBJETO   | TABLE                                | empleados                                      | -                     |
+| 216 | FIN_SENTENCIA       | 16                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+| 217 | SENTENCIA 17        | COMMIT;                              |                                                |                       |
+| 218 |   CONFIRMAR         | -                                    | -                                              | -                     |
+| 219 | FIN_SENTENCIA       | 17                                   | -                                              | -                     |
++-----+---------------------+--------------------------------------+------------------------------------------------+-----------------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: CREATE TABLE departamentos ( id INT PRIMARY KEY, nombre VARCHAR(50) NOT NULL );
+
+Sentencia 2: CREATE TABLE empleados ( id INT PRIMARY KEY, nombre VARCHAR(50) NOT NULL, salario DECIMAL(10, 2) DEFAULT 0, dept_id INT REFERENCES departamentos(id), activo BOOLEAN );
+  E1:
+     1. (ret, 0)
+
+Sentencia 3: CREATE INDEX idx_dept ON empleados (dept_id);
+
+Sentencia 4: GRANT SELECT, UPDATE ON empleados TO analista;
+
+Sentencia 5: REVOKE DELETE ON empleados FROM analista;
+
+Sentencia 6: BEGIN TRANSACTION;
+
+Sentencia 7: DECLARE contador INT;
+
+Sentencia 8: INSERT INTO departamentos (id, nombre) VALUES (1, 'Ventas');
+  E2:
+     1. (ret, 1)
+  E3:
+     1. (ret, 'Ventas')
+
+Sentencia 9: INSERT INTO empleados (id, nombre, salario, dept_id, activo) VALUES (1, 'Ana', 45000, 1, TRUE);
+  E4:
+     1. (ret, 1)
+  E5:
+     1. (ret, 'Ana')
+  E6:
+     1. (ret, 45000)
+  E7:
+     1. (ret, 1)
+  E8:
+     1. (ret, TRUE)
+
+Sentencia 10: UPDATE empleados SET salario = salario * 1.1 WHERE dept_id = 1;
+  E9:
+     1. (*, salario, 1.1)
+     2. (ret, (1))
+  E10:
+     1. (==, dept_id, 1)
+     2. (ret, (1))
+
+Sentencia 11: WITH EstadisticasDept AS ( SELECT e.dept_id, COUNT(e.id) AS total_empleados, AVG(e.salario) OVER (PARTITION BY e.dept_id) AS salario_promedio, CASE WHEN e.salario > 100000 THEN 'Alto' ELSE 'Normal' END AS clasificacion FROM empleados AS e WHERE e.activo = TRUE GROUP BY e.dept_id, e.salario ) SELECT ed.dept_id, ed.total_empleados, d.nombre FROM EstadisticasDept AS ed INNER JOIN departamentos AS d ON ed.dept_id = d.id WHERE ed.total_empleados > 0 ORDER BY ed.dept_id DESC;
+  E11:
+     1. (==, e.activo, TRUE)
+     2. (ret, (1))
+  E12:
+     1. (ret, e.dept_id)
+  E13:
+     1. (ret, e.salario)
+  E14:
+     1. (ret, e.dept_id)
+  E16:
+     1. (ret, e.id)
+  E15:
+     1. (AGR_COUNT, E16)
+     2. (ret, (1))
+  E18:
+     1. (ret, e.salario)
+  E19:
+     1. (ret, e.dept_id)
+  E17:
+     1. (VENTANA_AVG, E18, {particion: [E19]})
+     2. (ret, (1))
+  E20:
+     1. (>, e.salario, 100000)
+     2. (saltar si falso, (1), (5))
+     3. (=, T26, 'Alto')
+     4. (saltar, , (6))
+     5. (=, T26, 'Normal')
+     6. (ret, T26)
+  E21:
+     1. (==, ed.dept_id, d.id)
+     2. (ret, (1))
+  E22:
+     1. (>, ed.total_empleados, 0)
+     2. (ret, (1))
+  E23:
+     1. (ret, ed.dept_id)
+  E24:
+     1. (ret, ed.total_empleados)
+  E25:
+     1. (ret, d.nombre)
+  E26:
+     1. (ret, ed.dept_id)
+
+Sentencia 12: SELECT nombre FROM empleados WHERE dept_id IN (SELECT id FROM departamentos WHERE nombre = 'Ventas');
+  E28:
+     1. (==, nombre, 'Ventas')
+     2. (ret, (1))
+  E29:
+     1. (ret, id)
+  E27:
+     1. (IN_SUB, dept_id, S1)
+     2. (ret, (1))
+  E30:
+     1. (ret, nombre)
+
+Sentencia 13: DELETE FROM empleados WHERE activo = FALSE;
+  E31:
+     1. (==, activo, FALSE)
+     2. (ret, (1))
+
+Sentencia 14: ALTER TABLE empleados ADD COLUMN correo VARCHAR(100);
+
+Sentencia 15: TRUNCATE TABLE empleados;
+
+Sentencia 16: DROP TABLE empleados;
+
+Sentencia 17: COMMIT;

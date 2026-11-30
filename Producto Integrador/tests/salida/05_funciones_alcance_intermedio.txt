@@ -1,0 +1,424 @@
+Archivo fuente: 05_funciones_alcance.sql
+
+Código intermedio (cuartetos): 264 instrucciones
+
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| No. | OPERADOR              | ARG1                                 | ARG2                                           | RESULTADO |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 1   | SENTENCIA 1           | DECLARE n INT = 100;                 |                                                |           |
+| 2   |   DEF_EXPR            | -                                    | -                                              | E1        |
+| 3   |     CONST             | 100                                  | -                                              | T1        |
+| 4   |     RETURN            | T1                                   | -                                              | -         |
+| 5   |   FIN_EXPR            | -                                    | -                                              | E1        |
+| 6   |   DECLARAR            | n                                    | INT                                            | E1        |
+| 7   | FIN_SENTENCIA         | 1                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 8   | SENTENCIA 2           | DECLARE mensaje VARCHAR(30) = 'va... |                                                |           |
+| 9   |   DEF_EXPR            | -                                    | -                                              | E2        |
+| 10  |     CONST             | 'variable global'                    | -                                              | T2        |
+| 11  |     RETURN            | T2                                   | -                                              | -         |
+| 12  |   FIN_EXPR            | -                                    | -                                              | E2        |
+| 13  |   DECLARAR            | mensaje                              | VARCHAR(30)                                    | E2        |
+| 14  | FIN_SENTENCIA         | 2                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 15  | SENTENCIA 3           | CREATE FUNCTION fibonacci(n INT) ... |                                                |           |
+| 16  |   DEF_RUTINA          | fibonacci                            | [n]                                            | P1        |
+| 17  |     FILA_VACIA        | -                                    | -                                              | R1        |
+| 18  |     DEF_EXPR          | -                                    | -                                              | E3        |
+| 19  |       COL             | -                                    | n                                              | T4        |
+| 20  |       CONST           | 1                                    | -                                              | T5        |
+| 21  |       <=              | T4                                   | T5                                             | T6        |
+| 22  |       SALTAR_SI_FALSO | T6                                   | -                                              | L2        |
+| 23  |       COL             | -                                    | n                                              | T7        |
+| 24  |       =               | T7                                   | -                                              | T3        |
+| 25  |       SALTAR          | -                                    | -                                              | L1        |
+| 26  |       ETIQUETA        | -                                    | -                                              | L2        |
+| 27  |       COL             | -                                    | n                                              | T8        |
+| 28  |       CONST           | 1                                    | -                                              | T9        |
+| 29  |       -               | T8                                   | T9                                             | T10       |
+| 30  |       PARAM           | T10                                  | -                                              | -         |
+| 31  |       CALL            | FIBONACCI                            | 1                                              | T11       |
+| 32  |       COL             | -                                    | n                                              | T12       |
+| 33  |       CONST           | 2                                    | -                                              | T13       |
+| 34  |       -               | T12                                  | T13                                            | T14       |
+| 35  |       PARAM           | T14                                  | -                                              | -         |
+| 36  |       CALL            | FIBONACCI                            | 1                                              | T15       |
+| 37  |       +               | T11                                  | T15                                            | T16       |
+| 38  |       =               | T16                                  | -                                              | T3        |
+| 39  |       ETIQUETA        | -                                    | -                                              | L1        |
+| 40  |       RETURN          | T3                                   | -                                              | -         |
+| 41  |     FIN_EXPR          | -                                    | -                                              | E3        |
+| 42  |     PROYECTAR         | R1                                   | [E3 AS case]                                   | R2        |
+| 43  |   FIN_RUTINA          | R2                                   | -                                              | P1        |
+| 44  |   CREAR_RUTINA        | fibonacci                            | FUNCTION                                       | P1        |
+| 45  | FIN_SENTENCIA         | 3                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 46  | SENTENCIA 4           | CREATE FUNCTION potencia(base INT... |                                                |           |
+| 47  |   DEF_RUTINA          | potencia                             | [base, exponente]                              | P2        |
+| 48  |     FILA_VACIA        | -                                    | -                                              | R3        |
+| 49  |     DEF_EXPR          | -                                    | -                                              | E4        |
+| 50  |       COL             | -                                    | exponente                                      | T18       |
+| 51  |       CONST           | 0                                    | -                                              | T19       |
+| 52  |       ==              | T18                                  | T19                                            | T20       |
+| 53  |       SALTAR_SI_FALSO | T20                                  | -                                              | L4        |
+| 54  |       CONST           | 1                                    | -                                              | T21       |
+| 55  |       =               | T21                                  | -                                              | T17       |
+| 56  |       SALTAR          | -                                    | -                                              | L3        |
+| 57  |       ETIQUETA        | -                                    | -                                              | L4        |
+| 58  |       COL             | -                                    | base                                           | T22       |
+| 59  |       COL             | -                                    | base                                           | T23       |
+| 60  |       COL             | -                                    | exponente                                      | T24       |
+| 61  |       CONST           | 1                                    | -                                              | T25       |
+| 62  |       -               | T24                                  | T25                                            | T26       |
+| 63  |       PARAM           | T23                                  | -                                              | -         |
+| 64  |       PARAM           | T26                                  | -                                              | -         |
+| 65  |       CALL            | POTENCIA                             | 2                                              | T27       |
+| 66  |       *               | T22                                  | T27                                            | T28       |
+| 67  |       =               | T28                                  | -                                              | T17       |
+| 68  |       ETIQUETA        | -                                    | -                                              | L3        |
+| 69  |       RETURN          | T17                                  | -                                              | -         |
+| 70  |     FIN_EXPR          | -                                    | -                                              | E4        |
+| 71  |     PROYECTAR         | R3                                   | [E4 AS case]                                   | R4        |
+| 72  |   FIN_RUTINA          | R4                                   | -                                              | P2        |
+| 73  |   CREAR_RUTINA        | potencia                             | FUNCTION                                       | P2        |
+| 74  | FIN_SENTENCIA         | 4                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 75  | SENTENCIA 5           | CREATE FUNCTION describir(valor I... |                                                |           |
+| 76  |   DEF_RUTINA          | describir                            | [valor]                                        | P3        |
+| 77  |     DEF_EXPR          | -                                    | -                                              | E5        |
+| 78  |       CONST           | 'local'                              | -                                              | T29       |
+| 79  |       RETURN          | T29                                  | -                                              | -         |
+| 80  |     FIN_EXPR          | -                                    | -                                              | E5        |
+| 81  |     DECLARAR          | mensaje                              | VARCHAR(30)                                    | E5        |
+| 82  |     FILA_VACIA        | -                                    | -                                              | R5        |
+| 83  |     DEF_EXPR          | -                                    | -                                              | E6        |
+| 84  |       COL             | -                                    | valor                                          | T31       |
+| 85  |       CONST           | 0                                    | -                                              | T32       |
+| 86  |       <               | T31                                  | T32                                            | T33       |
+| 87  |       SALTAR_SI_FALSO | T33                                  | -                                              | L6        |
+| 88  |       CONST           | 'negativo'                           | -                                              | T34       |
+| 89  |       =               | T34                                  | -                                              | T30       |
+| 90  |       SALTAR          | -                                    | -                                              | L5        |
+| 91  |       ETIQUETA        | -                                    | -                                              | L6        |
+| 92  |       COL             | -                                    | valor                                          | T35       |
+| 93  |       CONST           | 0                                    | -                                              | T36       |
+| 94  |       ==              | T35                                  | T36                                            | T37       |
+| 95  |       SALTAR_SI_FALSO | T37                                  | -                                              | L7        |
+| 96  |       CONST           | 'cero'                               | -                                              | T38       |
+| 97  |       =               | T38                                  | -                                              | T30       |
+| 98  |       SALTAR          | -                                    | -                                              | L5        |
+| 99  |       ETIQUETA        | -                                    | -                                              | L7        |
+| 100 |       COL             | -                                    | valor                                          | T40       |
+| 101 |       CONST           | 2                                    | -                                              | T41       |
+| 102 |       %               | T40                                  | T41                                            | T42       |
+| 103 |       CONST           | 0                                    | -                                              | T43       |
+| 104 |       ==              | T42                                  | T43                                            | T44       |
+| 105 |       SALTAR_SI_FALSO | T44                                  | -                                              | L9        |
+| 106 |       CONST           | 'par, '                              | -                                              | T45       |
+| 107 |       COL             | -                                    | mensaje                                        | T46       |
+| 108 |       ||              | T45                                  | T46                                            | T47       |
+| 109 |       =               | T47                                  | -                                              | T39       |
+| 110 |       SALTAR          | -                                    | -                                              | L8        |
+| 111 |       ETIQUETA        | -                                    | -                                              | L9        |
+| 112 |       CONST           | 'impar, '                            | -                                              | T48       |
+| 113 |       COL             | -                                    | mensaje                                        | T49       |
+| 114 |       ||              | T48                                  | T49                                            | T50       |
+| 115 |       =               | T50                                  | -                                              | T39       |
+| 116 |       ETIQUETA        | -                                    | -                                              | L8        |
+| 117 |       =               | T39                                  | -                                              | T30       |
+| 118 |       ETIQUETA        | -                                    | -                                              | L5        |
+| 119 |       RETURN          | T30                                  | -                                              | -         |
+| 120 |     FIN_EXPR          | -                                    | -                                              | E6        |
+| 121 |     PROYECTAR         | R5                                   | [E6 AS case]                                   | R6        |
+| 122 |   FIN_RUTINA          | R6                                   | -                                              | P3        |
+| 123 |   CREAR_RUTINA        | describir                            | FUNCTION                                       | P3        |
+| 124 | FIN_SENTENCIA         | 5                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 125 | SENTENCIA 6           | CREATE FUNCTION promedio3(a DECIM... |                                                |           |
+| 126 |   DEF_RUTINA          | promedio3                            | [a, b, c]                                      | P4        |
+| 127 |     FILA_VACIA        | -                                    | -                                              | R7        |
+| 128 |     DEF_EXPR          | -                                    | -                                              | E7        |
+| 129 |       COL             | -                                    | a                                              | T51       |
+| 130 |       COL             | -                                    | b                                              | T52       |
+| 131 |       +               | T51                                  | T52                                            | T53       |
+| 132 |       COL             | -                                    | c                                              | T54       |
+| 133 |       +               | T53                                  | T54                                            | T55       |
+| 134 |       CONST           | 3                                    | -                                              | T56       |
+| 135 |       /               | T55                                  | T56                                            | T57       |
+| 136 |       CONST           | 2                                    | -                                              | T58       |
+| 137 |       PARAM           | T57                                  | -                                              | -         |
+| 138 |       PARAM           | T58                                  | -                                              | -         |
+| 139 |       CALL            | ROUND                                | 2                                              | T59       |
+| 140 |       RETURN          | T59                                  | -                                              | -         |
+| 141 |     FIN_EXPR          | -                                    | -                                              | E7        |
+| 142 |     PROYECTAR         | R7                                   | [E7 AS round]                                  | R8        |
+| 143 |   FIN_RUTINA          | R8                                   | -                                              | P4        |
+| 144 |   CREAR_RUTINA        | promedio3                            | FUNCTION                                       | P4        |
+| 145 | FIN_SENTENCIA         | 6                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 146 | SENTENCIA 7           | SELECT fibonacci(10) AS fib_10, p... |                                                |           |
+| 147 |   FILA_VACIA          | -                                    | -                                              | R9        |
+| 148 |   DEF_EXPR            | -                                    | -                                              | E8        |
+| 149 |     CONST             | 10                                   | -                                              | T60       |
+| 150 |     PARAM             | T60                                  | -                                              | -         |
+| 151 |     CALL              | FIBONACCI                            | 1                                              | T61       |
+| 152 |     RETURN            | T61                                  | -                                              | -         |
+| 153 |   FIN_EXPR            | -                                    | -                                              | E8        |
+| 154 |   DEF_EXPR            | -                                    | -                                              | E9        |
+| 155 |     CONST             | 2                                    | -                                              | T62       |
+| 156 |     CONST             | 10                                   | -                                              | T63       |
+| 157 |     PARAM             | T62                                  | -                                              | -         |
+| 158 |     PARAM             | T63                                  | -                                              | -         |
+| 159 |     CALL              | POTENCIA                             | 2                                              | T64       |
+| 160 |     RETURN            | T64                                  | -                                              | -         |
+| 161 |   FIN_EXPR            | -                                    | -                                              | E9        |
+| 162 |   DEF_EXPR            | -                                    | -                                              | E10       |
+| 163 |     CONST             | 7                                    | -                                              | T65       |
+| 164 |     CONST             | 8.5                                  | -                                              | T66       |
+| 165 |     CONST             | 10                                   | -                                              | T67       |
+| 166 |     PARAM             | T65                                  | -                                              | -         |
+| 167 |     PARAM             | T66                                  | -                                              | -         |
+| 168 |     PARAM             | T67                                  | -                                              | -         |
+| 169 |     CALL              | PROMEDIO3                            | 3                                              | T68       |
+| 170 |     RETURN            | T68                                  | -                                              | -         |
+| 171 |   FIN_EXPR            | -                                    | -                                              | E10       |
+| 172 |   PROYECTAR           | R9                                   | [E8 AS fib_10, E9 AS dos_a_la_10, E10 AS pr... | R10       |
+| 173 |   MOSTRAR             | R10                                  | -                                              | -         |
+| 174 | FIN_SENTENCIA         | 7                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 175 | SENTENCIA 8           | SELECT describir(7) AS siete, des... |                                                |           |
+| 176 |   FILA_VACIA          | -                                    | -                                              | R11       |
+| 177 |   DEF_EXPR            | -                                    | -                                              | E11       |
+| 178 |     CONST             | 7                                    | -                                              | T69       |
+| 179 |     PARAM             | T69                                  | -                                              | -         |
+| 180 |     CALL              | DESCRIBIR                            | 1                                              | T70       |
+| 181 |     RETURN            | T70                                  | -                                              | -         |
+| 182 |   FIN_EXPR            | -                                    | -                                              | E11       |
+| 183 |   DEF_EXPR            | -                                    | -                                              | E12       |
+| 184 |     CONST             | 8                                    | -                                              | T71       |
+| 185 |     PARAM             | T71                                  | -                                              | -         |
+| 186 |     CALL              | DESCRIBIR                            | 1                                              | T72       |
+| 187 |     RETURN            | T72                                  | -                                              | -         |
+| 188 |   FIN_EXPR            | -                                    | -                                              | E12       |
+| 189 |   DEF_EXPR            | -                                    | -                                              | E13       |
+| 190 |     CONST             | 0                                    | -                                              | T73       |
+| 191 |     PARAM             | T73                                  | -                                              | -         |
+| 192 |     CALL              | DESCRIBIR                            | 1                                              | T74       |
+| 193 |     RETURN            | T74                                  | -                                              | -         |
+| 194 |   FIN_EXPR            | -                                    | -                                              | E13       |
+| 195 |   DEF_EXPR            | -                                    | -                                              | E14       |
+| 196 |     CONST             | 3                                    | -                                              | T75       |
+| 197 |     NEG               | T75                                  | -                                              | T76       |
+| 198 |     PARAM             | T76                                  | -                                              | -         |
+| 199 |     CALL              | DESCRIBIR                            | 1                                              | T77       |
+| 200 |     RETURN            | T77                                  | -                                              | -         |
+| 201 |   FIN_EXPR            | -                                    | -                                              | E14       |
+| 202 |   PROYECTAR           | R11                                  | [E11 AS siete, E12 AS ocho, E13 AS cero, E1... | R12       |
+| 203 |   MOSTRAR             | R12                                  | -                                              | -         |
+| 204 | FIN_SENTENCIA         | 8                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 205 | SENTENCIA 9           | SELECT n AS n_global, mensaje AS ... |                                                |           |
+| 206 |   FILA_VACIA          | -                                    | -                                              | R13       |
+| 207 |   DEF_EXPR            | -                                    | -                                              | E15       |
+| 208 |     COL               | -                                    | n                                              | T78       |
+| 209 |     RETURN            | T78                                  | -                                              | -         |
+| 210 |   FIN_EXPR            | -                                    | -                                              | E15       |
+| 211 |   DEF_EXPR            | -                                    | -                                              | E16       |
+| 212 |     COL               | -                                    | mensaje                                        | T79       |
+| 213 |     RETURN            | T79                                  | -                                              | -         |
+| 214 |   FIN_EXPR            | -                                    | -                                              | E16       |
+| 215 |   DEF_EXPR            | -                                    | -                                              | E17       |
+| 216 |     COL               | -                                    | n                                              | T80       |
+| 217 |     CONST             | 90                                   | -                                              | T81       |
+| 218 |     -                 | T80                                  | T81                                            | T82       |
+| 219 |     PARAM             | T82                                  | -                                              | -         |
+| 220 |     CALL              | FIBONACCI                            | 1                                              | T83       |
+| 221 |     RETURN            | T83                                  | -                                              | -         |
+| 222 |   FIN_EXPR            | -                                    | -                                              | E17       |
+| 223 |   PROYECTAR           | R13                                  | [E15 AS n_global, E16 AS mensaje_global, E1... | R14       |
+| 224 |   MOSTRAR             | R14                                  | -                                              | -         |
+| 225 | FIN_SENTENCIA         | 9                                    | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+| 226 | SENTENCIA 10          | SELECT potencia(3, 4) - fibonacci... |                                                |           |
+| 227 |   FILA_VACIA          | -                                    | -                                              | R15       |
+| 228 |   DEF_EXPR            | -                                    | -                                              | E18       |
+| 229 |     CONST             | 3                                    | -                                              | T84       |
+| 230 |     CONST             | 4                                    | -                                              | T85       |
+| 231 |     PARAM             | T84                                  | -                                              | -         |
+| 232 |     PARAM             | T85                                  | -                                              | -         |
+| 233 |     CALL              | POTENCIA                             | 2                                              | T86       |
+| 234 |     CONST             | 7                                    | -                                              | T87       |
+| 235 |     PARAM             | T87                                  | -                                              | -         |
+| 236 |     CALL              | FIBONACCI                            | 1                                              | T88       |
+| 237 |     CONST             | 2                                    | -                                              | T89       |
+| 238 |     *                 | T88                                  | T89                                            | T90       |
+| 239 |     -                 | T86                                  | T90                                            | T91       |
+| 240 |     RETURN            | T91                                  | -                                              | -         |
+| 241 |   FIN_EXPR            | -                                    | -                                              | E18       |
+| 242 |   DEF_EXPR            | -                                    | -                                              | E19       |
+| 243 |     CONST             | 12                                   | -                                              | T93       |
+| 244 |     PARAM             | T93                                  | -                                              | -         |
+| 245 |     CALL              | FIBONACCI                            | 1                                              | T94       |
+| 246 |     CONST             | 2                                    | -                                              | T95       |
+| 247 |     CONST             | 7                                    | -                                              | T96       |
+| 248 |     PARAM             | T95                                  | -                                              | -         |
+| 249 |     PARAM             | T96                                  | -                                              | -         |
+| 250 |     CALL              | POTENCIA                             | 2                                              | T97       |
+| 251 |     >                 | T94                                  | T97                                            | T98       |
+| 252 |     SALTAR_SI_FALSO   | T98                                  | -                                              | L11       |
+| 253 |     CONST             | 'fib(12) gana'                       | -                                              | T99       |
+| 254 |     =                 | T99                                  | -                                              | T92       |
+| 255 |     SALTAR            | -                                    | -                                              | L10       |
+| 256 |     ETIQUETA          | -                                    | -                                              | L11       |
+| 257 |     CONST             | 'potencia gana'                      | -                                              | T100      |
+| 258 |     =                 | T100                                 | -                                              | T92       |
+| 259 |     ETIQUETA          | -                                    | -                                              | L10       |
+| 260 |     RETURN            | T92                                  | -                                              | -         |
+| 261 |   FIN_EXPR            | -                                    | -                                              | E19       |
+| 262 |   PROYECTAR           | R15                                  | [E18 AS calculo, E19 AS comparacion]           | R16       |
+| 263 |   MOSTRAR             | R16                                  | -                                              | -         |
+| 264 | FIN_SENTENCIA         | 10                                   | -                                              | -         |
++-----+-----------------------+--------------------------------------+------------------------------------------------+-----------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: DECLARE n INT = 100;
+  E1:
+     1. (ret, 100)
+
+Sentencia 2: DECLARE mensaje VARCHAR(30) = 'variable global';
+  E2:
+     1. (ret, 'variable global')
+
+Sentencia 3: CREATE FUNCTION fibonacci(n INT) INT BEGIN SELECT CASE WHEN n <= 1 THEN n ELSE fibonacci(n - 1) + fibonacci(n - 2) END; END;
+  E3:
+     1. (<=, n, 1)
+     2. (saltar si falso, (1), (5))
+     3. (=, T3, n)
+     4. (saltar, , (13))
+     5. (-, n, 1)
+     6. (param, (5))
+     7. (call, FIBONACCI, 1)
+     8. (-, n, 2)
+     9. (param, (8))
+     10. (call, FIBONACCI, 1)
+     11. (+, (7), (10))
+     12. (=, T3, (11))
+     13. (ret, T3)
+
+Sentencia 4: CREATE FUNCTION potencia(base INT, exponente INT) INT BEGIN SELECT CASE WHEN exponente = 0 THEN 1 ELSE base * potencia(base, exponente - 1) END; END;
+  E4:
+     1. (==, exponente, 0)
+     2. (saltar si falso, (1), (5))
+     3. (=, T17, 1)
+     4. (saltar, , (11))
+     5. (-, exponente, 1)
+     6. (param, base)
+     7. (param, (5))
+     8. (call, POTENCIA, 2)
+     9. (*, base, (8))
+     10. (=, T17, (9))
+     11. (ret, T17)
+
+Sentencia 5: CREATE FUNCTION describir(valor INT) VARCHAR(40) BEGIN DECLARE mensaje VARCHAR(30) = 'local'; SELECT CASE WHEN valor < 0 THEN 'negativo' WHEN valor = 0 THEN 'cero' ELSE CASE WHEN valor % 2 = 0 THEN 'par, ' || mensaje ELSE 'impar, ' || mensaje END END; END;
+  E5:
+     1. (ret, 'local')
+  E6:
+     1. (<, valor, 0)
+     2. (saltar si falso, (1), (5))
+     3. (=, T30, 'negativo')
+     4. (saltar, , (18))
+     5. (==, valor, 0)
+     6. (saltar si falso, (5), (9))
+     7. (=, T30, 'cero')
+     8. (saltar, , (18))
+     9. (%, valor, 2)
+     10. (==, (9), 0)
+     11. (saltar si falso, (10), (15))
+     12. (||, 'par, ', mensaje)
+     13. (=, T39, (12))
+     14. (saltar, , (17))
+     15. (||, 'impar, ', mensaje)
+     16. (=, T39, (15))
+     17. (=, T30, T39)
+     18. (ret, T30)
+
+Sentencia 6: CREATE FUNCTION promedio3(a DECIMAL(8,2), b DECIMAL(8,2), c DECIMAL(8,2)) DECIMAL(8,2) BEGIN SELECT ROUND((a + b + c) / 3, 2); END;
+  E7:
+     1. (+, a, b)
+     2. (+, (1), c)
+     3. (/, (2), 3)
+     4. (param, (3))
+     5. (param, 2)
+     6. (call, ROUND, 2)
+     7. (ret, (6))
+
+Sentencia 7: SELECT fibonacci(10) AS fib_10, potencia(2, 10) AS dos_a_la_10, promedio3(7, 8.5, 10) AS promedio;
+  E8:
+     1. (param, 10)
+     2. (call, FIBONACCI, 1)
+     3. (ret, (2))
+  E9:
+     1. (param, 2)
+     2. (param, 10)
+     3. (call, POTENCIA, 2)
+     4. (ret, (3))
+  E10:
+     1. (param, 7)
+     2. (param, 8.5)
+     3. (param, 10)
+     4. (call, PROMEDIO3, 3)
+     5. (ret, (4))
+
+Sentencia 8: SELECT describir(7) AS siete, describir(8) AS ocho, describir(0) AS cero, describir(-3) AS menos_tres;
+  E11:
+     1. (param, 7)
+     2. (call, DESCRIBIR, 1)
+     3. (ret, (2))
+  E12:
+     1. (param, 8)
+     2. (call, DESCRIBIR, 1)
+     3. (ret, (2))
+  E13:
+     1. (param, 0)
+     2. (call, DESCRIBIR, 1)
+     3. (ret, (2))
+  E14:
+     1. (NEG, 3)
+     2. (param, (1))
+     3. (call, DESCRIBIR, 1)
+     4. (ret, (3))
+
+Sentencia 9: SELECT n AS n_global, mensaje AS mensaje_global, fibonacci(n - 90) AS fib_de_n_menos_90;
+  E15:
+     1. (ret, n)
+  E16:
+     1. (ret, mensaje)
+  E17:
+     1. (-, n, 90)
+     2. (param, (1))
+     3. (call, FIBONACCI, 1)
+     4. (ret, (3))
+
+Sentencia 10: SELECT potencia(3, 4) - fibonacci(7) * 2 AS calculo, CASE WHEN fibonacci(12) > potencia(2, 7) THEN 'fib(12) gana' ELSE 'potencia gana' END AS comparacion;
+  E18:
+     1. (param, 3)
+     2. (param, 4)
+     3. (call, POTENCIA, 2)
+     4. (param, 7)
+     5. (call, FIBONACCI, 1)
+     6. (*, (5), 2)
+     7. (-, (3), (6))
+     8. (ret, (7))
+  E19:
+     1. (param, 12)
+     2. (call, FIBONACCI, 1)
+     3. (param, 2)
+     4. (param, 7)
+     5. (call, POTENCIA, 2)
+     6. (>, (2), (5))
+     7. (saltar si falso, (6), (10))
+     8. (=, T92, 'fib(12) gana')
+     9. (saltar, , (11))
+     10. (=, T92, 'potencia gana')
+     11. (ret, T92)

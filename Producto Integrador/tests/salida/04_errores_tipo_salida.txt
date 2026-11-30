@@ -1,0 +1,52 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/04_errores_tipo.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 191
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 17 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++-----------+-----------+-------------+-------------------+-------+--------------------------------------------------------------+
+| Nombre    | Categoría | Tipo        | Alcance           | Línea | Detalle                                                      |
++-----------+-----------+-------------+-------------------+-------+--------------------------------------------------------------+
+| productos | TABLA     | -           | global            | 6     | id INT, nombre VARCHAR(20), precio DECIMAL(8,2), activo B... |
+| texto     | VARIABLE  | VARCHAR(10) | global            | 7     |                                                              |
+| etiqueta  | FUNCION   | INT         | global            | 9     | (n INT) -> INT                                               |
+| n         | PARAMETRO | INT         | FUNCTION etiqueta | 9     |                                                              |
+| cantidad  | VARIABLE  | INT         | global            | 21    |                                                              |
++-----------+-----------+-------------+-------------------+-------+--------------------------------------------------------------+
+
+Errores semánticos:
+
+  [SEMANTICO] Línea 10, Columna 5: la función 'etiqueta' debe regresar INT pero su SELECT regresa VARCHAR
+  [SEMANTICO] Línea 13, Columna 14: no se puede aplicar '+' entre VARCHAR y INT
+  [SEMANTICO] Línea 14, Columna 15: no se puede aplicar '*' entre VARCHAR y INT
+  [SEMANTICO] Línea 15, Columna 39: no se puede comparar VARCHAR con INT usando '>'
+  [SEMANTICO] Línea 16, Columna 32: la condición de WHERE debe ser booleana, pero es DECIMAL
+  [SEMANTICO] Línea 17, Columna 43: el operador AND requiere condiciones booleanas, pero recibió DECIMAL
+  [SEMANTICO] Línea 18, Columna 42: no se puede guardar un valor VARCHAR en la columna 'precio' de tipo DECIMAL(8,2)
+  [SEMANTICO] Línea 19, Columna 34: el texto 'Pegamento de contacto industrial' excede la longitud 20 de la columna 'nombre'
+  [SEMANTICO] Línea 20, Columna 31: no se puede guardar un valor VARCHAR en la columna 'precio' de tipo DECIMAL(8,2)
+  [SEMANTICO] Línea 21, Columna 24: no se puede asignar un valor VARCHAR a la variable 'cantidad' de tipo INT
+  [SEMANTICO] Línea 22, Columna 47: las ramas del CASE tienen tipos incompatibles (VARCHAR y INT)
+  [SEMANTICO] Línea 23, Columna 12: SUM requiere valores numéricos, pero recibió VARCHAR
+  [SEMANTICO] Línea 24, Columna 14: el argumento 1 de UPPER debe ser texto, pero es DECIMAL
+  [SEMANTICO] Línea 25, Columna 17: el argumento 1 de 'etiqueta' (n) debe ser INT, pero es VARCHAR
+  [SEMANTICO] Línea 26, Columna 44: LIKE solo se aplica a texto, pero recibió INT
+
+Compilación fallida: 15 error(es) semánticos.
+
+Código de salida: 2

@@ -1,0 +1,159 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/04_transacciones_permisos.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 270
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 27 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++--------------+-----------+------+---------+-------+--------------------------------------------------+
+| Nombre       | Categoría | Tipo | Alcance | Línea | Detalle                                          |
++--------------+-----------+------+---------+-------+--------------------------------------------------+
+| cuentas      | TABLA     | -    | global  | 5     | id INT, titular VARCHAR(30), saldo DECIMAL(12,2) |
+| movimientos  | TABLA     | -    | global  | 11    | n INT, descripcion VARCHAR(40)                   |
+| registrar    | TRIGGER   | -    | global  | 17    | sobre cuentas                                    |
+| saldos_altos | VISTA     | -    | global  | 23    | titular VARCHAR(30), saldo DECIMAL(12,2)         |
+| temporal     | TABLA     | -    | global  | 45    | x INT                                            |
++--------------+-----------+------+---------+-------+--------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 253  (temporales T: 47, etiquetas L: 0, relaciones R: 19, bloques E: 33)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 334 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/04_transacciones_permisos_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/04_transacciones_permisos_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] CREATE TABLE cuentas ( id INT PRIMARY KEY, titular VARCHAR(30) NOT ...
+Tabla 'cuentas' creada (3 columnas).
+[2] CREATE TABLE movimientos ( n INT AUTO_INCREMENT PRIMARY KEY, descri...
+Tabla 'movimientos' creada (2 columnas).
+[3] CREATE TRIGGER registrar ON cuentas BEGIN INSERT INTO movimientos (...
+Trigger 'registrar' creado sobre 'cuentas'.
+[4] INSERT INTO cuentas VALUES (1, 'Ana', 1000), (2, 'Luis', 500), (3, ...
+INSERT en 'cuentas': 1 fila insertada.
+INSERT en 'movimientos': 1 fila insertada.
+INSERT en 'cuentas': 1 fila insertada.
+INSERT en 'movimientos': 1 fila insertada.
+INSERT en 'cuentas': 1 fila insertada.
+INSERT en 'movimientos': 1 fila insertada.
+[5] CREATE VIEW saldos_altos AS SELECT titular, saldo FROM cuentas WHER...
+Vista 'saldos_altos' creada.
+[6] SELECT * FROM saldos_altos;
++---------+--------+
+| titular | saldo  |
++---------+--------+
+| Ana     | 1000.0 |
+| Luis    | 500.0  |
++---------+--------+
+  (2 filas)
+
+[7] GRANT SELECT, UPDATE ON cuentas TO cajero;
+GRANT SELECT, UPDATE ON cuentas TO cajero
+[8] GRANT ALL ON movimientos TO auditor, gerente;
+GRANT ALL ON movimientos TO auditor, gerente
+[9] REVOKE UPDATE ON cuentas FROM cajero;
+REVOKE UPDATE ON cuentas FROM cajero
+[10] DENY DELETE ON cuentas TO cajero;
+DENY DELETE ON cuentas TO cajero
+[11] BEGIN TRANSACTION;
+Transacción iniciada.
+[12] UPDATE cuentas SET saldo = saldo - 200 WHERE id = 1;
+UPDATE en 'cuentas': 1 fila actualizada.
+INSERT en 'movimientos': 1 fila insertada.
+[13] UPDATE cuentas SET saldo = saldo + 200 WHERE id = 2;
+UPDATE en 'cuentas': 1 fila actualizada.
+INSERT en 'movimientos': 1 fila insertada.
+[14] SAVEPOINT transferencia;
+Punto de guardado 'transferencia' creado.
+[15] DELETE FROM cuentas WHERE id = 3;
+DELETE en 'cuentas': 1 fila eliminada.
+INSERT en 'movimientos': 1 fila insertada.
+[16] SELECT id, titular, saldo FROM cuentas ORDER BY id;
++----+---------+-------+
+| id | titular | saldo |
++----+---------+-------+
+| 1  | Ana     | 800.0 |
+| 2  | Luis    | 700.0 |
++----+---------+-------+
+  (2 filas)
+
+[17] ROLLBACK TO SAVEPOINT transferencia;
+Revertido al punto de guardado 'transferencia'.
+[18] SELECT id, titular, saldo FROM cuentas ORDER BY id;
++----+---------+-------+
+| id | titular | saldo |
++----+---------+-------+
+| 1  | Ana     | 800.0 |
+| 2  | Luis    | 700.0 |
+| 3  | Marta   | 250.0 |
++----+---------+-------+
+  (3 filas)
+
+[19] COMMIT;
+Transacción confirmada (COMMIT).
+[20] BEGIN TRANSACTION;
+Transacción iniciada.
+[21] CREATE TABLE temporal (x INT);
+Tabla 'temporal' creada (1 columnas).
+[22] UPDATE cuentas SET saldo = 0;
+UPDATE en 'cuentas': 3 filas actualizadas.
+INSERT en 'movimientos': 1 fila insertada.
+[23] DROP TABLE movimientos;
+TABLE 'movimientos' eliminado.
+[24] ROLLBACK;
+Transacción revertida (ROLLBACK).
+[25] SELECT id, titular, saldo FROM cuentas ORDER BY id;
++----+---------+-------+
+| id | titular | saldo |
++----+---------+-------+
+| 1  | Ana     | 800.0 |
+| 2  | Luis    | 700.0 |
+| 3  | Marta   | 250.0 |
++----+---------+-------+
+  (3 filas)
+
+[26] SELECT COUNT(*) AS movimientos_registrados FROM movimientos;
++-------------------------+
+| movimientos_registrados |
++-------------------------+
+| 5                       |
++-------------------------+
+  (1 fila)
+
+[27] SELECT * FROM saldos_altos;
++---------+-------+
+| titular | saldo |
++---------+-------+
+| Ana     | 800.0 |
+| Luis    | 700.0 |
++---------+-------+
+  (2 filas)
+
+============================================================
+Ejecución terminada: 27 sentencias, 0 con error.
+
+Código de salida: 0

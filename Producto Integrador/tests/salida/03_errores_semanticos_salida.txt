@@ -1,0 +1,54 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/03_errores_semanticos.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 217
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 20 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++---------------+-----------+------+----------------------+-------+-------------------------------------------------------------+
+| Nombre        | Categoría | Tipo | Alcance              | Línea | Detalle                                                     |
++---------------+-----------+------+----------------------+-------+-------------------------------------------------------------+
+| empleados     | TABLA     | -    | global               | 5     | id INT, nombre VARCHAR(30), salario DECIMAL(10,2), dept INT |
+| departamentos | TABLA     | -    | global               | 6     | id INT, nombre VARCHAR(30)                                  |
+| limite        | VARIABLE  | INT  | global               | 7     |                                                             |
+| multiplicar   | FUNCION   | INT  | global               | 9     | (a INT, b INT) -> INT                                       |
+| a             | PARAMETRO | INT  | FUNCTION multiplicar | 9     |                                                             |
+| b             | PARAMETRO | INT  | FUNCTION multiplicar | 9     |                                                             |
++---------------+-----------+------+----------------------+-------+-------------------------------------------------------------+
+
+Errores semánticos:
+
+  [SEMANTICO] Línea 13, Columna 8: la función 'multiplicar' espera 2 argumento(s) pero recibió 1
+  [SEMANTICO] Línea 14, Columna 8: la función 'multiplicar' espera 2 argumento(s) pero recibió 3
+  [SEMANTICO] Línea 15, Columna 22: no se puede asignar un valor a 'multiplicar': es una función, no una columna
+  [SEMANTICO] Línea 16, Columna 1: no se puede hacer INSERT sobre 'multiplicar': es una función, no una tabla
+  [SEMANTICO] Línea 17, Columna 20: la tabla 'clientes' no existe
+  [SEMANTICO] Línea 18, Columna 8: la función 'dividir' no está declarada
+  [SEMANTICO] Línea 19, Columna 1: la variable 'limite' ya fue declarada en este alcance (línea 7)
+  [SEMANTICO] Línea 20, Columna 1: la tabla 'empleados' ya existe
+  [SEMANTICO] Línea 21, Columna 8: la columna 'id' es ambigua (existe en empleados y departamentos); califíquela con la tabla
+  [SEMANTICO] Línea 22, Columna 8: la columna 'dept' debe aparecer en GROUP BY o dentro de una función de agregado
+  [SEMANTICO] Línea 23, Columna 36: no se permiten funciones de agregado (SUM) en WHERE
+  [SEMANTICO] Línea 24, Columna 1: falta la columna obligatoria 'nombre' (NOT NULL sin DEFAULT) en el INSERT a 'empleados'
+  [SEMANTICO] Línea 25, Columna 31: el INSERT a 'empleados' da 2 valor(es) para 4 columna(s)
+  [SEMANTICO] Línea 26, Columna 32: UNION: las consultas tienen distinto número de columnas (1 y 2)
+  [SEMANTICO] Línea 27, Columna 1: no se puede eliminar TABLE 'proveedores': no existe
+  [SEMANTICO] Línea 28, Columna 1: el punto de guardado 'inexistente' no existe
+
+Compilación fallida: 16 error(es) semánticos.
+
+Código de salida: 2

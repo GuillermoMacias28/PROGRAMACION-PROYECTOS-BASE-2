@@ -1,0 +1,1061 @@
+Archivo fuente: 03_consultas_avanzadas.sql
+
+Código intermedio (cuartetos): 704 instrucciones
+
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| No. | OPERADOR               | ARG1                                 | ARG2                                           | RESULTADO                 |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 1   | SENTENCIA 1            | CREATE TABLE categorias (id INT P... |                                                |                           |
+| 2   |   CREAR_TABLA          | categorias                           | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []                        |
+| 3   | FIN_SENTENCIA          | 1                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 4   | SENTENCIA 2            | CREATE TABLE productos ( id INT P... |                                                |                           |
+| 5   |   DEF_EXPR             | -                                    | -                                              | E1                        |
+| 6   |     CONST              | 0                                    | -                                              | T1                        |
+| 7   |     RETURN             | T1                                   | -                                              | -                         |
+| 8   |   FIN_EXPR             | -                                    | -                                              | E1                        |
+| 9   |   CREAR_TABLA          | productos                            | [{nombre: id, tipo: INT, pk: TRUE}, {nombre... | []                        |
+| 10  | FIN_SENTENCIA          | 2                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 11  | SENTENCIA 3            | INSERT INTO categorias VALUES (1,... |                                                |                           |
+| 12  |   DEF_EXPR             | -                                    | -                                              | E2                        |
+| 13  |     CONST              | 1                                    | -                                              | T2                        |
+| 14  |     RETURN             | T2                                   | -                                              | -                         |
+| 15  |   FIN_EXPR             | -                                    | -                                              | E2                        |
+| 16  |   DEF_EXPR             | -                                    | -                                              | E3                        |
+| 17  |     CONST              | 'Herrajes'                           | -                                              | T3                        |
+| 18  |     RETURN             | T3                                   | -                                              | -                         |
+| 19  |   FIN_EXPR             | -                                    | -                                              | E3                        |
+| 20  |   INSERTAR             | categorias                           | -                                              | [E2, E3]                  |
+| 21  |   DEF_EXPR             | -                                    | -                                              | E4                        |
+| 22  |     CONST              | 2                                    | -                                              | T4                        |
+| 23  |     RETURN             | T4                                   | -                                              | -                         |
+| 24  |   FIN_EXPR             | -                                    | -                                              | E4                        |
+| 25  |   DEF_EXPR             | -                                    | -                                              | E5                        |
+| 26  |     CONST              | 'Maderas'                            | -                                              | T5                        |
+| 27  |     RETURN             | T5                                   | -                                              | -                         |
+| 28  |   FIN_EXPR             | -                                    | -                                              | E5                        |
+| 29  |   INSERTAR             | categorias                           | -                                              | [E4, E5]                  |
+| 30  |   DEF_EXPR             | -                                    | -                                              | E6                        |
+| 31  |     CONST              | 3                                    | -                                              | T6                        |
+| 32  |     RETURN             | T6                                   | -                                              | -                         |
+| 33  |   FIN_EXPR             | -                                    | -                                              | E6                        |
+| 34  |   DEF_EXPR             | -                                    | -                                              | E7                        |
+| 35  |     CONST              | 'Pinturas'                           | -                                              | T7                        |
+| 36  |     RETURN             | T7                                   | -                                              | -                         |
+| 37  |   FIN_EXPR             | -                                    | -                                              | E7                        |
+| 38  |   INSERTAR             | categorias                           | -                                              | [E6, E7]                  |
+| 39  |   DEF_EXPR             | -                                    | -                                              | E8                        |
+| 40  |     CONST              | 4                                    | -                                              | T8                        |
+| 41  |     RETURN             | T8                                   | -                                              | -                         |
+| 42  |   FIN_EXPR             | -                                    | -                                              | E8                        |
+| 43  |   DEF_EXPR             | -                                    | -                                              | E9                        |
+| 44  |     CONST              | 'Herramientas'                       | -                                              | T9                        |
+| 45  |     RETURN             | T9                                   | -                                              | -                         |
+| 46  |   FIN_EXPR             | -                                    | -                                              | E9                        |
+| 47  |   INSERTAR             | categorias                           | -                                              | [E8, E9]                  |
+| 48  | FIN_SENTENCIA          | 3                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 49  | SENTENCIA 4            | INSERT INTO productos VALUES (1, ... |                                                |                           |
+| 50  |   DEF_EXPR             | -                                    | -                                              | E10                       |
+| 51  |     CONST              | 1                                    | -                                              | T10                       |
+| 52  |     RETURN             | T10                                  | -                                              | -                         |
+| 53  |   FIN_EXPR             | -                                    | -                                              | E10                       |
+| 54  |   DEF_EXPR             | -                                    | -                                              | E11                       |
+| 55  |     CONST              | 'Bisagra cazoleta'                   | -                                              | T11                       |
+| 56  |     RETURN             | T11                                  | -                                              | -                         |
+| 57  |   FIN_EXPR             | -                                    | -                                              | E11                       |
+| 58  |   DEF_EXPR             | -                                    | -                                              | E12                       |
+| 59  |     CONST              | 35.5                                 | -                                              | T12                       |
+| 60  |     RETURN             | T12                                  | -                                              | -                         |
+| 61  |   FIN_EXPR             | -                                    | -                                              | E12                       |
+| 62  |   DEF_EXPR             | -                                    | -                                              | E13                       |
+| 63  |     CONST              | 120                                  | -                                              | T13                       |
+| 64  |     RETURN             | T13                                  | -                                              | -                         |
+| 65  |   FIN_EXPR             | -                                    | -                                              | E13                       |
+| 66  |   DEF_EXPR             | -                                    | -                                              | E14                       |
+| 67  |     CONST              | 1                                    | -                                              | T14                       |
+| 68  |     RETURN             | T14                                  | -                                              | -                         |
+| 69  |   FIN_EXPR             | -                                    | -                                              | E14                       |
+| 70  |   INSERTAR             | productos                            | -                                              | [E10, E11, E12, E13, E14] |
+| 71  |   DEF_EXPR             | -                                    | -                                              | E15                       |
+| 72  |     CONST              | 2                                    | -                                              | T15                       |
+| 73  |     RETURN             | T15                                  | -                                              | -                         |
+| 74  |   FIN_EXPR             | -                                    | -                                              | E15                       |
+| 75  |   DEF_EXPR             | -                                    | -                                              | E16                       |
+| 76  |     CONST              | 'Corredera 45 cm'                    | -                                              | T16                       |
+| 77  |     RETURN             | T16                                  | -                                              | -                         |
+| 78  |   FIN_EXPR             | -                                    | -                                              | E16                       |
+| 79  |   DEF_EXPR             | -                                    | -                                              | E17                       |
+| 80  |     CONST              | 180                                  | -                                              | T17                       |
+| 81  |     RETURN             | T17                                  | -                                              | -                         |
+| 82  |   FIN_EXPR             | -                                    | -                                              | E17                       |
+| 83  |   DEF_EXPR             | -                                    | -                                              | E18                       |
+| 84  |     CONST              | 40                                   | -                                              | T18                       |
+| 85  |     RETURN             | T18                                  | -                                              | -                         |
+| 86  |   FIN_EXPR             | -                                    | -                                              | E18                       |
+| 87  |   DEF_EXPR             | -                                    | -                                              | E19                       |
+| 88  |     CONST              | 1                                    | -                                              | T19                       |
+| 89  |     RETURN             | T19                                  | -                                              | -                         |
+| 90  |   FIN_EXPR             | -                                    | -                                              | E19                       |
+| 91  |   INSERTAR             | productos                            | -                                              | [E15, E16, E17, E18, E19] |
+| 92  |   DEF_EXPR             | -                                    | -                                              | E20                       |
+| 93  |     CONST              | 3                                    | -                                              | T20                       |
+| 94  |     RETURN             | T20                                  | -                                              | -                         |
+| 95  |   FIN_EXPR             | -                                    | -                                              | E20                       |
+| 96  |   DEF_EXPR             | -                                    | -                                              | E21                       |
+| 97  |     CONST              | 'MDF 15 mm'                          | -                                              | T21                       |
+| 98  |     RETURN             | T21                                  | -                                              | -                         |
+| 99  |   FIN_EXPR             | -                                    | -                                              | E21                       |
+| 100 |   DEF_EXPR             | -                                    | -                                              | E22                       |
+| 101 |     CONST              | 650                                  | -                                              | T22                       |
+| 102 |     RETURN             | T22                                  | -                                              | -                         |
+| 103 |   FIN_EXPR             | -                                    | -                                              | E22                       |
+| 104 |   DEF_EXPR             | -                                    | -                                              | E23                       |
+| 105 |     CONST              | 25                                   | -                                              | T23                       |
+| 106 |     RETURN             | T23                                  | -                                              | -                         |
+| 107 |   FIN_EXPR             | -                                    | -                                              | E23                       |
+| 108 |   DEF_EXPR             | -                                    | -                                              | E24                       |
+| 109 |     CONST              | 2                                    | -                                              | T24                       |
+| 110 |     RETURN             | T24                                  | -                                              | -                         |
+| 111 |   FIN_EXPR             | -                                    | -                                              | E24                       |
+| 112 |   INSERTAR             | productos                            | -                                              | [E20, E21, E22, E23, E24] |
+| 113 |   DEF_EXPR             | -                                    | -                                              | E25                       |
+| 114 |     CONST              | 4                                    | -                                              | T25                       |
+| 115 |     RETURN             | T25                                  | -                                              | -                         |
+| 116 |   FIN_EXPR             | -                                    | -                                              | E25                       |
+| 117 |   DEF_EXPR             | -                                    | -                                              | E26                       |
+| 118 |     CONST              | 'Triplay pino'                       | -                                              | T26                       |
+| 119 |     RETURN             | T26                                  | -                                              | -                         |
+| 120 |   FIN_EXPR             | -                                    | -                                              | E26                       |
+| 121 |   DEF_EXPR             | -                                    | -                                              | E27                       |
+| 122 |     CONST              | 520                                  | -                                              | T27                       |
+| 123 |     RETURN             | T27                                  | -                                              | -                         |
+| 124 |   FIN_EXPR             | -                                    | -                                              | E27                       |
+| 125 |   DEF_EXPR             | -                                    | -                                              | E28                       |
+| 126 |     CONST              | 0                                    | -                                              | T28                       |
+| 127 |     RETURN             | T28                                  | -                                              | -                         |
+| 128 |   FIN_EXPR             | -                                    | -                                              | E28                       |
+| 129 |   DEF_EXPR             | -                                    | -                                              | E29                       |
+| 130 |     CONST              | 2                                    | -                                              | T29                       |
+| 131 |     RETURN             | T29                                  | -                                              | -                         |
+| 132 |   FIN_EXPR             | -                                    | -                                              | E29                       |
+| 133 |   INSERTAR             | productos                            | -                                              | [E25, E26, E27, E28, E29] |
+| 134 |   DEF_EXPR             | -                                    | -                                              | E30                       |
+| 135 |     CONST              | 5                                    | -                                              | T30                       |
+| 136 |     RETURN             | T30                                  | -                                              | -                         |
+| 137 |   FIN_EXPR             | -                                    | -                                              | E30                       |
+| 138 |   DEF_EXPR             | -                                    | -                                              | E31                       |
+| 139 |     CONST              | 'Sellador'                           | -                                              | T31                       |
+| 140 |     RETURN             | T31                                  | -                                              | -                         |
+| 141 |   FIN_EXPR             | -                                    | -                                              | E31                       |
+| 142 |   DEF_EXPR             | -                                    | -                                              | E32                       |
+| 143 |     CONST              | 310                                  | -                                              | T32                       |
+| 144 |     RETURN             | T32                                  | -                                              | -                         |
+| 145 |   FIN_EXPR             | -                                    | -                                              | E32                       |
+| 146 |   DEF_EXPR             | -                                    | -                                              | E33                       |
+| 147 |     CONST              | 18                                   | -                                              | T33                       |
+| 148 |     RETURN             | T33                                  | -                                              | -                         |
+| 149 |   FIN_EXPR             | -                                    | -                                              | E33                       |
+| 150 |   DEF_EXPR             | -                                    | -                                              | E34                       |
+| 151 |     CONST              | 3                                    | -                                              | T34                       |
+| 152 |     RETURN             | T34                                  | -                                              | -                         |
+| 153 |   FIN_EXPR             | -                                    | -                                              | E34                       |
+| 154 |   INSERTAR             | productos                            | -                                              | [E30, E31, E32, E33, E34] |
+| 155 |   DEF_EXPR             | -                                    | -                                              | E35                       |
+| 156 |     CONST              | 6                                    | -                                              | T35                       |
+| 157 |     RETURN             | T35                                  | -                                              | -                         |
+| 158 |   FIN_EXPR             | -                                    | -                                              | E35                       |
+| 159 |   DEF_EXPR             | -                                    | -                                              | E36                       |
+| 160 |     CONST              | 'Laca transparente'                  | -                                              | T36                       |
+| 161 |     RETURN             | T36                                  | -                                              | -                         |
+| 162 |   FIN_EXPR             | -                                    | -                                              | E36                       |
+| 163 |   DEF_EXPR             | -                                    | -                                              | E37                       |
+| 164 |     CONST              | 455                                  | -                                              | T37                       |
+| 165 |     RETURN             | T37                                  | -                                              | -                         |
+| 166 |   FIN_EXPR             | -                                    | -                                              | E37                       |
+| 167 |   DEF_EXPR             | -                                    | -                                              | E38                       |
+| 168 |     CONST              | NULL                                 | -                                              | T38                       |
+| 169 |     RETURN             | T38                                  | -                                              | -                         |
+| 170 |   FIN_EXPR             | -                                    | -                                              | E38                       |
+| 171 |   DEF_EXPR             | -                                    | -                                              | E39                       |
+| 172 |     CONST              | 3                                    | -                                              | T39                       |
+| 173 |     RETURN             | T39                                  | -                                              | -                         |
+| 174 |   FIN_EXPR             | -                                    | -                                              | E39                       |
+| 175 |   INSERTAR             | productos                            | -                                              | [E35, E36, E37, E38, E39] |
+| 176 |   DEF_EXPR             | -                                    | -                                              | E40                       |
+| 177 |     CONST              | 7                                    | -                                              | T40                       |
+| 178 |     RETURN             | T40                                  | -                                              | -                         |
+| 179 |   FIN_EXPR             | -                                    | -                                              | E40                       |
+| 180 |   DEF_EXPR             | -                                    | -                                              | E41                       |
+| 181 |     CONST              | 'Jaladera acero'                     | -                                              | T41                       |
+| 182 |     RETURN             | T41                                  | -                                              | -                         |
+| 183 |   FIN_EXPR             | -                                    | -                                              | E41                       |
+| 184 |   DEF_EXPR             | -                                    | -                                              | E42                       |
+| 185 |     CONST              | 62                                   | -                                              | T42                       |
+| 186 |     RETURN             | T42                                  | -                                              | -                         |
+| 187 |   FIN_EXPR             | -                                    | -                                              | E42                       |
+| 188 |   DEF_EXPR             | -                                    | -                                              | E43                       |
+| 189 |     CONST              | 300                                  | -                                              | T43                       |
+| 190 |     RETURN             | T43                                  | -                                              | -                         |
+| 191 |   FIN_EXPR             | -                                    | -                                              | E43                       |
+| 192 |   DEF_EXPR             | -                                    | -                                              | E44                       |
+| 193 |     CONST              | NULL                                 | -                                              | T44                       |
+| 194 |     RETURN             | T44                                  | -                                              | -                         |
+| 195 |   FIN_EXPR             | -                                    | -                                              | E44                       |
+| 196 |   INSERTAR             | productos                            | -                                              | [E40, E41, E42, E43, E44] |
+| 197 | FIN_SENTENCIA          | 4                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 198 | SENTENCIA 5            | SELECT id, UPPER(nombre) AS nombr... |                                                |                           |
+| 199 |   SCAN                 | productos                            | productos                                      | R1                        |
+| 200 |   DEF_EXPR             | -                                    | -                                              | E45                       |
+| 201 |     COL                | -                                    | precio                                         | T45                       |
+| 202 |     CONST              | 50                                   | -                                              | T46                       |
+| 203 |     CONST              | 600                                  | -                                              | T47                       |
+| 204 |     >=                 | T45                                  | T46                                            | T48                       |
+| 205 |     <=                 | T45                                  | T47                                            | T49                       |
+| 206 |     AND                | T48                                  | T49                                            | T50                       |
+| 207 |     COL                | -                                    | nombre                                         | T51                       |
+| 208 |     CONST              | 'Lac%'                               | -                                              | T52                       |
+| 209 |     LIKE               | T51                                  | T52                                            | T53                       |
+| 210 |     NOT                | T53                                  | -                                              | T54                       |
+| 211 |     AND                | T50                                  | T54                                            | T55                       |
+| 212 |     RETURN             | T55                                  | -                                              | -                         |
+| 213 |   FIN_EXPR             | -                                    | -                                              | E45                       |
+| 214 |   FILTRAR              | R1                                   | E45                                            | R2                        |
+| 215 |   DEF_EXPR             | -                                    | -                                              | E46                       |
+| 216 |     COL                | -                                    | id                                             | T56                       |
+| 217 |     RETURN             | T56                                  | -                                              | -                         |
+| 218 |   FIN_EXPR             | -                                    | -                                              | E46                       |
+| 219 |   DEF_EXPR             | -                                    | -                                              | E47                       |
+| 220 |     COL                | -                                    | nombre                                         | T57                       |
+| 221 |     PARAM              | T57                                  | -                                              | -                         |
+| 222 |     CALL               | UPPER                                | 1                                              | T58                       |
+| 223 |     RETURN             | T58                                  | -                                              | -                         |
+| 224 |   FIN_EXPR             | -                                    | -                                              | E47                       |
+| 225 |   DEF_EXPR             | -                                    | -                                              | E48                       |
+| 226 |     COL                | -                                    | precio                                         | T59                       |
+| 227 |     CONST              | 1.16                                 | -                                              | T60                       |
+| 228 |     *                  | T59                                  | T60                                            | T61                       |
+| 229 |     RETURN             | T61                                  | -                                              | -                         |
+| 230 |   FIN_EXPR             | -                                    | -                                              | E48                       |
+| 231 |   DEF_EXPR             | -                                    | -                                              | E49                       |
+| 232 |     COL                | -                                    | categoria_id                                   | T62                       |
+| 233 |     CONST              | 1                                    | -                                              | T64                       |
+| 234 |     ==                 | T62                                  | T64                                            | T65                       |
+| 235 |     SALTAR_SI_FALSO    | T65                                  | -                                              | L2                        |
+| 236 |     CONST              | 'Herraje'                            | -                                              | T66                       |
+| 237 |     =                  | T66                                  | -                                              | T63                       |
+| 238 |     SALTAR             | -                                    | -                                              | L1                        |
+| 239 |     ETIQUETA           | -                                    | -                                              | L2                        |
+| 240 |     CONST              | 2                                    | -                                              | T67                       |
+| 241 |     ==                 | T62                                  | T67                                            | T68                       |
+| 242 |     SALTAR_SI_FALSO    | T68                                  | -                                              | L3                        |
+| 243 |     CONST              | 'Madera'                             | -                                              | T69                       |
+| 244 |     =                  | T69                                  | -                                              | T63                       |
+| 245 |     SALTAR             | -                                    | -                                              | L1                        |
+| 246 |     ETIQUETA           | -                                    | -                                              | L3                        |
+| 247 |     CONST              | 'Otro'                               | -                                              | T70                       |
+| 248 |     =                  | T70                                  | -                                              | T63                       |
+| 249 |     ETIQUETA           | -                                    | -                                              | L1                        |
+| 250 |     RETURN             | T63                                  | -                                              | -                         |
+| 251 |   FIN_EXPR             | -                                    | -                                              | E49                       |
+| 252 |   PROYECTAR            | R2                                   | [E46 AS id, E47 AS nombre, E48 AS con_iva, ... | R3                        |
+| 253 |   DEF_EXPR             | -                                    | -                                              | E50                       |
+| 254 |     COL                | -                                    | precio                                         | T71                       |
+| 255 |     RETURN             | T71                                  | -                                              | -                         |
+| 256 |   FIN_EXPR             | -                                    | -                                              | E50                       |
+| 257 |   ORDENAR              | R3                                   | [E50 DESC]                                     | R4                        |
+| 258 |   MOSTRAR              | R4                                   | -                                              | -                         |
+| 259 | FIN_SENTENCIA          | 5                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 260 | SENTENCIA 6            | SELECT nombre, existencia FROM pr... |                                                |                           |
+| 261 |   SCAN                 | productos                            | productos                                      | R5                        |
+| 262 |   DEF_EXPR             | -                                    | -                                              | E51                       |
+| 263 |     COL                | -                                    | existencia                                     | T72                       |
+| 264 |     IS_NULL            | T72                                  | -                                              | T73                       |
+| 265 |     COL                | -                                    | existencia                                     | T74                       |
+| 266 |     CONST              | 0                                    | -                                              | T75                       |
+| 267 |     CONST              | 18                                   | -                                              | T76                       |
+| 268 |     IN_LISTA           | T74                                  | [T75, T76]                                     | T77                       |
+| 269 |     OR                 | T73                                  | T77                                            | T78                       |
+| 270 |     RETURN             | T78                                  | -                                              | -                         |
+| 271 |   FIN_EXPR             | -                                    | -                                              | E51                       |
+| 272 |   FILTRAR              | R5                                   | E51                                            | R6                        |
+| 273 |   DEF_EXPR             | -                                    | -                                              | E52                       |
+| 274 |     COL                | -                                    | nombre                                         | T79                       |
+| 275 |     RETURN             | T79                                  | -                                              | -                         |
+| 276 |   FIN_EXPR             | -                                    | -                                              | E52                       |
+| 277 |   DEF_EXPR             | -                                    | -                                              | E53                       |
+| 278 |     COL                | -                                    | existencia                                     | T80                       |
+| 279 |     RETURN             | T80                                  | -                                              | -                         |
+| 280 |   FIN_EXPR             | -                                    | -                                              | E53                       |
+| 281 |   PROYECTAR            | R6                                   | [E52 AS nombre, E53 AS existencia]             | R7                        |
+| 282 |   MOSTRAR              | R7                                   | -                                              | -                         |
+| 283 | FIN_SENTENCIA          | 6                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 284 | SENTENCIA 7            | SELECT c.nombre AS categoria, COU... |                                                |                           |
+| 285 |   SCAN                 | categorias                           | c                                              | R8                        |
+| 286 |   SCAN                 | productos                            | p                                              | R9                        |
+| 287 |   DEF_EXPR             | -                                    | -                                              | E54                       |
+| 288 |     COL                | p                                    | categoria_id                                   | T81                       |
+| 289 |     COL                | c                                    | id                                             | T82                       |
+| 290 |     ==                 | T81                                  | T82                                            | T83                       |
+| 291 |     RETURN             | T83                                  | -                                              | -                         |
+| 292 |   FIN_EXPR             | -                                    | -                                              | E54                       |
+| 293 |   JOIN_LEFT            | [R8, R9]                             | E54                                            | R10                       |
+| 294 |   DEF_EXPR             | -                                    | -                                              | E55                       |
+| 295 |     COL                | c                                    | nombre                                         | T84                       |
+| 296 |     RETURN             | T84                                  | -                                              | -                         |
+| 297 |   FIN_EXPR             | -                                    | -                                              | E55                       |
+| 298 |   AGRUPAR              | R10                                  | [E55]                                          | R11                       |
+| 299 |   DEF_EXPR             | -                                    | -                                              | E57                       |
+| 300 |     COL                | p                                    | id                                             | T85                       |
+| 301 |     RETURN             | T85                                  | -                                              | -                         |
+| 302 |   FIN_EXPR             | -                                    | -                                              | E57                       |
+| 303 |   DEF_EXPR             | -                                    | -                                              | E56                       |
+| 304 |     AGR_COUNT          | E57                                  | -                                              | T86                       |
+| 305 |     CONST              | 0                                    | -                                              | T87                       |
+| 306 |     >=                 | T86                                  | T87                                            | T88                       |
+| 307 |     RETURN             | T88                                  | -                                              | -                         |
+| 308 |   FIN_EXPR             | -                                    | -                                              | E56                       |
+| 309 |   FILTRAR              | R11                                  | E56                                            | R12                       |
+| 310 |   DEF_EXPR             | -                                    | -                                              | E58                       |
+| 311 |     COL                | c                                    | nombre                                         | T89                       |
+| 312 |     RETURN             | T89                                  | -                                              | -                         |
+| 313 |   FIN_EXPR             | -                                    | -                                              | E58                       |
+| 314 |   DEF_EXPR             | -                                    | -                                              | E60                       |
+| 315 |     COL                | p                                    | id                                             | T90                       |
+| 316 |     RETURN             | T90                                  | -                                              | -                         |
+| 317 |   FIN_EXPR             | -                                    | -                                              | E60                       |
+| 318 |   DEF_EXPR             | -                                    | -                                              | E59                       |
+| 319 |     AGR_COUNT          | E60                                  | -                                              | T91                       |
+| 320 |     RETURN             | T91                                  | -                                              | -                         |
+| 321 |   FIN_EXPR             | -                                    | -                                              | E59                       |
+| 322 |   DEF_EXPR             | -                                    | -                                              | E62                       |
+| 323 |     COL                | p                                    | precio                                         | T92                       |
+| 324 |     COL                | p                                    | existencia                                     | T93                       |
+| 325 |     *                  | T92                                  | T93                                            | T94                       |
+| 326 |     RETURN             | T94                                  | -                                              | -                         |
+| 327 |   FIN_EXPR             | -                                    | -                                              | E62                       |
+| 328 |   DEF_EXPR             | -                                    | -                                              | E61                       |
+| 329 |     AGR_SUM            | E62                                  | -                                              | T95                       |
+| 330 |     CONST              | 0                                    | -                                              | T96                       |
+| 331 |     PARAM              | T95                                  | -                                              | -                         |
+| 332 |     PARAM              | T96                                  | -                                              | -                         |
+| 333 |     CALL               | COALESCE                             | 2                                              | T97                       |
+| 334 |     RETURN             | T97                                  | -                                              | -                         |
+| 335 |   FIN_EXPR             | -                                    | -                                              | E61                       |
+| 336 |   PROYECTAR            | R12                                  | [E58 AS categoria, E59 AS productos, E61 AS... | R13                       |
+| 337 |   DEF_EXPR             | -                                    | -                                              | E63                       |
+| 338 |     COL                | -                                    | valor_inventario                               | T98                       |
+| 339 |     RETURN             | T98                                  | -                                              | -                         |
+| 340 |   FIN_EXPR             | -                                    | -                                              | E63                       |
+| 341 |   ORDENAR              | R13                                  | [E63 DESC]                                     | R14                       |
+| 342 |   MOSTRAR              | R14                                  | -                                              | -                         |
+| 343 | FIN_SENTENCIA          | 7                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 344 | SENTENCIA 8            | SELECT p.nombre, c.nombre AS cate... |                                                |                           |
+| 345 |   SCAN                 | categorias                           | c                                              | R15                       |
+| 346 |   SCAN                 | productos                            | p                                              | R16                       |
+| 347 |   DEF_EXPR             | -                                    | -                                              | E64                       |
+| 348 |     COL                | p                                    | categoria_id                                   | T99                       |
+| 349 |     COL                | c                                    | id                                             | T100                      |
+| 350 |     ==                 | T99                                  | T100                                           | T101                      |
+| 351 |     RETURN             | T101                                 | -                                              | -                         |
+| 352 |   FIN_EXPR             | -                                    | -                                              | E64                       |
+| 353 |   JOIN_RIGHT           | [R15, R16]                           | E64                                            | R17                       |
+| 354 |   DEF_EXPR             | -                                    | -                                              | E65                       |
+| 355 |     COL                | c                                    | id                                             | T102                      |
+| 356 |     IS_NULL            | T102                                 | -                                              | T103                      |
+| 357 |     RETURN             | T103                                 | -                                              | -                         |
+| 358 |   FIN_EXPR             | -                                    | -                                              | E65                       |
+| 359 |   FILTRAR              | R17                                  | E65                                            | R18                       |
+| 360 |   DEF_EXPR             | -                                    | -                                              | E66                       |
+| 361 |     COL                | p                                    | nombre                                         | T104                      |
+| 362 |     RETURN             | T104                                 | -                                              | -                         |
+| 363 |   FIN_EXPR             | -                                    | -                                              | E66                       |
+| 364 |   DEF_EXPR             | -                                    | -                                              | E67                       |
+| 365 |     COL                | c                                    | nombre                                         | T105                      |
+| 366 |     RETURN             | T105                                 | -                                              | -                         |
+| 367 |   FIN_EXPR             | -                                    | -                                              | E67                       |
+| 368 |   PROYECTAR            | R18                                  | [E66 AS nombre, E67 AS categoria]              | R19                       |
+| 369 |   MOSTRAR              | R19                                  | -                                              | -                         |
+| 370 | FIN_SENTENCIA          | 8                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 371 | SENTENCIA 9            | SELECT c.nombre AS categoria, p.n... |                                                |                           |
+| 372 |   SCAN                 | categorias                           | c                                              | R20                       |
+| 373 |   SCAN                 | productos                            | p                                              | R21                       |
+| 374 |   DEF_EXPR             | -                                    | -                                              | E68                       |
+| 375 |     COL                | p                                    | categoria_id                                   | T106                      |
+| 376 |     COL                | c                                    | id                                             | T107                      |
+| 377 |     ==                 | T106                                 | T107                                           | T108                      |
+| 378 |     RETURN             | T108                                 | -                                              | -                         |
+| 379 |   FIN_EXPR             | -                                    | -                                              | E68                       |
+| 380 |   JOIN_FULL            | [R20, R21]                           | E68                                            | R22                       |
+| 381 |   DEF_EXPR             | -                                    | -                                              | E69                       |
+| 382 |     COL                | p                                    | id                                             | T109                      |
+| 383 |     IS_NULL            | T109                                 | -                                              | T110                      |
+| 384 |     COL                | c                                    | id                                             | T111                      |
+| 385 |     IS_NULL            | T111                                 | -                                              | T112                      |
+| 386 |     OR                 | T110                                 | T112                                           | T113                      |
+| 387 |     RETURN             | T113                                 | -                                              | -                         |
+| 388 |   FIN_EXPR             | -                                    | -                                              | E69                       |
+| 389 |   FILTRAR              | R22                                  | E69                                            | R23                       |
+| 390 |   DEF_EXPR             | -                                    | -                                              | E70                       |
+| 391 |     COL                | c                                    | nombre                                         | T114                      |
+| 392 |     RETURN             | T114                                 | -                                              | -                         |
+| 393 |   FIN_EXPR             | -                                    | -                                              | E70                       |
+| 394 |   DEF_EXPR             | -                                    | -                                              | E71                       |
+| 395 |     COL                | p                                    | nombre                                         | T115                      |
+| 396 |     RETURN             | T115                                 | -                                              | -                         |
+| 397 |   FIN_EXPR             | -                                    | -                                              | E71                       |
+| 398 |   PROYECTAR            | R23                                  | [E70 AS categoria, E71 AS producto]            | R24                       |
+| 399 |   MOSTRAR              | R24                                  | -                                              | -                         |
+| 400 | FIN_SENTENCIA          | 9                                    | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 401 | SENTENCIA 10           | SELECT COUNT(*) AS combinaciones ... |                                                |                           |
+| 402 |   SCAN                 | categorias                           | categorias                                     | R25                       |
+| 403 |   SCAN                 | productos                            | productos                                      | R26                       |
+| 404 |   JOIN_CROSS           | [R25, R26]                           | -                                              | R27                       |
+| 405 |   AGRUPAR              | R27                                  | []                                             | R28                       |
+| 406 |   DEF_EXPR             | -                                    | -                                              | E72                       |
+| 407 |     AGR_COUNT          | *                                    | -                                              | T116                      |
+| 408 |     RETURN             | T116                                 | -                                              | -                         |
+| 409 |   FIN_EXPR             | -                                    | -                                              | E72                       |
+| 410 |   PROYECTAR            | R28                                  | [E72 AS combinaciones]                         | R29                       |
+| 411 |   MOSTRAR              | R29                                  | -                                              | -                         |
+| 412 | FIN_SENTENCIA          | 10                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 413 | SENTENCIA 11           | SELECT categoria_id FROM producto... |                                                |                           |
+| 414 |   SCAN                 | productos                            | productos                                      | R30                       |
+| 415 |   DEF_EXPR             | -                                    | -                                              | E73                       |
+| 416 |     COL                | -                                    | precio                                         | T117                      |
+| 417 |     CONST              | 300                                  | -                                              | T118                      |
+| 418 |     >                  | T117                                 | T118                                           | T119                      |
+| 419 |     RETURN             | T119                                 | -                                              | -                         |
+| 420 |   FIN_EXPR             | -                                    | -                                              | E73                       |
+| 421 |   FILTRAR              | R30                                  | E73                                            | R31                       |
+| 422 |   DEF_EXPR             | -                                    | -                                              | E74                       |
+| 423 |     COL                | -                                    | categoria_id                                   | T120                      |
+| 424 |     RETURN             | T120                                 | -                                              | -                         |
+| 425 |   FIN_EXPR             | -                                    | -                                              | E74                       |
+| 426 |   PROYECTAR            | R31                                  | [E74 AS categoria_id]                          | R32                       |
+| 427 |   SCAN                 | categorias                           | categorias                                     | R33                       |
+| 428 |   DEF_EXPR             | -                                    | -                                              | E75                       |
+| 429 |     COL                | -                                    | nombre                                         | T121                      |
+| 430 |     CONST              | 'M%'                                 | -                                              | T122                      |
+| 431 |     LIKE               | T121                                 | T122                                           | T123                      |
+| 432 |     RETURN             | T123                                 | -                                              | -                         |
+| 433 |   FIN_EXPR             | -                                    | -                                              | E75                       |
+| 434 |   FILTRAR              | R33                                  | E75                                            | R34                       |
+| 435 |   DEF_EXPR             | -                                    | -                                              | E76                       |
+| 436 |     COL                | -                                    | id                                             | T124                      |
+| 437 |     RETURN             | T124                                 | -                                              | -                         |
+| 438 |   FIN_EXPR             | -                                    | -                                              | E76                       |
+| 439 |   PROYECTAR            | R34                                  | [E76 AS id]                                    | R35                       |
+| 440 |   INTERSECT            | R32                                  | R35                                            | R36                       |
+| 441 |   MOSTRAR              | R36                                  | -                                              | -                         |
+| 442 | FIN_SENTENCIA          | 11                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 443 | SENTENCIA 12           | SELECT id FROM categorias EXCEPT ... |                                                |                           |
+| 444 |   SCAN                 | categorias                           | categorias                                     | R37                       |
+| 445 |   DEF_EXPR             | -                                    | -                                              | E77                       |
+| 446 |     COL                | -                                    | id                                             | T125                      |
+| 447 |     RETURN             | T125                                 | -                                              | -                         |
+| 448 |   FIN_EXPR             | -                                    | -                                              | E77                       |
+| 449 |   PROYECTAR            | R37                                  | [E77 AS id]                                    | R38                       |
+| 450 |   SCAN                 | productos                            | productos                                      | R39                       |
+| 451 |   DEF_EXPR             | -                                    | -                                              | E78                       |
+| 452 |     COL                | -                                    | categoria_id                                   | T126                      |
+| 453 |     RETURN             | T126                                 | -                                              | -                         |
+| 454 |   FIN_EXPR             | -                                    | -                                              | E78                       |
+| 455 |   PROYECTAR            | R39                                  | [E78 AS categoria_id]                          | R40                       |
+| 456 |   EXCEPT               | R38                                  | R40                                            | R41                       |
+| 457 |   MOSTRAR              | R41                                  | -                                              | -                         |
+| 458 | FIN_SENTENCIA          | 12                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 459 | SENTENCIA 13           | SELECT nombre FROM categorias UNI... |                                                |                           |
+| 460 |   SCAN                 | categorias                           | categorias                                     | R42                       |
+| 461 |   DEF_EXPR             | -                                    | -                                              | E79                       |
+| 462 |     COL                | -                                    | nombre                                         | T127                      |
+| 463 |     RETURN             | T127                                 | -                                              | -                         |
+| 464 |   FIN_EXPR             | -                                    | -                                              | E79                       |
+| 465 |   PROYECTAR            | R42                                  | [E79 AS nombre]                                | R43                       |
+| 466 |   SCAN                 | productos                            | productos                                      | R44                       |
+| 467 |   DEF_EXPR             | -                                    | -                                              | E80                       |
+| 468 |     COL                | -                                    | precio                                         | T128                      |
+| 469 |     CONST              | 500                                  | -                                              | T129                      |
+| 470 |     >                  | T128                                 | T129                                           | T130                      |
+| 471 |     RETURN             | T130                                 | -                                              | -                         |
+| 472 |   FIN_EXPR             | -                                    | -                                              | E80                       |
+| 473 |   FILTRAR              | R44                                  | E80                                            | R45                       |
+| 474 |   DEF_EXPR             | -                                    | -                                              | E81                       |
+| 475 |     COL                | -                                    | nombre                                         | T131                      |
+| 476 |     RETURN             | T131                                 | -                                              | -                         |
+| 477 |   FIN_EXPR             | -                                    | -                                              | E81                       |
+| 478 |   PROYECTAR            | R45                                  | [E81 AS nombre]                                | R46                       |
+| 479 |   UNION                | R43                                  | R46                                            | R47                       |
+| 480 |   DEF_EXPR             | -                                    | -                                              | E82                       |
+| 481 |     COL                | -                                    | nombre                                         | T132                      |
+| 482 |     RETURN             | T132                                 | -                                              | -                         |
+| 483 |   FIN_EXPR             | -                                    | -                                              | E82                       |
+| 484 |   ORDENAR              | R47                                  | [E82 ASC]                                      | R48                       |
+| 485 |   LIMITAR              | R48                                  | [4, 1]                                         | R49                       |
+| 486 |   MOSTRAR              | R49                                  | -                                              | -                         |
+| 487 | FIN_SENTENCIA          | 13                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 488 | SENTENCIA 14           | SELECT DISTINCT categoria_id FROM... |                                                |                           |
+| 489 |   SCAN                 | productos                            | productos                                      | R50                       |
+| 490 |   DEF_EXPR             | -                                    | -                                              | E83                       |
+| 491 |     COL                | -                                    | categoria_id                                   | T133                      |
+| 492 |     RETURN             | T133                                 | -                                              | -                         |
+| 493 |   FIN_EXPR             | -                                    | -                                              | E83                       |
+| 494 |   PROYECTAR            | R50                                  | [E83 AS categoria_id]                          | R51                       |
+| 495 |   DISTINTO             | R51                                  | -                                              | R52                       |
+| 496 |   MOSTRAR              | R52                                  | -                                              | -                         |
+| 497 | FIN_SENTENCIA          | 14                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 498 | SENTENCIA 15           | SELECT TOP 2 nombre, precio FROM ... |                                                |                           |
+| 499 |   SCAN                 | productos                            | productos                                      | R53                       |
+| 500 |   DEF_EXPR             | -                                    | -                                              | E84                       |
+| 501 |     COL                | -                                    | nombre                                         | T134                      |
+| 502 |     RETURN             | T134                                 | -                                              | -                         |
+| 503 |   FIN_EXPR             | -                                    | -                                              | E84                       |
+| 504 |   DEF_EXPR             | -                                    | -                                              | E85                       |
+| 505 |     COL                | -                                    | precio                                         | T135                      |
+| 506 |     RETURN             | T135                                 | -                                              | -                         |
+| 507 |   FIN_EXPR             | -                                    | -                                              | E85                       |
+| 508 |   PROYECTAR            | R53                                  | [E84 AS nombre, E85 AS precio]                 | R54                       |
+| 509 |   DEF_EXPR             | -                                    | -                                              | E86                       |
+| 510 |     COL                | -                                    | precio                                         | T136                      |
+| 511 |     RETURN             | T136                                 | -                                              | -                         |
+| 512 |   FIN_EXPR             | -                                    | -                                              | E86                       |
+| 513 |   ORDENAR              | R54                                  | [E86 DESC]                                     | R55                       |
+| 514 |   LIMITAR              | R55                                  | [2, 0]                                         | R56                       |
+| 515 |   MOSTRAR              | R56                                  | -                                              | -                         |
+| 516 | FIN_SENTENCIA          | 15                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 517 | SENTENCIA 16           | SELECT nombre FROM productos ORDE... |                                                |                           |
+| 518 |   SCAN                 | productos                            | productos                                      | R57                       |
+| 519 |   DEF_EXPR             | -                                    | -                                              | E87                       |
+| 520 |     COL                | -                                    | nombre                                         | T137                      |
+| 521 |     RETURN             | T137                                 | -                                              | -                         |
+| 522 |   FIN_EXPR             | -                                    | -                                              | E87                       |
+| 523 |   PROYECTAR            | R57                                  | [E87 AS nombre]                                | R58                       |
+| 524 |   DEF_EXPR             | -                                    | -                                              | E88                       |
+| 525 |     COL                | -                                    | id                                             | T138                      |
+| 526 |     RETURN             | T138                                 | -                                              | -                         |
+| 527 |   FIN_EXPR             | -                                    | -                                              | E88                       |
+| 528 |   ORDENAR              | R58                                  | [E88 ASC]                                      | R59                       |
+| 529 |   LIMITAR              | R59                                  | [2, 5]                                         | R60                       |
+| 530 |   MOSTRAR              | R60                                  | -                                              | -                         |
+| 531 | FIN_SENTENCIA          | 16                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 532 | SENTENCIA 17           | WITH caros(nombre, precio) AS (SE... |                                                |                           |
+| 533 |   SCAN                 | productos                            | productos                                      | R61                       |
+| 534 |   DEF_EXPR             | -                                    | -                                              | E89                       |
+| 535 |     COL                | -                                    | precio                                         | T139                      |
+| 536 |     CONST              | 400                                  | -                                              | T140                      |
+| 537 |     >                  | T139                                 | T140                                           | T141                      |
+| 538 |     RETURN             | T141                                 | -                                              | -                         |
+| 539 |   FIN_EXPR             | -                                    | -                                              | E89                       |
+| 540 |   FILTRAR              | R61                                  | E89                                            | R62                       |
+| 541 |   DEF_EXPR             | -                                    | -                                              | E90                       |
+| 542 |     COL                | -                                    | nombre                                         | T142                      |
+| 543 |     RETURN             | T142                                 | -                                              | -                         |
+| 544 |   FIN_EXPR             | -                                    | -                                              | E90                       |
+| 545 |   DEF_EXPR             | -                                    | -                                              | E91                       |
+| 546 |     COL                | -                                    | precio                                         | T143                      |
+| 547 |     RETURN             | T143                                 | -                                              | -                         |
+| 548 |   FIN_EXPR             | -                                    | -                                              | E91                       |
+| 549 |   PROYECTAR            | R62                                  | [E90 AS nombre, E91 AS precio]                 | R63                       |
+| 550 |   RENOMBRAR_COLS       | R63                                  | [nombre, precio]                               | R64                       |
+| 551 |   DEF_CTE              | R64                                  | -                                              | caros                     |
+| 552 |   SCAN                 | caros                                | caros                                          | R65                       |
+| 553 |   DEF_EXPR             | -                                    | -                                              | E92                       |
+| 554 |     COL                | -                                    | nombre                                         | T144                      |
+| 555 |     RETURN             | T144                                 | -                                              | -                         |
+| 556 |   FIN_EXPR             | -                                    | -                                              | E92                       |
+| 557 |   DEF_EXPR             | -                                    | -                                              | E93                       |
+| 558 |     COL                | -                                    | precio                                         | T145                      |
+| 559 |     RETURN             | T145                                 | -                                              | -                         |
+| 560 |   FIN_EXPR             | -                                    | -                                              | E93                       |
+| 561 |   DEF_SUB              | -                                    | -                                              | S1                        |
+| 562 |     SCAN               | productos                            | productos                                      | R66                       |
+| 563 |     AGRUPAR            | R66                                  | []                                             | R67                       |
+| 564 |     DEF_EXPR           | -                                    | -                                              | E96                       |
+| 565 |       COL              | -                                    | precio                                         | T146                      |
+| 566 |       RETURN           | T146                                 | -                                              | -                         |
+| 567 |     FIN_EXPR           | -                                    | -                                              | E96                       |
+| 568 |     DEF_EXPR           | -                                    | -                                              | E95                       |
+| 569 |       AGR_MAX          | E96                                  | -                                              | T147                      |
+| 570 |       RETURN           | T147                                 | -                                              | -                         |
+| 571 |     FIN_EXPR           | -                                    | -                                              | E95                       |
+| 572 |     PROYECTAR          | R67                                  | [E95 AS max]                                   | R68                       |
+| 573 |   FIN_SUB              | R68                                  | -                                              | S1                        |
+| 574 |   DEF_EXPR             | -                                    | -                                              | E94                       |
+| 575 |     ESCALAR            | S1                                   | -                                              | T148                      |
+| 576 |     RETURN             | T148                                 | -                                              | -                         |
+| 577 |   FIN_EXPR             | -                                    | -                                              | E94                       |
+| 578 |   PROYECTAR            | R65                                  | [E92 AS nombre, E93 AS precio, E94 AS preci... | R69                       |
+| 579 |   MOSTRAR              | R69                                  | -                                              | -                         |
+| 580 | FIN_SENTENCIA          | 17                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 581 | SENTENCIA 18           | SELECT t.categoria_id, t.total FR... |                                                |                           |
+| 582 |   SCAN                 | productos                            | productos                                      | R70                       |
+| 583 |   DEF_EXPR             | -                                    | -                                              | E97                       |
+| 584 |     COL                | -                                    | categoria_id                                   | T149                      |
+| 585 |     RETURN             | T149                                 | -                                              | -                         |
+| 586 |   FIN_EXPR             | -                                    | -                                              | E97                       |
+| 587 |   AGRUPAR              | R70                                  | [E97]                                          | R71                       |
+| 588 |   DEF_EXPR             | -                                    | -                                              | E98                       |
+| 589 |     COL                | -                                    | categoria_id                                   | T150                      |
+| 590 |     RETURN             | T150                                 | -                                              | -                         |
+| 591 |   FIN_EXPR             | -                                    | -                                              | E98                       |
+| 592 |   DEF_EXPR             | -                                    | -                                              | E99                       |
+| 593 |     AGR_COUNT          | *                                    | -                                              | T151                      |
+| 594 |     RETURN             | T151                                 | -                                              | -                         |
+| 595 |   FIN_EXPR             | -                                    | -                                              | E99                       |
+| 596 |   PROYECTAR            | R71                                  | [E98 AS categoria_id, E99 AS total]            | R72                       |
+| 597 |   ALIAS                | R72                                  | t                                              | R73                       |
+| 598 |   DEF_EXPR             | -                                    | -                                              | E100                      |
+| 599 |     COL                | t                                    | total                                          | T152                      |
+| 600 |     CONST              | 1                                    | -                                              | T153                      |
+| 601 |     >                  | T152                                 | T153                                           | T154                      |
+| 602 |     RETURN             | T154                                 | -                                              | -                         |
+| 603 |   FIN_EXPR             | -                                    | -                                              | E100                      |
+| 604 |   FILTRAR              | R73                                  | E100                                           | R74                       |
+| 605 |   DEF_EXPR             | -                                    | -                                              | E101                      |
+| 606 |     COL                | t                                    | categoria_id                                   | T155                      |
+| 607 |     RETURN             | T155                                 | -                                              | -                         |
+| 608 |   FIN_EXPR             | -                                    | -                                              | E101                      |
+| 609 |   DEF_EXPR             | -                                    | -                                              | E102                      |
+| 610 |     COL                | t                                    | total                                          | T156                      |
+| 611 |     RETURN             | T156                                 | -                                              | -                         |
+| 612 |   FIN_EXPR             | -                                    | -                                              | E102                      |
+| 613 |   PROYECTAR            | R74                                  | [E101 AS categoria_id, E102 AS total]          | R75                       |
+| 614 |   MOSTRAR              | R75                                  | -                                              | -                         |
+| 615 | FIN_SENTENCIA          | 18                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 616 | SENTENCIA 19           | SELECT c.nombre FROM categorias A... |                                                |                           |
+| 617 |   SCAN                 | categorias                           | c                                              | R76                       |
+| 618 |   DEF_SUB              | -                                    | -                                              | S2                        |
+| 619 |     SCAN               | productos                            | p                                              | R77                       |
+| 620 |     DEF_EXPR           | -                                    | -                                              | E104                      |
+| 621 |       COL              | p                                    | categoria_id                                   | T157                      |
+| 622 |       COL              | c                                    | id                                             | T158                      |
+| 623 |       ==               | T157                                 | T158                                           | T159                      |
+| 624 |       COL              | p                                    | existencia                                     | T160                      |
+| 625 |       CONST            | 100                                  | -                                              | T161                      |
+| 626 |       >                | T160                                 | T161                                           | T162                      |
+| 627 |       AND              | T159                                 | T162                                           | T163                      |
+| 628 |       RETURN           | T163                                 | -                                              | -                         |
+| 629 |     FIN_EXPR           | -                                    | -                                              | E104                      |
+| 630 |     FILTRAR            | R77                                  | E104                                           | R78                       |
+| 631 |     DEF_EXPR           | -                                    | -                                              | E105                      |
+| 632 |       COL              | p                                    | id                                             | T164                      |
+| 633 |       RETURN           | T164                                 | -                                              | -                         |
+| 634 |     FIN_EXPR           | -                                    | -                                              | E105                      |
+| 635 |     PROYECTAR          | R78                                  | [E105 AS id]                                   | R79                       |
+| 636 |   FIN_SUB              | R79                                  | -                                              | S2                        |
+| 637 |   DEF_EXPR             | -                                    | -                                              | E103                      |
+| 638 |     EXISTS             | S2                                   | -                                              | T165                      |
+| 639 |     RETURN             | T165                                 | -                                              | -                         |
+| 640 |   FIN_EXPR             | -                                    | -                                              | E103                      |
+| 641 |   FILTRAR              | R76                                  | E103                                           | R80                       |
+| 642 |   DEF_EXPR             | -                                    | -                                              | E106                      |
+| 643 |     COL                | c                                    | nombre                                         | T166                      |
+| 644 |     RETURN             | T166                                 | -                                              | -                         |
+| 645 |   FIN_EXPR             | -                                    | -                                              | E106                      |
+| 646 |   PROYECTAR            | R80                                  | [E106 AS nombre]                               | R81                       |
+| 647 |   MOSTRAR              | R81                                  | -                                              | -                         |
+| 648 | FIN_SENTENCIA          | 19                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+| 649 | SENTENCIA 20           | SELECT nombre, categoria_id, prec... |                                                |                           |
+| 650 |   SCAN                 | productos                            | productos                                      | R82                       |
+| 651 |   DEF_EXPR             | -                                    | -                                              | E107                      |
+| 652 |     COL                | -                                    | categoria_id                                   | T167                      |
+| 653 |     IS_NOT_NULL        | T167                                 | -                                              | T168                      |
+| 654 |     RETURN             | T168                                 | -                                              | -                         |
+| 655 |   FIN_EXPR             | -                                    | -                                              | E107                      |
+| 656 |   FILTRAR              | R82                                  | E107                                           | R83                       |
+| 657 |   DEF_EXPR             | -                                    | -                                              | E108                      |
+| 658 |     COL                | -                                    | nombre                                         | T169                      |
+| 659 |     RETURN             | T169                                 | -                                              | -                         |
+| 660 |   FIN_EXPR             | -                                    | -                                              | E108                      |
+| 661 |   DEF_EXPR             | -                                    | -                                              | E109                      |
+| 662 |     COL                | -                                    | categoria_id                                   | T170                      |
+| 663 |     RETURN             | T170                                 | -                                              | -                         |
+| 664 |   FIN_EXPR             | -                                    | -                                              | E109                      |
+| 665 |   DEF_EXPR             | -                                    | -                                              | E110                      |
+| 666 |     COL                | -                                    | precio                                         | T171                      |
+| 667 |     RETURN             | T171                                 | -                                              | -                         |
+| 668 |   FIN_EXPR             | -                                    | -                                              | E110                      |
+| 669 |   DEF_EXPR             | -                                    | -                                              | E112                      |
+| 670 |     COL                | -                                    | categoria_id                                   | T172                      |
+| 671 |     RETURN             | T172                                 | -                                              | -                         |
+| 672 |   FIN_EXPR             | -                                    | -                                              | E112                      |
+| 673 |   DEF_EXPR             | -                                    | -                                              | E113                      |
+| 674 |     COL                | -                                    | precio                                         | T173                      |
+| 675 |     RETURN             | T173                                 | -                                              | -                         |
+| 676 |   FIN_EXPR             | -                                    | -                                              | E113                      |
+| 677 |   DEF_EXPR             | -                                    | -                                              | E111                      |
+| 678 |     VENTANA_ROW_NUMBER | *                                    | {particion: [E112], orden: [E113 DESC]}        | T174                      |
+| 679 |     RETURN             | T174                                 | -                                              | -                         |
+| 680 |   FIN_EXPR             | -                                    | -                                              | E111                      |
+| 681 |   DEF_EXPR             | -                                    | -                                              | E115                      |
+| 682 |     COL                | -                                    | precio                                         | T175                      |
+| 683 |     RETURN             | T175                                 | -                                              | -                         |
+| 684 |   FIN_EXPR             | -                                    | -                                              | E115                      |
+| 685 |   DEF_EXPR             | -                                    | -                                              | E116                      |
+| 686 |     COL                | -                                    | id                                             | T176                      |
+| 687 |     RETURN             | T176                                 | -                                              | -                         |
+| 688 |   FIN_EXPR             | -                                    | -                                              | E116                      |
+| 689 |   DEF_EXPR             | -                                    | -                                              | E114                      |
+| 690 |     VENTANA_SUM        | E115                                 | {orden: [E116 ASC]}                            | T177                      |
+| 691 |     RETURN             | T177                                 | -                                              | -                         |
+| 692 |   FIN_EXPR             | -                                    | -                                              | E114                      |
+| 693 |   PROYECTAR            | R83                                  | [E108 AS nombre, E109 AS categoria_id, E110... | R84                       |
+| 694 |   DEF_EXPR             | -                                    | -                                              | E117                      |
+| 695 |     COL                | -                                    | categoria_id                                   | T178                      |
+| 696 |     RETURN             | T178                                 | -                                              | -                         |
+| 697 |   FIN_EXPR             | -                                    | -                                              | E117                      |
+| 698 |   DEF_EXPR             | -                                    | -                                              | E118                      |
+| 699 |     COL                | -                                    | lugar                                          | T179                      |
+| 700 |     RETURN             | T179                                 | -                                              | -                         |
+| 701 |   FIN_EXPR             | -                                    | -                                              | E118                      |
+| 702 |   ORDENAR              | R84                                  | [E117 ASC, E118 ASC]                           | R85                       |
+| 703 |   MOSTRAR              | R85                                  | -                                              | -                         |
+| 704 | FIN_SENTENCIA          | 20                                   | -                                              | -                         |
++-----+------------------------+--------------------------------------+------------------------------------------------+---------------------------+
+
+Tercetos de los bloques de expresión
+
+Sentencia 1: CREATE TABLE categorias (id INT PRIMARY KEY, nombre VARCHAR(20) NOT NULL);
+
+Sentencia 2: CREATE TABLE productos ( id INT PRIMARY KEY, nombre VARCHAR(30) NOT NULL, precio DECIMAL(8,2), existencia INT DEFAULT 0, categoria_id INT REFERENCES categorias(id) );
+  E1:
+     1. (ret, 0)
+
+Sentencia 3: INSERT INTO categorias VALUES (1, 'Herrajes'), (2, 'Maderas'), (3, 'Pinturas'), (4, 'Herramientas');
+  E2:
+     1. (ret, 1)
+  E3:
+     1. (ret, 'Herrajes')
+  E4:
+     1. (ret, 2)
+  E5:
+     1. (ret, 'Maderas')
+  E6:
+     1. (ret, 3)
+  E7:
+     1. (ret, 'Pinturas')
+  E8:
+     1. (ret, 4)
+  E9:
+     1. (ret, 'Herramientas')
+
+Sentencia 4: INSERT INTO productos VALUES (1, 'Bisagra cazoleta', 35.5, 120, 1), (2, 'Corredera 45 cm', 180, 40, 1), (3, 'MDF 15 mm', 650, 25, 2), (4, 'Triplay pino', 520, 0, 2), (5, 'Sellador', 310, 18, 3), (6, 'Laca transparente', 455, NULL, 3), (7, 'Jaladera acero', 62, 300, NULL);
+  E10:
+     1. (ret, 1)
+  E11:
+     1. (ret, 'Bisagra cazoleta')
+  E12:
+     1. (ret, 35.5)
+  E13:
+     1. (ret, 120)
+  E14:
+     1. (ret, 1)
+  E15:
+     1. (ret, 2)
+  E16:
+     1. (ret, 'Corredera 45 cm')
+  E17:
+     1. (ret, 180)
+  E18:
+     1. (ret, 40)
+  E19:
+     1. (ret, 1)
+  E20:
+     1. (ret, 3)
+  E21:
+     1. (ret, 'MDF 15 mm')
+  E22:
+     1. (ret, 650)
+  E23:
+     1. (ret, 25)
+  E24:
+     1. (ret, 2)
+  E25:
+     1. (ret, 4)
+  E26:
+     1. (ret, 'Triplay pino')
+  E27:
+     1. (ret, 520)
+  E28:
+     1. (ret, 0)
+  E29:
+     1. (ret, 2)
+  E30:
+     1. (ret, 5)
+  E31:
+     1. (ret, 'Sellador')
+  E32:
+     1. (ret, 310)
+  E33:
+     1. (ret, 18)
+  E34:
+     1. (ret, 3)
+  E35:
+     1. (ret, 6)
+  E36:
+     1. (ret, 'Laca transparente')
+  E37:
+     1. (ret, 455)
+  E38:
+     1. (ret, NULL)
+  E39:
+     1. (ret, 3)
+  E40:
+     1. (ret, 7)
+  E41:
+     1. (ret, 'Jaladera acero')
+  E42:
+     1. (ret, 62)
+  E43:
+     1. (ret, 300)
+  E44:
+     1. (ret, NULL)
+
+Sentencia 5: SELECT id, UPPER(nombre) AS nombre, precio * 1.16 AS con_iva, CASE categoria_id WHEN 1 THEN 'Herraje' WHEN 2 THEN 'Madera' ELSE 'Otro' END AS tipo FROM productos WHERE precio BETWEEN 50 AND 600 AND nombre NOT LIKE 'Lac%' ORDER BY precio DESC;
+  E45:
+     1. (>=, precio, 50)
+     2. (<=, precio, 600)
+     3. (AND, (1), (2))
+     4. (LIKE, nombre, 'Lac%')
+     5. (NOT, (4))
+     6. (AND, (3), (5))
+     7. (ret, (6))
+  E46:
+     1. (ret, id)
+  E47:
+     1. (param, nombre)
+     2. (call, UPPER, 1)
+     3. (ret, (2))
+  E48:
+     1. (*, precio, 1.16)
+     2. (ret, (1))
+  E49:
+     1. (==, categoria_id, 1)
+     2. (saltar si falso, (1), (5))
+     3. (=, T63, 'Herraje')
+     4. (saltar, , (10))
+     5. (==, categoria_id, 2)
+     6. (saltar si falso, (5), (9))
+     7. (=, T63, 'Madera')
+     8. (saltar, , (10))
+     9. (=, T63, 'Otro')
+     10. (ret, T63)
+  E50:
+     1. (ret, precio)
+
+Sentencia 6: SELECT nombre, existencia FROM productos WHERE existencia IS NULL OR existencia IN (0, 18);
+  E51:
+     1. (IS_NULL, existencia)
+     2. (IN_LISTA, existencia, [0, 18])
+     3. (OR, (1), (2))
+     4. (ret, (3))
+  E52:
+     1. (ret, nombre)
+  E53:
+     1. (ret, existencia)
+
+Sentencia 7: SELECT c.nombre AS categoria, COUNT(p.id) AS productos, COALESCE(SUM(p.precio * p.existencia), 0) AS valor_inventario FROM categorias AS c LEFT JOIN productos AS p ON p.categoria_id = c.id GROUP BY c.nombre HAVING COUNT(p.id) >= 0 ORDER BY valor_inventario DESC;
+  E54:
+     1. (==, p.categoria_id, c.id)
+     2. (ret, (1))
+  E55:
+     1. (ret, c.nombre)
+  E57:
+     1. (ret, p.id)
+  E56:
+     1. (AGR_COUNT, E57)
+     2. (>=, (1), 0)
+     3. (ret, (2))
+  E58:
+     1. (ret, c.nombre)
+  E60:
+     1. (ret, p.id)
+  E59:
+     1. (AGR_COUNT, E60)
+     2. (ret, (1))
+  E62:
+     1. (*, p.precio, p.existencia)
+     2. (ret, (1))
+  E61:
+     1. (AGR_SUM, E62)
+     2. (param, (1))
+     3. (param, 0)
+     4. (call, COALESCE, 2)
+     5. (ret, (4))
+  E63:
+     1. (ret, valor_inventario)
+
+Sentencia 8: SELECT p.nombre, c.nombre AS categoria FROM categorias AS c RIGHT JOIN productos AS p ON p.categoria_id = c.id WHERE c.id IS NULL;
+  E64:
+     1. (==, p.categoria_id, c.id)
+     2. (ret, (1))
+  E65:
+     1. (IS_NULL, c.id)
+     2. (ret, (1))
+  E66:
+     1. (ret, p.nombre)
+  E67:
+     1. (ret, c.nombre)
+
+Sentencia 9: SELECT c.nombre AS categoria, p.nombre AS producto FROM categorias AS c FULL OUTER JOIN productos AS p ON p.categoria_id = c.id WHERE p.id IS NULL OR c.id IS NULL;
+  E68:
+     1. (==, p.categoria_id, c.id)
+     2. (ret, (1))
+  E69:
+     1. (IS_NULL, p.id)
+     2. (IS_NULL, c.id)
+     3. (OR, (1), (2))
+     4. (ret, (3))
+  E70:
+     1. (ret, c.nombre)
+  E71:
+     1. (ret, p.nombre)
+
+Sentencia 10: SELECT COUNT(*) AS combinaciones FROM categorias CROSS JOIN productos;
+  E72:
+     1. (AGR_COUNT, *)
+     2. (ret, (1))
+
+Sentencia 11: SELECT categoria_id FROM productos WHERE precio > 300 INTERSECT SELECT id FROM categorias WHERE nombre LIKE 'M%';
+  E73:
+     1. (>, precio, 300)
+     2. (ret, (1))
+  E74:
+     1. (ret, categoria_id)
+  E75:
+     1. (LIKE, nombre, 'M%')
+     2. (ret, (1))
+  E76:
+     1. (ret, id)
+
+Sentencia 12: SELECT id FROM categorias EXCEPT SELECT categoria_id FROM productos;
+  E77:
+     1. (ret, id)
+  E78:
+     1. (ret, categoria_id)
+
+Sentencia 13: SELECT nombre FROM categorias UNION SELECT nombre FROM productos WHERE precio > 500 ORDER BY nombre LIMIT 4 OFFSET 1;
+  E79:
+     1. (ret, nombre)
+  E80:
+     1. (>, precio, 500)
+     2. (ret, (1))
+  E81:
+     1. (ret, nombre)
+  E82:
+     1. (ret, nombre)
+
+Sentencia 14: SELECT DISTINCT categoria_id FROM productos;
+  E83:
+     1. (ret, categoria_id)
+
+Sentencia 15: SELECT TOP 2 nombre, precio FROM productos ORDER BY precio DESC;
+  E84:
+     1. (ret, nombre)
+  E85:
+     1. (ret, precio)
+  E86:
+     1. (ret, precio)
+
+Sentencia 16: SELECT nombre FROM productos ORDER BY id OFFSET 5 ROWS FETCH NEXT 2 ROWS ONLY;
+  E87:
+     1. (ret, nombre)
+  E88:
+     1. (ret, id)
+
+Sentencia 17: WITH caros(nombre, precio) AS (SELECT nombre, precio FROM productos WHERE precio > 400) SELECT nombre, precio, (SELECT MAX(precio) FROM productos) AS precio_maximo FROM caros;
+  E89:
+     1. (>, precio, 400)
+     2. (ret, (1))
+  E90:
+     1. (ret, nombre)
+  E91:
+     1. (ret, precio)
+  E92:
+     1. (ret, nombre)
+  E93:
+     1. (ret, precio)
+  E96:
+     1. (ret, precio)
+  E95:
+     1. (AGR_MAX, E96)
+     2. (ret, (1))
+  E94:
+     1. (ESCALAR, S1)
+     2. (ret, (1))
+
+Sentencia 18: SELECT t.categoria_id, t.total FROM (SELECT categoria_id, COUNT(*) AS total FROM productos GROUP BY categoria_id) AS t WHERE t.total > 1;
+  E97:
+     1. (ret, categoria_id)
+  E98:
+     1. (ret, categoria_id)
+  E99:
+     1. (AGR_COUNT, *)
+     2. (ret, (1))
+  E100:
+     1. (>, t.total, 1)
+     2. (ret, (1))
+  E101:
+     1. (ret, t.categoria_id)
+  E102:
+     1. (ret, t.total)
+
+Sentencia 19: SELECT c.nombre FROM categorias AS c WHERE EXISTS (SELECT p.id FROM productos AS p WHERE p.categoria_id = c.id AND p.existencia > 100);
+  E104:
+     1. (==, p.categoria_id, c.id)
+     2. (>, p.existencia, 100)
+     3. (AND, (1), (2))
+     4. (ret, (3))
+  E105:
+     1. (ret, p.id)
+  E103:
+     1. (EXISTS, S2)
+     2. (ret, (1))
+  E106:
+     1. (ret, c.nombre)
+
+Sentencia 20: SELECT nombre, categoria_id, precio, ROW_NUMBER() OVER (PARTITION BY categoria_id ORDER BY precio DESC) AS lugar, SUM(precio) OVER (ORDER BY id) AS acumulado FROM productos WHERE categoria_id IS NOT NULL ORDER BY categoria_id, lugar;
+  E107:
+     1. (IS_NOT_NULL, categoria_id)
+     2. (ret, (1))
+  E108:
+     1. (ret, nombre)
+  E109:
+     1. (ret, categoria_id)
+  E110:
+     1. (ret, precio)
+  E112:
+     1. (ret, categoria_id)
+  E113:
+     1. (ret, precio)
+  E111:
+     1. (VENTANA_ROW_NUMBER, *, {particion: [E112], orden: [E113 DESC]})
+     2. (ret, (1))
+  E115:
+     1. (ret, precio)
+  E116:
+     1. (ret, id)
+  E114:
+     1. (VENTANA_SUM, E115, {orden: [E116 ASC]})
+     2. (ret, (1))
+  E117:
+     1. (ret, categoria_id)
+  E118:
+     1. (ret, lugar)

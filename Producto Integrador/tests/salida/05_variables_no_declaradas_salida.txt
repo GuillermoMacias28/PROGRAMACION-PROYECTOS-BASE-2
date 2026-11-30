@@ -1,0 +1,48 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/invalid/05_variables_no_declaradas.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 160
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 13 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++--------------+-----------+--------------+----------------------+-------+----------------------------------------------------------+
+| Nombre       | Categoría | Tipo         | Alcance              | Línea | Detalle                                                  |
++--------------+-----------+--------------+----------------------+-------+----------------------------------------------------------+
+| alumnos      | TABLA     | -            | global               | 7     | matricula INT, nombre VARCHAR(30), promedio DECIMAL(4,2) |
+| minimo       | VARIABLE  | DECIMAL(4,2) | global               | 8     |                                                          |
+| aprobado     | FUNCION   | BOOLEAN      | global               | 10    | (calificacion DECIMAL(4,2)) -> BOOLEAN                   |
+| calificacion | PARAMETRO | DECIMAL(4,2) | FUNCTION aprobado    | 10    |                                                          |
+| umbral       | VARIABLE  | DECIMAL(4,2) | FUNCTION aprobado    | 11    |                                                          |
+| contador     | VARIABLE  | INT          | global               | 22    |                                                          |
+| mal_alcance  | FUNCION   | INT          | global               | 25    | (x INT) -> INT                                           |
+| x            | PARAMETRO | INT          | FUNCTION mal_alcance | 25    |                                                          |
++--------------+-----------+--------------+----------------------+-------+----------------------------------------------------------+
+
+Errores semánticos:
+
+  [SEMANTICO] Línea 15, Columna 8: la columna o variable 'umbral' no está declarada
+  [SEMANTICO] Línea 16, Columna 8: la columna o variable 'calificacion' no está declarada
+  [SEMANTICO] Línea 17, Columna 46: la columna o variable 'maximo' no está declarada
+  [SEMANTICO] Línea 18, Columna 8: la columna 'correo' no existe en 'a'
+  [SEMANTICO] Línea 19, Columna 8: la tabla o alias 'x' no está en el FROM de esta consulta
+  [SEMANTICO] Línea 20, Columna 39: la columna o variable 'carrera' no está declarada
+  [SEMANTICO] Línea 21, Columna 8: la columna o variable 'contador' no está declarada
+  [SEMANTICO] Línea 26, Columna 16: la columna o variable 'y' no está declarada dentro de función 'mal_alcance'
+
+Compilación fallida: 8 error(es) semánticos.
+
+Código de salida: 2
