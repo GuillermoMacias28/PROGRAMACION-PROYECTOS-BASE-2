@@ -13,10 +13,10 @@ Compilador educativo que traduce programas escritos en **SQL** a **Python**. Inc
 
 | Nombre | Matrícula |
 |---|---|
-| Jiménez Blanco José Antonio | … |
+| Jiménez Blanco José Antonio | 2181270004|
 | Macías Tijerina Guillermo Antonio | 2203339010 |
 | Pecero Acevedo Héctor Humberto | 2203330156 |
-| Ponce Medina Ángel | … |
+| Ponce Medina Ángel | 2203330157 |
 
 ## Descripción del lenguaje
 
