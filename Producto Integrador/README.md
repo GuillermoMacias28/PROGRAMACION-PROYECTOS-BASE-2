@@ -40,10 +40,10 @@ FROM empleados WHERE salario > 40000 ORDER BY salario DESC;
 
 ## Fases del compilador
 
-1. **Léxico** — Tokenización con el lexer de ANTLR y el diccionario de tokens ✅
-2. **Sintáctico** — Parser de ANTLR, errores con línea y columna, recuperación y construcción del AST ✅
-3. **Semántico** — Tabla de símbolos con alcances; validación de tipos, declaraciones y funciones ✅
-4. **Generación de código intermedio** — Cuartetos (código de tres direcciones) y tercetos, traducidos a Python ✅
+1. **Léxico** — Tokenización con el lexer de ANTLR y el diccionario de tokens 
+2. **Sintáctico** — Parser de ANTLR, errores con línea y columna, recuperación y construcción del AST 
+3. **Semántico** — Tabla de símbolos con alcances; validación de tipos, declaraciones y funciones 
+4. **Generación de código intermedio** — Cuartetos (código de tres direcciones) y tercetos, traducidos a Python 
 
 ## Cómo ejecutar
 
