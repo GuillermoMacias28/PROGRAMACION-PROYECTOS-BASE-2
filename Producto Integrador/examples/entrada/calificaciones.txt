@@ -1,0 +1,19 @@
+-- Archivo de entrada en .txt: el traductor acepta cualquier archivo de texto con SQL
+CREATE TABLE calificaciones (alumno VARCHAR(30) NOT NULL, materia VARCHAR(30) NOT NULL, calificacion INT);
+
+INSERT INTO calificaciones VALUES
+    ('Andrea', 'Programación de Sistemas', 95), ('Andrea', 'Redes', 88),
+    ('Bruno', 'Programación de Sistemas', 64), ('Bruno', 'Redes', 71),
+    ('Carla', 'Programación de Sistemas', 82), ('Carla', 'Redes', 59);
+
+CREATE FUNCTION situacion(promedio DECIMAL(5,2)) VARCHAR(20) BEGIN
+    SELECT CASE WHEN promedio >= 90 THEN 'excelente'
+                WHEN promedio >= 70 THEN 'aprobado'
+                ELSE 'en riesgo' END;
+END;
+
+SELECT alumno, ROUND(AVG(calificacion), 1) AS promedio, situacion(AVG(calificacion)) AS situacion,
+       MIN(calificacion) AS peor, MAX(calificacion) AS mejor
+FROM calificaciones GROUP BY alumno ORDER BY promedio DESC;
+
+SELECT alumno, materia, calificacion FROM calificaciones WHERE calificacion < 70;
