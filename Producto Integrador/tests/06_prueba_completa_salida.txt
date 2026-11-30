@@ -1,0 +1,99 @@
+======================================================================
+  SQLexer — TRANSPILADOR SQL -> PYTHON
+  Archivo: /home/claude/repo/sqlexer-transpilador/tests/valid/06_prueba_completa.sql
+======================================================================
+
+======================================================================
+  FASE 1: ANÁLISIS LÉXICO
+======================================================================
+Tokens reconocidos: 302
+Tokens generados correctamente.
+
+======================================================================
+  FASE 2: ANÁLISIS SINTÁCTICO
+======================================================================
+Sin errores sintácticos.
+AST construido: Programa con 17 sentencia(s).
+
+======================================================================
+  FASE 3: ANÁLISIS SEMÁNTICO
+======================================================================
+Tabla de símbolos:
++------------------+-----------+------+----------+-------+--------------------------------------------------------------+
+| Nombre           | Categoría | Tipo | Alcance  | Línea | Detalle                                                      |
++------------------+-----------+------+----------+-------+--------------------------------------------------------------+
+| departamentos    | TABLA     | -    | global   | 6     | id INT, nombre VARCHAR(50)                                   |
+| empleados        | TABLA     | -    | global   | 11    | id INT, nombre VARCHAR(50), salario DECIMAL(10,2), dept_i... |
+| idx_dept         | INDICE    | -    | global   | 19    | sobre empleados                                              |
+| contador         | VARIABLE  | INT  | global   | 29    |                                                              |
+| EstadisticasDept | CTE       | -    | consulta | 38    | dept_id INT, total_empleados INT, salario_promedio DECIMA... |
++------------------+-----------+------+----------+-------+--------------------------------------------------------------+
+Verificación de tipos: CORRECTA
+Verificación de alcance y declaraciones: CORRECTA
+
+======================================================================
+  FASE 4: GENERACIÓN DE CÓDIGO INTERMEDIO (cuartetos)
+======================================================================
+Cuartetos generados: 219  (temporales T: 51, etiquetas L: 2, relaciones R: 16, bloques E: 31)
+
+
+======================================================================
+  TRADUCCIÓN DEL CÓDIGO INTERMEDIO A PYTHON
+======================================================================
+Código Python generado: 271 líneas (sintaxis verificada).
+  /home/claude/repo/sqlexer-transpilador/tests/salida/06_prueba_completa_intermedio.txt
+  /home/claude/repo/sqlexer-transpilador/tests/salida/06_prueba_completa_generado.py
+
+======================================================================
+  EJECUCIÓN DEL PROGRAMA GENERADO
+======================================================================
+[1] CREATE TABLE departamentos ( id INT PRIMARY KEY, nombre VARCHAR(50)...
+Tabla 'departamentos' creada (2 columnas).
+[2] CREATE TABLE empleados ( id INT PRIMARY KEY, nombre VARCHAR(50) NOT...
+Tabla 'empleados' creada (5 columnas).
+[3] CREATE INDEX idx_dept ON empleados (dept_id);
+Índice 'idx_dept' creado sobre empleados(dept_id).
+[4] GRANT SELECT, UPDATE ON empleados TO analista;
+GRANT SELECT, UPDATE ON empleados TO analista
+[5] REVOKE DELETE ON empleados FROM analista;
+REVOKE DELETE ON empleados FROM analista
+[6] BEGIN TRANSACTION;
+Transacción iniciada.
+[7] DECLARE contador INT;
+Variable 'contador' (INT) declarada = NULL.
+[8] INSERT INTO departamentos (id, nombre) VALUES (1, 'Ventas');
+INSERT en 'departamentos': 1 fila insertada.
+[9] INSERT INTO empleados (id, nombre, salario, dept_id, activo) VALUES...
+INSERT en 'empleados': 1 fila insertada.
+[10] UPDATE empleados SET salario = salario * 1.1 WHERE dept_id = 1;
+UPDATE en 'empleados': 1 fila actualizada.
+[11] WITH EstadisticasDept AS ( SELECT e.dept_id, COUNT(e.id) AS total_e...
++---------+-----------------+--------+
+| dept_id | total_empleados | nombre |
++---------+-----------------+--------+
+| 1       | 1               | Ventas |
++---------+-----------------+--------+
+  (1 fila)
+
+[12] SELECT nombre FROM empleados WHERE dept_id IN (SELECT id FROM depar...
++--------+
+| nombre |
++--------+
+| Ana    |
++--------+
+  (1 fila)
+
+[13] DELETE FROM empleados WHERE activo = FALSE;
+DELETE en 'empleados': 0 filas eliminadas.
+[14] ALTER TABLE empleados ADD COLUMN correo VARCHAR(100);
+Columna 'correo' agregada a 'empleados'.
+[15] TRUNCATE TABLE empleados;
+Tabla 'empleados' vaciada (1 filas eliminadas).
+[16] DROP TABLE empleados;
+TABLE 'empleados' eliminado.
+[17] COMMIT;
+Transacción confirmada (COMMIT).
+============================================================
+Ejecución terminada: 17 sentencias, 0 con error.
+
+Código de salida: 0
